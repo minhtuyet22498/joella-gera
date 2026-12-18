@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MeetingTalk</title>
+<meta name="description" content="Luyện nghe, gõ lại, shadowing và ghi biên bản họp bằng tiếng Anh cho BA dự án ERP và kế toán.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F4;--card:#FFFFFF;--ink:#172331;--sub:#5B6878;--line:#D6DDE5;--soft:#E3E8EE;
+--you:#5A43D6;--youbg:#ECE8FD;--onyou:#FFFFFF;--client:#0F7B6C;--senior:#B4561F;--ai:#2F6DB5;--dev:#8C6A00;
+--ok:#1B7A4B;--okbg:#E1F3E8;--warn:#8A5A00;--warnbg:#FBF0D9;--bad:#B3361E;--badbg:#FBE5E0;
+--fh:"Sora",system-ui,sans-serif;--fb:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A24;--card:#1A2431;--ink:#E7ECF2;--sub:#9DAABA;--line:#2C3949;--soft:#223041;--you:#A796FF;--youbg:#2A2550;--onyou:#16112E;--client:#4FC7B4;--senior:#F09A63;--ai:#7FB1F0;--dev:#E0B84D;--ok:#62D39A;--okbg:#16342A;--warn:#E8C26A;--warnbg:#3A3018;--bad:#FF8F78;--badbg:#3D201B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121A24;--card:#1A2431;--ink:#E7ECF2;--sub:#9DAABA;--line:#2C3949;--soft:#223041;--you:#A796FF;--youbg:#2A2550;--onyou:#16112E;--client:#4FC7B4;--senior:#F09A63;--ai:#7FB1F0;--dev:#E0B84D;--ok:#62D39A;--okbg:#16342A;--warn:#E8C26A;--warnbg:#3A3018;--bad:#FF8F78;--badbg:#3D201B;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+h1,h2,h3{font-family:var(--fh);line-height:1.2;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(25px,6.2vw,32px);font-weight:700}
+h2{font-size:19px;font-weight:600;margin:22px 0 8px}
+h3{font-size:16.5px;font-weight:600}
+p{margin:8px 0}
+.wrap{max-width:680px;margin:0 auto;padding:8px 16px 104px}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-family:var(--fh);font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo .dots{display:inline-flex;gap:3px}
+.logo .dots i{width:8px;height:18px;border-radius:4px;background:var(--client)}
+.logo .dots i:nth-child(2){background:var(--you);height:12px;align-self:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;margin-left:auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{background:none;border:0;padding:7px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--sub);cursor:pointer;border-top:3px solid transparent;min-height:56px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700;border-top-color:var(--you)}
+.note{color:var(--sub);font-size:15px}
+.vi{color:var(--sub);font-size:15px;margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.you{background:var(--you);color:var(--onyou)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 12px;min-height:38px;font-size:15px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:0;color:var(--you);font-weight:700;padding:10px 0;cursor:pointer}
+.link{background:none;border:0;color:var(--you);text-decoration:underline;cursor:pointer;padding:6px 2px}
+.lv{display:inline-block;font-size:13px;font-weight:700;background:var(--soft);border-radius:6px;padding:1px 8px;color:var(--sub)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:12px;padding:4px;margin:12px 0}
+.seg button{border:0;background:none;padding:9px 4px;border-radius:9px;font-weight:700;color:var(--sub);cursor:pointer;font-size:15px}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+/* speakers */
+.sp{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700}
+.sp .av{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:11px;font-family:var(--fh)}
+.c-BA{--c:var(--you)}.c-Client{--c:var(--client)}.c-Senior{--c:var(--senior)}.c-AI{--c:var(--ai)}.c-Dev{--c:var(--dev)}
+.sp .av{background:var(--c)}
+.sp span:last-child{color:var(--c)}
+/* hero */
+.hero{padding:14px 0 4px}
+.hero .day{font-size:15px;color:var(--sub);margin:0 0 6px}
+.hero h1{margin-bottom:4px}
+.edge{background:var(--warnbg);color:var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.edge b{display:block}
+/* plan */
+.plan{display:grid;gap:10px;margin:10px 0}
+.task{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%}
+.task .ico{width:42px;height:42px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+.task .ico svg{width:22px;height:22px}
+.task b{display:block;font-size:16px;line-height:1.3}
+.task small{color:var(--sub);font-size:14px}
+.task .st{font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.task.done{opacity:.72}
+.task.done .st{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{font-family:var(--fh);font-size:24px;display:block;line-height:1.2}
+.stat small{color:var(--sub);font-size:14px}
+/* lesson list */
+.ls{display:grid;gap:8px;margin:10px 0}
+.li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.li b{display:block;font-size:16px;line-height:1.3}
+.li small{color:var(--sub);font-size:14px}
+.li .meta{font-size:13px;font-weight:700;color:var(--sub);text-align:right}
+.li.done .meta{color:var(--ok)}
+.li.cur{border-color:var(--you);box-shadow:0 0 0 1px var(--you)}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.steps button{width:100%;border:0;background:var(--soft);border-radius:10px;padding:8px 4px;cursor:pointer;color:var(--sub);font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.steps button span{font-family:var(--fh);font-size:16px}
+.steps button[aria-current="step"]{background:var(--ink);color:var(--bg)}
+.steps button.fin{color:var(--ok)}
+.ctx{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.speed{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.speed button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:14px;min-height:36px}
+.speed button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* meeting stage (the signature element) */
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tile{border-radius:12px;background:var(--soft);padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid transparent;transition:border-color .15s}
+.tile .big{width:54px;height:54px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:20px}
+.tile .nm{font-weight:700;font-size:14px}
+.tile .bars{display:flex;gap:3px;height:16px;align-items:flex-end}
+.tile .bars i{width:4px;height:4px;border-radius:2px;background:var(--c);opacity:.35}
+.tile.talk{border-color:var(--c)}
+.tile.talk .bars i{opacity:1;animation:eq .9s ease-in-out infinite}
+.tile.talk .bars i:nth-child(2){animation-delay:.15s}.tile.talk .bars i:nth-child(3){animation-delay:.3s}.tile.talk .bars i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.stage .cap{margin-top:12px;font-size:14px;color:var(--sub);text-align:center;min-height:21px}
+.prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--you);transition:width .2s}
+/* dictation */
+.dline{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.dline .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gap{display:inline-block;border:0;border-bottom:2px solid var(--you);background:var(--youbg);border-radius:4px 4px 0 0;padding:2px 4px;margin:2px 1px;font-size:17px;min-width:3ch}
+.gaptext{font-size:18px;line-height:2.1}
+.gaptext .w{margin:0;font-size:18px}
+.res:has(> .fb){background:none;padding:0}
+.res .fb{margin:0}
+textarea{width:100%;min-height:92px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);resize:vertical;font-size:17px}
+textarea:focus,input:focus{outline:none;border-color:var(--you)}
+.res:empty{display:none}
+.res{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15.5px}
+.res .sc{font-family:var(--fh);font-weight:700;font-size:22px;margin-right:8px}
+.w{display:inline-block;margin:0 4px 3px 0;padding:0 3px;border-radius:4px;font-size:17px}
+.w.ok{background:var(--okbg);color:var(--ok)}
+.w.al{background:var(--warnbg);color:var(--warn)}
+.w.miss{background:var(--badbg);color:var(--bad);text-decoration:underline wavy}
+.w.ex{color:var(--sub);text-decoration:line-through}
+.legend{font-size:13.5px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.heard{color:var(--sub);font-size:14px;margin:4px 0 0}
+/* transcript / shadow */
+ul.tr{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+ul.tr li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+ul.tr li.me{border-left:5px solid var(--you)}
+ul.tr li.dim{opacity:.7}
+.en{margin:4px 0 0;font-size:17.5px}
+.acts{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.playb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.mic{width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--you);color:var(--onyou);display:grid;place-items:center;flex:none}
+.mic.big{width:64px;height:64px}
+.mic.rec{background:var(--bad);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(179,54,30,.45)}50%{box-shadow:0 0 0 10px rgba(179,54,30,0)}}
+.recb{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.recb.on{border-color:var(--bad);color:var(--bad)}
+/* notes */
+.nf label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+.nf textarea{min-height:70px}
+.kp{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.kp li{padding:8px 12px;border-radius:10px;font-size:15.5px}
+.kp li.y{background:var(--okbg)}
+.kp li.n{background:var(--badbg)}
+.kp li small{display:block;color:var(--sub);font-size:13px}
+.big-num{font-family:var(--fh);font-weight:700;font-size:44px;line-height:1}
+.fb{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.mid{background:var(--warnbg)}
+.fb strong{display:block;margin-bottom:2px}
+/* pronunciation */
+.terms{display:grid;gap:8px;margin:10px 0}
+.term{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;width:100%}
+.term b{font-size:17px}
+.term small{color:var(--sub);font-size:13.5px;display:block}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ok)}
+.drill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center;margin:12px 0}
+.drill .wd{font-family:var(--fh);font-weight:700;font-size:clamp(30px,9vw,44px);line-height:1.1}
+.drill .ipa{color:var(--sub);font-size:18px;margin:6px 0}
+.misheard{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.misheard span{background:var(--badbg);color:var(--bad);border-radius:999px;padding:2px 10px;font-size:14px;text-decoration:line-through}
+.center{justify-content:center}
+/* frames, upgrades, questions */
+.tpl{background:var(--youbg);border-left:5px solid var(--you);border-radius:10px;padding:10px 14px;font-family:var(--fh);font-weight:500;font-size:16.5px;margin:10px 0}
+.orig{background:var(--badbg);border-radius:10px;padding:10px 14px;font-size:17px;margin:8px 0}
+.orig small{display:block;color:var(--sub);font-size:13px}
+.model{background:var(--okbg);border-radius:10px;padding:10px 14px;font-size:17px;margin:8px 0}
+.model small{display:block;color:var(--sub);font-size:13px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.qtext{font-size:19px;margin:8px 0}
+/* vocab flashcards */
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:220px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;width:100%;margin:12px 0}
+.flash .wd{font-family:var(--fh);font-weight:700;font-size:clamp(26px,7.5vw,36px)}
+.flash .mean{font-size:19px;font-weight:700;margin:10px 0 4px}
+.flash .exs{color:var(--sub)}
+.tin{width:100%;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.wlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.wlist li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.wlist small{color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;max-width:90%;text-align:center}
+.foot{color:var(--sub);font-size:13.5px;margin:22px 0 0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+@media (prefers-reduced-motion:reduce){.tile.talk .bars i,.mic.rec{animation:none}.tile.talk .bars i{height:12px}}
+@media (min-width:760px){.wrap{padding-top:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="logo"><span class="dots" aria-hidden="true"><i></i><i></i></span>MeetingTalk</div><span class="chip" id="cStreak" title="Số ngày học liên tiếp">0 ngày</span></div></header>
+<main class="wrap" id="view"></main>
+<nav class="tabs" aria-label="Điều hướng"><div class="in" id="navin"></div></nav>
+<script>
+/* ===================== DATA: LESSONS (fictional company: Northwind Trading) ===================== */
+/* d: [speaker, English, Vietnamese]. k: key points for note-taking.
+   c: d=decision, n=number/deadline, o=open question, a=action item.
+   kw: every group must match (any alternative inside a group). "*" = prefix match. */
+const GROUPS={ws:"Requirement workshop",demo:"Demo",status:"Status update"};
+const GROUPS_VI={ws:"Họp làm rõ yêu cầu",demo:"Demo cho khách",status:"Cập nhật tiến độ"};
+const CAT={d:"Quyết định",n:"Con số và hạn chót",o:"Câu hỏi mở",a:"Việc cần làm (ai làm)"};
+const LESSONS=[
+{id:"L01",g:"ws",lv:"B2",t:"Proposing a default view",vi:"Đề xuất giao diện mặc định",
+sit:"Bạn đề xuất đổi giao diện mặc định của báo cáo bảng cân đối số phát sinh.",goal:"Đề xuất có bằng chứng từ người dùng, rồi chốt lại đủ 3 ý.",
+d:[["BA","Let me give you some business context first.","Để tôi nói qua bối cảnh nghiệp vụ trước."],
+["Client","Sure.","Được."],
+["BA","Today, the trial balance shows six columns. My suggestion is to make a four-column net view the default.","Hiện bảng cân đối số phát sinh có sáu cột. Tôi đề xuất để chế độ xem số dư thuần bốn cột làm mặc định."],
+["Client","Some of our accountants still like the old layout.","Một số kế toán bên tôi vẫn thích bố cục cũ."],
+["BA","Agreed. One user told me the same, so we'll keep the six-column view as a toggle.","Đồng ý. Một người dùng cũng nói với tôi như vậy, nên chúng tôi sẽ giữ chế độ sáu cột dưới dạng nút chuyển."],
+["Client","And what about the export?","Còn file xuất thì sao?"],
+["BA","The export follows the active view. So to confirm: four columns by default, users can switch to six, and the export matches the screen.","File xuất theo chế độ đang xem. Vậy để xác nhận: mặc định bốn cột, người dùng chuyển được sang sáu cột, và file xuất giống màn hình."],
+["Client","That works.","Được đấy."]],
+k:[{c:"d",t:"Default view: four-column net view",kw:[["four","4"],["default","net"]]},
+{c:"d",t:"Users can switch to the six-column view (toggle)",kw:[["six","6"],["switch","toggle"]]},
+{c:"d",t:"The export follows the active view (matches the screen)",kw:[["export"],["active","screen","match*","follow*"]]}]},
+
+{id:"L02",g:"ws",lv:"B2",t:"Checking instead of assuming",vi:"Hỏi để kiểm chứng thay vì khẳng định",
+sit:"Bạn định hiển thị số âm màu đỏ, nhưng khách quen dùng dấu ngoặc.",goal:"Hỏi lại cách hệ thống đang làm trước khi khẳng định.",
+d:[["BA","If the net balance is negative, we'll show it in red.","Nếu số dư thuần âm, chúng tôi sẽ hiển thị màu đỏ."],
+["Client","Hmm, we normally use brackets.","Ừm, bên tôi thường dùng dấu ngoặc."],
+["BA","Do we already show negative values anywhere in the current reports?","Hiện các báo cáo có chỗ nào đang hiển thị số âm không?"],
+["Client","Yes, in several reports, and always with brackets.","Có, ở nhiều báo cáo, và luôn dùng dấu ngoặc."],
+["BA","That's new to me. Thanks for clarifying. We'll use brackets to stay consistent.","Tôi chưa biết điều đó. Cảm ơn anh đã làm rõ. Chúng tôi sẽ dùng dấu ngoặc cho thống nhất."],
+["Client","Great.","Tốt."]],
+k:[{c:"d",t:"Negative net balances are shown in brackets, not red",kw:[["bracket*"]]},
+{c:"d",t:"Reason: stay consistent with the current reports",kw:[["consistent","current report*","existing","other report*"]]}]},
+
+{id:"L03",g:"ws",lv:"B2",t:"Removing a feature, keeping the client on side",vi:"Bỏ một tính năng mà vẫn giữ được sự đồng thuận",
+sit:"Bạn đã bỏ thao tác Pause (tạm dừng khấu hao) vì chuẩn mực không có khái niệm này.",goal:"Nêu lý do ngắn gọn, để khách quyết định, rồi chốt phạm vi.",
+d:[["BA","One change: I removed the Pause action.","Có một thay đổi: tôi đã bỏ thao tác Pause."],
+["Client","Why? Our users sometimes need it.","Tại sao? Người dùng bên tôi đôi khi cần nó."],
+["BA","IAS 16 doesn't have a pause concept, so I removed it. Would you still like to keep it?","IAS 16 không có khái niệm tạm dừng, nên tôi đã bỏ. Anh vẫn muốn giữ nó chứ?"],
+["Client","Yes, they need the flexibility.","Có, họ cần sự linh hoạt."],
+["BA","Understood. When users pause an asset, we stop generating upcoming rows. When they resume it, the schedule continues.","Tôi hiểu. Khi người dùng tạm dừng tài sản, hệ thống ngừng tạo các dòng sắp tới. Khi họ tiếp tục, lịch khấu hao chạy tiếp."],
+["Client","Fine, but it's not urgent.","Được, nhưng không gấp."],
+["BA","Then I'll add it to the scope of the next phase. Is that OK?","Vậy tôi sẽ đưa nó vào phạm vi giai đoạn sau. Như vậy được không?"],
+["Client","Yes.","Được."]],
+k:[{c:"d",t:"Keep the Pause action (users need flexibility)",kw:[["pause"],["keep","need","flexib*"]]},
+{c:"d",t:"Pause stops upcoming rows; resume continues the schedule",kw:[["resume","continue*","upcoming","stop*"]]},
+{c:"a",t:"BA adds Pause to the scope of the next phase",kw:[["next phase","phase 2","later phase","next"]]}]},
+
+{id:"L04",g:"ws",lv:"B2",t:"Two options, one recommendation",vi:"Hai phương án, một khuyến nghị",
+sit:"Nghiệp vụ thanh lý tài sản có hai cách xử lý.",goal:"Trình bày ngắn hai phương án, khuyến nghị một, rồi chốt.",
+d:[["BA","For disposal, we have two options.","Với nghiệp vụ thanh lý, chúng ta có hai phương án."],
+["BA","Option A posts all upcoming entries first. Option B uses the book value at the disposal date and removes the upcoming rows.","Phương án A ghi sổ hết các bút toán sắp tới trước. Phương án B dùng giá trị còn lại tại ngày thanh lý và xóa các dòng sắp tới."],
+["Client","Which one is the standard approach?","Cách nào là cách chuẩn?"],
+["BA","Option B follows IAS 16, so I'd recommend it.","Phương án B theo IAS 16, nên tôi khuyến nghị B."],
+["Client","Makes sense. Is it the same for Sell?","Hợp lý. Bán tài sản cũng vậy à?"],
+["BA","Yes, Sell follows the same logic. So to confirm: Option B for both Dispose and Sell?","Đúng, Bán cũng theo logic đó. Vậy để xác nhận: phương án B cho cả Thanh lý và Bán?"],
+["Client","Confirmed.","Xác nhận."]],
+k:[{c:"d",t:"Option B: book value at the disposal date, upcoming rows removed",kw:[["option b","book value"]]},
+{c:"d",t:"Applies to both Dispose and Sell",kw:[["sell*","sale"],["dispos*","both"]]},
+{c:"d",t:"Basis: IAS 16 (standard)",kw:[["ias","standard"]]}]},
+
+{id:"L05",g:"ws",lv:"B2",t:"Summarizing a decision correctly",vi:"Tóm tắt đúng quyết định vừa chốt",
+sit:"Vừa bàn xong về ngày chạy của bút toán định kỳ.",goal:"Chốt lại chính xác điều khách vừa đồng ý.",
+d:[["Client","I'd just let them pick any day.","Tôi sẽ để họ chọn ngày nào cũng được."],
+["BA","Understood. One limitation: because some months are shorter, we offer the last day of the month or any day from 1 to 28.","Tôi hiểu. Có một giới hạn: vì có tháng ngắn hơn, nên chúng tôi cho chọn ngày cuối tháng hoặc một ngày từ 1 đến 28."],
+["Client","Twenty-eight, got it. That's fine.","Hai mươi tám, hiểu rồi. Vậy cũng được."],
+["BA","So to confirm: users can choose the run day, either the last day of the month or a day from 1 to 28. Correct?","Vậy để xác nhận: người dùng chọn được ngày chạy, là ngày cuối tháng hoặc một ngày từ 1 đến 28. Đúng không ạ?"],
+["Client","Correct.","Đúng."],
+["BA","Great. I'll update the spec today.","Tốt. Hôm nay tôi sẽ cập nhật tài liệu đặc tả."]],
+k:[{c:"d",t:"Users choose the run day",kw:[["run day","choose","pick","select"]]},
+{c:"n",t:"Options: last day of the month, or day 1 to 28",kw:[["last day","end of month"],["28","twenty eight"]]},
+{c:"a",t:"BA updates the spec today",kw:[["spec*","document","update"],["today"]]}]},
+
+{id:"L06",g:"ws",lv:"B2–C1",t:"Handling a 'what if it fails?' challenge",vi:"Xử lý câu hỏi 'nếu chạy lỗi thì sao?'",
+sit:"Khách lo người dùng không biết khi bút toán định kỳ chạy lỗi.",goal:"Ghi nhận mối lo và cam kết follow-up rõ ràng.",
+d:[["Client","Where does the user see a failed run?","Người dùng thấy lần chạy lỗi ở đâu?"],
+["BA","Right now, only in the job's run history.","Hiện tại chỉ ở lịch sử chạy của job."],
+["Client","That's not enough. They'll set it and forget it.","Như vậy chưa đủ. Họ cài xong là quên luôn."],
+["BA","Good point. We could send an email and show an in-app notification.","Ý hay. Chúng ta có thể gửi email và hiện thông báo trong app."],
+["Client","One email can easily get missed. You need reminders.","Một email rất dễ bị bỏ sót. Cần có nhắc lại."],
+["BA","Agreed. I'll design the notification and reminder schedule and bring a proposal to the next session.","Đồng ý. Tôi sẽ thiết kế thông báo và lịch nhắc, rồi mang đề xuất đến buổi sau."],
+["Client","Sounds good.","Nghe ổn đấy."]],
+k:[{c:"d",t:"Today failed runs are only visible in the run history",kw:[["history"]]},
+{c:"d",t:"Add an email and an in-app notification",kw:[["email"],["notification*","in app","app"]]},
+{c:"d",t:"Repeated reminders are needed",kw:[["remind*"]]},
+{c:"a",t:"BA designs the notification and reminder schedule and proposes it next session",kw:[["design*","propos*","proposal"],["next"]]}]},
+
+{id:"L07",g:"ws",lv:"B2–C1",t:"Answering 'Why did you put it there?'",vi:"Trả lời câu 'Sao lại đặt ở đó?'",
+sit:"Khách hỏi vì sao một cài đặt nằm trong Admin.",goal:"Trả lời câu 'why' trước, rồi đưa lựa chọn.",
+d:[["Client","Why is this in Admin? Accountants won't find it.","Sao cái này lại nằm trong Admin? Kế toán sẽ không tìm thấy."],
+["BA","We put it in Admin to keep all system settings in one place.","Chúng tôi đặt ở Admin để gom mọi cài đặt hệ thống về một chỗ."],
+["Client","But they upload the chart of accounts in Accounting.","Nhưng họ tải hệ thống tài khoản lên ở phân hệ Kế toán."],
+["BA","Fair point. They could easily miss it. We can keep it in Admin for now and rename it, or move it under the chart of accounts later.","Anh nói đúng. Họ dễ bỏ sót. Chúng ta có thể giữ ở Admin và đổi tên, hoặc sau này chuyển sang dưới hệ thống tài khoản."],
+["Client","Keep it there for now, but call it \"Liquidity Account\".","Tạm giữ ở đó, nhưng đặt tên là \"Liquidity Account\"."],
+["BA","Got it. So to confirm: it stays in Admin, renamed \"Liquidity Account\".","Rõ. Vậy để xác nhận: vẫn ở Admin, đổi tên thành \"Liquidity Account\"."],
+["Client","Yes.","Đúng."]],
+k:[{c:"d",t:"The setting stays in Admin",kw:[["admin"]]},
+{c:"d",t:"Rename it \"Liquidity Account\"",kw:[["liquidity"]]},
+{c:"o",t:"Moving it under the chart of accounts is an option for later",kw:[["chart of accounts","later","move*"]]}]},
+
+{id:"L08",g:"ws",lv:"B2",t:"Confirming a default you didn't catch",vi:"Xác nhận lại giá trị mặc định khi nghe chưa rõ",
+sit:"Khách nói nhanh về ngày bắt đầu mặc định của năm tài chính.",goal:"Hỏi lại dạng A hay B thay vì đoán.",
+d:[["Client","The default should be the start of the month.","Mặc định nên là đầu tháng."],
+["BA","Just to confirm: the first day of the current month, or of the first month of the fiscal year?","Cho tôi xác nhận: ngày đầu của tháng hiện tại, hay của tháng đầu tiên trong năm tài chính?"],
+["Client","The first month of the fiscal year.","Tháng đầu tiên của năm tài chính."],
+["BA","Got it. Users can change it if their year starts mid-month.","Rõ. Người dùng đổi được nếu năm của họ bắt đầu giữa tháng."],
+["Client","Exactly.","Chính xác."],
+["BA","Thanks. I'll add that to the acceptance criteria.","Cảm ơn anh. Tôi sẽ thêm vào tiêu chí nghiệm thu."]],
+k:[{c:"d",t:"Default: first day of the first month of the fiscal year",kw:[["fiscal"],["first"]]},
+{c:"d",t:"Users can change it (for a mid-month start)",kw:[["change","edit","mid month","mid"]]},
+{c:"a",t:"BA adds it to the acceptance criteria",kw:[["acceptance","criteria","ac"]]}]},
+
+{id:"L09",g:"status",lv:"B2",t:"Yes first, condition second",vi:"Trả lời Có/Không trước, điều kiện sau",
+sit:"Khách hỏi nhanh một câu Có/Không trong lúc cập nhật tiến độ.",goal:"Trả lời thẳng ở câu đầu tiên.",
+d:[["Client","They can delete it if they haven't posted anything, right?","Họ xóa được nếu chưa ghi sổ gì, đúng không?"],
+["BA","Yes, as long as no transactions are posted.","Đúng, miễn là chưa có giao dịch nào được ghi sổ."],
+["Client","And if something is posted?","Còn nếu đã ghi sổ thì sao?"],
+["BA","Then delete is blocked, and they can only change the name, description, or status.","Khi đó không xóa được, và họ chỉ sửa được tên, mô tả hoặc trạng thái."],
+["Client","Perfect.","Tuyệt."],
+["BA","I'll add that to the acceptance criteria.","Tôi sẽ thêm điều đó vào tiêu chí nghiệm thu."]],
+k:[{c:"d",t:"Delete is allowed only if no transactions are posted",kw:[["delet*"],["post*","transaction*"]]},
+{c:"d",t:"Once posted: only name, description, or status can be changed",kw:[["name","description","status"]]},
+{c:"a",t:"BA adds it to the acceptance criteria",kw:[["acceptance","criteria","ac"]]}]},
+
+{id:"L10",g:"status",lv:"B2",t:"Keeping an update short",vi:"Cập nhật ngắn gọn khi khách đã tin tưởng",
+sit:"Bạn cập nhật nhanh về năm tài chính và một việc cần hoãn.",goal:"Mỗi ý một câu, đề xuất rồi hỏi đồng ý.",
+d:[["BA","One quick update on the fiscal year: the start and end dates are locked after creation.","Một cập nhật nhanh về năm tài chính: ngày bắt đầu và kết thúc bị khóa sau khi tạo."],
+["Client","OK.","Được."],
+["BA","One open point: the end-of-period reminder. I suggest we defer it until the fiscal year feature is live. Is that OK?","Một điểm còn mở: nhắc việc cuối kỳ. Tôi đề xuất hoãn đến khi tính năng năm tài chính chạy chính thức. Được không ạ?"],
+["Client","Yes. You don't need to explain the details. I trust you.","Được. Không cần giải thích chi tiết đâu. Tôi tin bạn."],
+["BA","Thanks. We'll keep the day-one and day-seven reminders as they are.","Cảm ơn anh. Chúng tôi giữ nguyên nhắc việc ngày 1 và ngày 7."],
+["Client","Good.","Tốt."],
+["BA","And we'll rename the label to \"Starting month\". I'll update the spec today.","Và chúng tôi sẽ đổi nhãn thành \"Starting month\". Hôm nay tôi sẽ cập nhật đặc tả."]],
+k:[{c:"d",t:"Start and end dates are locked after creation",kw:[["lock*"]]},
+{c:"d",t:"End-of-period reminder deferred until the fiscal year feature is live",kw:[["defer*","postpone*","later","until"],["remind*","end of period","period"]]},
+{c:"d",t:"Day 1 and day 7 reminders stay as they are",kw:[["day 1","1","one"],["day 7","7","seven"]]},
+{c:"a",t:"Rename the label to \"Starting month\"; BA updates the spec today",kw:[["starting month","starting"]]}]},
+
+{id:"L11",g:"demo",lv:"B2",t:"Logging ideas without derailing the demo",vi:"Ghi nhận ý tưởng mới mà không làm lệch buổi demo",
+sit:"Đang demo thì đồng nghiệp đề xuất hai tính năng mới.",goal:"Ghi nhận nhanh và chốt là một hay hai việc.",
+d:[["Senior BA","Users might want drafts instead of auto-posting.","Người dùng có thể muốn lưu nháp thay vì tự động ghi sổ."],
+["BA","Good idea. Shall I log this as an enhancement?","Ý hay. Tôi ghi lại thành một yêu cầu cải tiến nhé?"],
+["Senior BA","Yes. And a central view of all recurring jobs.","Được. Thêm một màn hình tổng hợp tất cả job định kỳ nữa."],
+["BA","Should that be one enhancement or two?","Gộp thành một cải tiến hay tách hai?"],
+["Senior BA","Two. They're different.","Hai. Chúng khác nhau."],
+["BA","Got it: one for draft mode and one for the central view. I'll log both today.","Rõ: một cho chế độ nháp, một cho màn hình tổng hợp. Hôm nay tôi sẽ ghi cả hai."],
+["Client","Fine. Let's continue with the demo.","Được. Tiếp tục demo nhé."]],
+k:[{c:"d",t:"Two separate enhancements",kw:[["two","2"],["enhancement*"]]},
+{c:"d",t:"Enhancement 1: draft mode instead of auto-posting",kw:[["draft*"]]},
+{c:"d",t:"Enhancement 2: a central view of all recurring jobs",kw:[["central","overview","all recurring"]]},
+{c:"a",t:"BA logs both today",kw:[["log*","create*"],["today"]]}]},
+
+{id:"L12",g:"demo",lv:"B2",t:"When you're not sure about your own build",vi:"Khi chính bạn không chắc bản build",
+sit:"Khách không thấy hộp xác nhận khi bấm Skip trong lúc demo.",goal:"Giữ uy tín, thừa nhận và cam kết có hạn.",
+d:[["Client","Was there a confirmation when you clicked Skip?","Khi bạn bấm Skip có hộp xác nhận không?"],
+["BA","There should be. Let me click it again.","Lẽ ra phải có. Để tôi bấm lại."],
+["Client","I still don't see it.","Tôi vẫn không thấy."],
+["BA","You're right. It may be missing in this build. I'll verify it today and confirm by email.","Anh nói đúng. Có thể bản build này bị thiếu. Hôm nay tôi sẽ kiểm tra và xác nhận qua email."],
+["Client","Please do. Users can't undo a skip.","Nhớ nhé. Người dùng không hoàn tác được Skip."],
+["BA","Understood. If it's missing, we'll add it before the release.","Tôi hiểu. Nếu thiếu, chúng tôi sẽ thêm trước khi phát hành."]],
+k:[{c:"d",t:"Skip must have a confirmation (it can't be undone)",kw:[["confirm*"],["skip","undo"]]},
+{c:"a",t:"BA verifies today and confirms by email",kw:[["verif*","check*"],["email","today"]]},
+{c:"n",t:"If missing, add it before the release",kw:[["release"]]}]},
+
+{id:"L13",g:"ws",lv:"B2",t:"Explaining partial matching with one example",vi:"Giải thích khớp một phần bằng một ví dụ số",
+sit:"Bạn giải thích cách một dòng sao kê được khớp một phần.",goal:"Một ví dụ số rõ ràng, rồi chốt nhãn trên giao diện.",
+d:[["BA","Today I'd like to confirm one thing: how we handle many-to-one matching.","Hôm nay tôi muốn chốt một việc: cách xử lý khớp nhiều-một."],
+["Client","Go ahead.","Bạn nói đi."],
+["BA","Here's an example. The bank line is 1,200. I match 900 to this entry, so 300 stays open.","Ví dụ: dòng ngân hàng là 1.200. Tôi khớp 900 với bút toán này, nên còn 300 chưa khớp."],
+["Client","Where do users see the 300?","Người dùng thấy số 300 ở đâu?"],
+["BA","In the Open amount column, next to the original amount.","Ở cột Open amount, cạnh số tiền gốc."],
+["Client","Good. They recognize entries by the original amount.","Tốt. Họ nhận ra bút toán nhờ số tiền gốc."],
+["BA","Which label do you prefer: \"Open\" or \"Remaining\"?","Anh thích nhãn nào hơn: \"Open\" hay \"Remaining\"?"],
+["Client","\"Open\" is fine.","\"Open\" là được."]],
+k:[{c:"n",t:"Example: bank line 1,200; 900 matched; 300 open",kw:[["1200"],["900"],["300"]]},
+{c:"d",t:"Show an Open amount column next to the original amount",kw:[["open"],["original","column"]]},
+{c:"d",t:"Label: \"Open\" (not \"Remaining\")",kw:[["label","open"]]}]},
+
+{id:"L14",g:"demo",lv:"B2–C1",t:"Defending a design with evidence",vi:"Bảo vệ thiết kế bằng bằng chứng",
+sit:"Người review hỏi vì sao đánh giá lại tạo tài sản con thay vì sửa tài sản gốc.",goal:"Trả lời có nguồn, có ngày, và vẫn cởi mở.",
+d:[["Senior BA","Why not just update the parent asset's value?","Sao không cập nhật thẳng giá trị tài sản gốc?"],
+["BA","Because the asset is already running. IAS 16 allows either approach, and our accounting consultant recommended separate components for traceability.","Vì tài sản đang chạy khấu hao. IAS 16 cho phép cả hai cách, và chuyên gia kế toán của chúng tôi khuyên tách thành phần riêng để dễ truy vết."],
+["Senior BA","Did you confirm that, or was it AI research?","Bạn đã xác nhận điều đó, hay chỉ là AI tìm ra?"],
+["BA","AI was only my starting point. I confirmed it with the consultant on June 12, and I'll send you her notes after this call.","AI chỉ là điểm khởi đầu. Tôi đã xác nhận với chuyên gia ngày 12/6, và sẽ gửi anh ghi chú của chị ấy sau buổi này."],
+["Senior BA","Good. Many companies update the parent directly.","Tốt. Nhiều công ty cập nhật thẳng tài sản gốc."],
+["BA","That's a fair alternative. If users need it, we can log it as an option.","Đó cũng là phương án hợp lý. Nếu người dùng cần, ta có thể ghi lại thành một tùy chọn."],
+["Client","Let's keep the current design for now.","Tạm giữ thiết kế hiện tại."]],
+k:[{c:"d",t:"Keep the current design (child asset for a revaluation)",kw:[["keep","current design","child"]]},
+{c:"d",t:"Basis: IAS 16 and the accounting consultant (confirmed June 12)",kw:[["consultant","ias"]]},
+{c:"a",t:"BA sends the consultant's notes after the call",kw:[["note*","send","reference"]]},
+{c:"o",t:"Updating the parent directly can be logged as an option if users need it",kw:[["option","alternative","parent"]]}]},
+
+{id:"L15",g:"demo",lv:"B2",t:"Structuring a demo",vi:"Mở buổi demo có cấu trúc",
+sit:"Bạn bắt đầu buổi demo nghiệm thu đánh giá lại tài sản.",goal:"Nêu số case trước, đi lần lượt từng case.",
+d:[["BA","Today I'll show three cases: an estimate change, a write-up, and a write-down.","Hôm nay tôi demo ba trường hợp: thay đổi ước tính, ghi tăng và ghi giảm."],
+["Client","OK.","Được."],
+["BA","Case one: I change only the useful life. The cost and book value stay the same, and the schedule is regenerated.","Trường hợp một: tôi chỉ đổi thời gian sử dụng. Nguyên giá và giá trị còn lại giữ nguyên, lịch khấu hao được tạo lại."],
+["Client","Clear.","Rõ."],
+["BA","Case two: a write-up. Please watch the Related Entries tab.","Trường hợp hai: ghi tăng. Anh xem tab Related Entries nhé."],
+["Client","I can see the child asset.","Tôi thấy tài sản con rồi."],
+["BA","Any questions before case three?","Có câu hỏi gì trước trường hợp ba không ạ?"]],
+k:[{c:"d",t:"Three cases: estimate change, write-up, write-down",kw:[["estimate"],["write up","writeup"],["write down","writedown"]]},
+{c:"d",t:"Useful life change: cost and book value unchanged, schedule regenerated",kw:[["schedule","regenerat*","same","unchanged"]]},
+{c:"d",t:"A write-up creates a child asset",kw:[["child"]]}]},
+
+{id:"L16",g:"demo",lv:"B2",t:"Talking outcomes, not templates",vi:"Nói về kết quả, không sa vào mẫu file",
+sit:"Bạn đề xuất cột mới cho file import, khách chỉ quan tâm kết quả.",goal:"Chuyển sang nói theo kết quả và cam kết demo.",
+d:[["BA","For credit cards, I propose adding a card number column to the import file.","Với thẻ tín dụng, tôi đề xuất thêm cột số thẻ vào file import."],
+["Client","I don't care about the template. I care that the import works.","Tôi không quan tâm mẫu file. Tôi quan tâm việc import chạy được."],
+["BA","Understood. The outcome is that users can import credit card transactions with the card number.","Tôi hiểu. Kết quả là người dùng import được giao dịch thẻ tín dụng kèm số thẻ."],
+["Client","Is that in your scope?","Việc đó có trong phạm vi của bạn không?"],
+["BA","Yes, it's in the credit reconciliation ticket.","Có, nó nằm trong ticket đối chiếu thẻ tín dụng."],
+["Client","Then show me it working next time.","Vậy lần sau cho tôi xem nó chạy."],
+["BA","Will do. I'll demo it in the next session.","Vâng. Tôi sẽ demo ở buổi sau."]],
+k:[{c:"d",t:"Users can import credit card transactions with the card number",kw:[["card number","card"],["import*"]]},
+{c:"d",t:"It's in scope (credit reconciliation ticket)",kw:[["scope","ticket","reconciliation"]]},
+{c:"a",t:"BA demos the working import next session",kw:[["demo*","show*"],["next"]]}]},
+
+{id:"L17",g:"demo",lv:"B2–C1",t:"Committing on an unknown edge case",vi:"Cam kết khi gặp tình huống chưa có lời giải",
+sit:"Khách hỏi về thẻ bị mất và thẻ thay thế từ nguồn dữ liệu ngân hàng.",goal:"Thừa nhận chưa biết, hứa hỏi ai, hỏi gì, khi nào.",
+d:[["Client","If a card is lost, the bank sends a new number. What happens in our system?","Nếu mất thẻ, ngân hàng cấp số mới. Hệ thống mình xử lý sao?"],
+["BA","We don't know yet how the feed provider sends that.","Chúng tôi chưa biết nhà cung cấp dữ liệu gửi thông tin đó thế nào."],
+["Client","It happens all the time. We can't go live without an answer.","Chuyện này xảy ra suốt. Không có câu trả lời thì không go-live được."],
+["BA","Agreed. I'll ask the provider this week whether the feed includes a card change identifier.","Đồng ý. Tuần này tôi sẽ hỏi nhà cung cấp xem dữ liệu có mã báo đổi thẻ không."],
+["Client","And if it doesn't?","Còn nếu không có?"],
+["BA","Then users will need to relink the new card. I'll bring both options by Friday.","Thì người dùng phải liên kết lại thẻ mới. Tôi sẽ mang cả hai phương án đến trước thứ Sáu."]],
+k:[{c:"o",t:"How the feed handles lost or replacement cards is unknown",kw:[["lost","replace*","new number","new card","change"]]},
+{c:"a",t:"BA asks the provider this week",kw:[["provider","ask"],["this week","week"]]},
+{c:"d",t:"Fallback: users relink the new card",kw:[["relink","link*"]]},
+{c:"n",t:"Both options by Friday",kw:[["friday"]]}]},
+
+{id:"L18",g:"ws",lv:"B2–C1",t:"Clarifying scope without saying 'for now'",vi:"Hỏi phạm vi mà không nói 'for now'",
+sit:"Bạn cần biết story có gồm cả bốn loại tỷ lệ chi phí gián tiếp không.",goal:"Hỏi phạm vi trực tiếp dạng A hay B.",
+d:[["BA","To confirm the scope: does this story include all four rate types, or only the provisional rate?","Để xác nhận phạm vi: story này gồm cả bốn loại tỷ lệ, hay chỉ tỷ lệ tạm tính?"],
+["Client","All four. Without them, the year-end true-up won't work.","Cả bốn. Thiếu chúng thì điều chỉnh cuối năm không chạy được."],
+["BA","Understood. Should actual rates be entered manually at first, or calculated from cost pools?","Tôi hiểu. Tỷ lệ thực tế ban đầu nhập tay, hay tính từ các nhóm chi phí?"],
+["Client","Manual at first. Cost pools come later.","Ban đầu nhập tay. Nhóm chi phí làm sau."],
+["BA","Got it. So: four rate types, stored per fiscal year, with actual rates entered manually. I'll log the cost pool link as a separate ticket.","Rõ. Vậy: bốn loại tỷ lệ, lưu theo năm tài chính, tỷ lệ thực tế nhập tay. Tôi sẽ tạo ticket riêng cho phần liên kết nhóm chi phí."],
+["Client","Perfect.","Hoàn hảo."]],
+k:[{c:"d",t:"All four rate types are in scope",kw:[["four","4","all"],["rate*"]]},
+{c:"d",t:"Stored per fiscal year",kw:[["fiscal"]]},
+{c:"d",t:"Actual rates are entered manually at first",kw:[["manual*"]]},
+{c:"a",t:"BA logs the cost pool link as a separate ticket",kw:[["cost pool*","pool*"],["ticket","separate"]]}]},
+
+{id:"L19",g:"ws",lv:"B2",t:"Stating a calculation rule",vi:"Nói quy tắc tính toán dạng công thức",
+sit:"Bạn giải thích cách chia phí cố định theo tháng.",goal:"Công thức một câu trước, ngoại lệ sau.",
+d:[["BA","Here's the fixed fee logic: the total fee divided by the number of months gives the monthly default.","Đây là logic phí cố định: tổng phí chia cho số tháng ra giá trị mặc định mỗi tháng."],
+["Client","Some customers pay the fee only at the end.","Một số khách chỉ trả phí vào cuối."],
+["BA","Users can edit it. For example, zero each month and the full amount on the last invoice.","Người dùng sửa được. Ví dụ mỗi tháng bằng 0 và toàn bộ ở hóa đơn cuối."],
+["Client","Good. And it can't go over the total?","Tốt. Và không được vượt tổng chứ?"],
+["BA","Correct. The system blocks any amount above the allowed fee.","Đúng. Hệ thống chặn mọi số tiền vượt mức phí cho phép."],
+["Client","Great.","Tuyệt."]],
+k:[{c:"d",t:"Monthly default = total fee ÷ number of months",kw:[["total"],["month*"]]},
+{c:"d",t:"Users can edit it (e.g. 0 monthly, full amount on the last invoice)",kw:[["edit*","change","zero","0"]]},
+{c:"d",t:"The system blocks amounts above the allowed fee",kw:[["block*","exceed*","above","over","cannot","can not"]]}]},
+
+{id:"L20",g:"demo",lv:"B2–C1",t:"Proposing a lock as a question",vi:"Đề xuất khóa dữ liệu bằng câu hỏi",
+sit:"Bạn muốn chặn sửa tỷ lệ sau khi đã tạo hóa đơn điều chỉnh.",goal:"Hỏi dạng A hay B thay vì áp đặt.",
+d:[["BA","After invoices are generated, should we block edits to the final rate, or allow them after users reverse the invoices?","Sau khi đã tạo hóa đơn, ta nên chặn sửa tỷ lệ cuối cùng, hay cho sửa sau khi người dùng đảo hóa đơn?"],
+["Client","Never lock it completely. The numbers can be wrong.","Đừng bao giờ khóa hẳn. Số liệu có thể sai."],
+["BA","Agreed. So the flow is: reverse all, rerun, and generate again.","Đồng ý. Vậy luồng là: đảo tất cả, chạy lại, rồi tạo lại."],
+["Client","And if an invoice has already been paid?","Còn nếu hóa đơn đã được thanh toán?"],
+["BA","Then reversing it creates a credit invoice.","Thì đảo hóa đơn sẽ tạo hóa đơn ghi giảm."],
+["Client","Exactly.","Chính xác."],
+["BA","I'll add a Reverse all button and show it in the next session.","Tôi sẽ thêm nút Reverse all và demo ở buổi sau."]],
+k:[{c:"d",t:"Never fully lock the final rate",kw:[["lock*","block*","never"]]},
+{c:"d",t:"Flow: reverse all, rerun, generate again",kw:[["reverse*"],["rerun","re run","run again"]]},
+{c:"d",t:"A paid invoice is reversed with a credit invoice",kw:[["credit"]]},
+{c:"a",t:"BA adds a Reverse all button and shows it next session",kw:[["button","reverse all"],["next"]]}]},
+
+{id:"L21",g:"demo",lv:"B2",t:"Wrapping up a long meeting",vi:"Kết thúc một buổi họp quá giờ",
+sit:"Buổi họp đã quá giờ, còn một câu hỏi cuối.",goal:"Hỏi nốt, tóm tắt ba ý và nêu bước tiếp theo.",
+d:[["Client","I hope that's the last question. We're running late.","Mong đây là câu hỏi cuối. Chúng ta trễ giờ rồi."],
+["BA","Yes, it's the last one. Should the true-up be capped at the remaining funding?","Vâng, câu cuối. Khoản điều chỉnh có bị giới hạn bởi ngân sách còn lại không?"],
+["Client","I need to check with finance.","Tôi cần hỏi bộ phận tài chính."],
+["BA","Thanks. To recap: we'll rename the screen, allow reverse and rerun, and label it \"Invoice\" with a status. I'll send the update tomorrow.","Cảm ơn anh. Tóm lại: chúng tôi sẽ đổi tên màn hình, cho phép đảo và chạy lại, và gắn nhãn \"Invoice\" kèm trạng thái. Ngày mai tôi gửi bản cập nhật."],
+["Client","Perfect. Good night.","Tuyệt. Chúc ngủ ngon."],
+["BA","Thanks for staying late. Have a good night.","Cảm ơn anh đã ở lại muộn. Chúc anh buổi tối vui vẻ."]],
+k:[{c:"o",t:"Cap the true-up at the remaining funding? Client checks with finance",kw:[["fund*","cap*"],["finance"]]},
+{c:"d",t:"Rename the screen",kw:[["rename*","name"]]},
+{c:"d",t:"Allow reverse and rerun",kw:[["reverse*","rerun"]]},
+{c:"d",t:"Label it \"Invoice\" with a status",kw:[["invoice"],["status"]]},
+{c:"a",t:"BA sends the update tomorrow",kw:[["tomorrow"]]}]},
+
+{id:"L22",g:"demo",lv:"B2–C1",t:"Owning an unconsulted design choice",vi:"Nhận lỗi khi chưa hỏi khách về một quyết định thiết kế",
+sit:"Khách phát hiện phí được phân bổ theo ngày mà bạn chưa từng hỏi.",goal:"Nhận trách nhiệm, rồi đưa lựa chọn.",
+d:[["Client","You allocate the fee by days? Did you ever bring that up?","Bạn phân bổ phí theo ngày à? Bạn đã từng nêu việc này chưa?"],
+["BA","No, I didn't. That's my miss. Allocating by day is more precise for partial months.","Chưa ạ. Đó là sơ suất của tôi. Phân bổ theo ngày chính xác hơn với các tháng lẻ."],
+["Client","But most users just divide by twelve.","Nhưng đa số người dùng chỉ chia cho mười hai."],
+["BA","Understood. Users can already override it. Should we also make the method configurable, by day or by month?","Tôi hiểu. Người dùng đã có thể ghi đè. Ta có nên cho cấu hình cách tính, theo ngày hoặc theo tháng không?"],
+["Client","Yes, by period in general.","Có, theo kỳ nói chung."],
+["BA","OK: by day, month, quarter, or year. I'll log it as an enhancement.","Vâng: theo ngày, tháng, quý hoặc năm. Tôi sẽ ghi thành một yêu cầu cải tiến."]],
+k:[{c:"d",t:"Users can already override the allocated fee",kw:[["override*"]]},
+{c:"d",t:"Make the method configurable by period: day, month, quarter, or year",kw:[["quarter"],["configur*","period","method","day"]]},
+{c:"a",t:"BA logs it as an enhancement",kw:[["enhancement*"]]}]},
+
+{id:"L23",g:"demo",lv:"B2",t:"When the demo doesn't pass",vi:"Khi buổi demo không được duyệt",
+sit:"Khách thấy hóa đơn không có bảng chi tiết theo dòng hợp đồng.",goal:"Thừa nhận và thống nhất bước tiếp theo.",
+d:[["Client","How can the customer tell where the fee comes from?","Làm sao khách hàng biết phí từ đâu ra?"],
+["BA","You're right. Right now, they can't.","Anh nói đúng. Hiện tại họ không biết được."],
+["Client","Then neither ticket can pass.","Vậy cả hai ticket đều không qua được."],
+["BA","Agreed. We'll add a breakdown by CLIN, SLIN, and POP, configurable like other invoices.","Đồng ý. Chúng tôi sẽ thêm bảng chi tiết theo CLIN, SLIN và POP, cấu hình được như các hóa đơn khác."],
+["Client","And show me the time card report.","Và cho tôi xem báo cáo time card."],
+["BA","Will do. I'll demo both again next week.","Vâng. Tuần sau tôi sẽ demo lại cả hai."]],
+k:[{c:"d",t:"Neither ticket passes",kw:[["not pass*","neither","fail*","not passed"]]},
+{c:"d",t:"Add a breakdown by CLIN, SLIN, and POP (configurable)",kw:[["breakdown","clin","pop"]]},
+{c:"a",t:"BA re-demos both next week, with the time card report",kw:[["next week","week"]]}]},
+
+{id:"L24",g:"ws",lv:"B2",t:"Opening a multi-stakeholder refinement",vi:"Mở buổi refinement có nhiều bên",
+sit:"Bạn mở buổi refinement đầu tiên về phát hiện gian lận với năm người tham dự.",goal:"Nêu agenda ba ý và điều bạn cần chốt cuối buổi.",
+d:[["BA","Today is the first refinement for fraud detection.","Hôm nay là buổi refinement đầu tiên về phát hiện gian lận."],
+["BA","I'll cover three things: the combined screen, the three fraud rules, and the review flow.","Tôi sẽ trình bày ba phần: màn hình gộp, ba quy tắc gian lận, và luồng rà soát."],
+["BA","At the end, I'll need your OK on the overall approach.","Cuối buổi, tôi cần mọi người đồng ý với hướng tổng thể."],
+["AI lead","Fine. Are these rules final?","Được. Các quy tắc này đã chốt chưa?"],
+["BA","They're proposals. The technical details will follow this week.","Đây là đề xuất. Chi tiết kỹ thuật sẽ có trong tuần này."],
+["Client","Go ahead.","Bắt đầu đi."]],
+k:[{c:"d",t:"Agenda: combined screen, three fraud rules, review flow",kw:[["screen"],["rule*"],["review"]]},
+{c:"o",t:"The rules are proposals, not final",kw:[["propos*","not final"]]},
+{c:"n",t:"Technical details follow this week",kw:[["this week","week"]]}]},
+
+{id:"L25",g:"ws",lv:"B2–C1",t:"Naming your sources",vi:"Nêu rõ nguồn của đề xuất",
+sit:"Khách hỏi các quy tắc gian lận lấy từ đâu.",goal:"Trả lời bằng nguồn cụ thể và hứa gửi bằng chứng.",
+d:[["Client","Where did you get these rules from?","Bạn lấy các quy tắc này từ đâu?"],
+["BA","From three accounting platforms and two audit guidelines. All three patterns appear in most of them.","Từ ba nền tảng kế toán và hai bộ hướng dẫn kiểm toán. Cả ba mẫu đều xuất hiện ở hầu hết các nguồn đó."],
+["Client","Vendor bank change: what exactly do we detect?","Thay đổi tài khoản ngân hàng của nhà cung cấp: chính xác là ta phát hiện gì?"],
+["BA","Any edit to a vendor's payment details within the set window before a payment.","Bất kỳ chỉnh sửa nào về thông tin thanh toán của nhà cung cấp trong khoảng thời gian đã cài, trước một lần thanh toán."],
+["Client","OK, that's a real risk.","Được, đó là rủi ro thật."],
+["BA","I'll share the comparison table after the call.","Sau buổi này tôi sẽ gửi bảng so sánh."]],
+k:[{c:"n",t:"Sources: three accounting platforms and two audit guidelines",kw:[["three","3"],["two","2"]]},
+{c:"d",t:"Vendor bank change = an edit to payment details within the window before a payment",kw:[["payment","bank"],["window","before","edit*"]]},
+{c:"a",t:"BA shares the comparison table after the call",kw:[["comparison","table"]]}]},
+
+{id:"L26",g:"demo",lv:"B2–C1",t:"Explaining a warning the client doesn't trust",vi:"Giải thích cảnh báo khách không tin",
+sit:"Cảnh báo vẫn còn dù người dùng đã sửa hết dữ liệu.",goal:"Giải thích logic của cảnh báo và nhận lỗi.",
+d:[["Client","Why is this warning still here? She fixed everything.","Sao cảnh báo này vẫn còn? Cô ấy sửa hết rồi mà."],
+["BA","It compares the statement's opening and closing balances with the extracted lines.","Nó so số dư đầu kỳ và cuối kỳ của sao kê với các dòng đã trích xuất."],
+["Client","They match now.","Giờ chúng khớp rồi."],
+["BA","You're right. It should have cleared. That's a defect.","Anh nói đúng. Lẽ ra nó phải mất. Đó là lỗi."],
+["Client","Users shouldn't have to acknowledge something that isn't true.","Người dùng không nên phải xác nhận một điều không còn đúng."],
+["BA","Agreed. So to confirm: warnings must refresh after edits. We'll fix it before the next demo.","Đồng ý. Vậy để xác nhận: cảnh báo phải cập nhật lại sau khi sửa. Chúng tôi sẽ sửa trước buổi demo sau."]],
+k:[{c:"d",t:"The warning compares opening and closing balances with the extracted lines",kw:[["opening","closing","balance*"]]},
+{c:"d",t:"It's a defect",kw:[["defect","bug","error"]]},
+{c:"d",t:"Warnings must refresh after edits",kw:[["refresh*","update*","clear*"]]},
+{c:"a",t:"Fix it before the next demo",kw:[["next demo","before","fix*"]]}]},
+
+{id:"L27",g:"demo",lv:"B2",t:"A limitation you didn't mention",vi:"Một giới hạn bạn chưa báo trước",
+sit:"Khách phát hiện file CSV không có bản xem trước.",goal:"Nhận thiếu sót và đưa giải pháp tối thiểu.",
+d:[["Client","There's no preview for CSV? I don't think you told me that.","CSV không có xem trước à? Tôi nghĩ bạn chưa nói chuyện này."],
+["BA","You're right, I didn't flag it. Preview is only available for PDF files right now.","Anh nói đúng, tôi chưa báo trước. Hiện chỉ file PDF mới có xem trước."],
+["Client","Is that a technical limitation?","Đó là giới hạn kỹ thuật à?"],
+["BA","Dev lead, can we preview CSV files the same way?","Anh dev lead, mình xem trước file CSV theo cách tương tự được không?"],
+["Dev lead","We'll check.","Bọn tôi sẽ kiểm tra."],
+["BA","At a minimum, we'll add a link to the original uploaded file.","Tối thiểu, chúng tôi sẽ thêm đường dẫn đến file gốc đã tải lên."],
+["Client","That works for now.","Tạm thời vậy là được."]],
+k:[{c:"d",t:"Preview is PDF-only today; CSV has no preview",kw:[["csv","pdf"]]},
+{c:"o",t:"Dev lead checks if CSV preview is feasible",kw:[["dev*","check*","feasib*"]]},
+{c:"d",t:"Minimum: a link to the original uploaded file",kw:[["link"],["original","file"]]}]},
+
+{id:"L28",g:"ws",lv:"B2",t:"Owning the follow-up",vi:"Chủ động nhận việc follow-up",
+sit:"Cần ai đó kiểm tra mã tính phí liên kết với trung tâm chi phí thế nào.",goal:"Nhận việc rõ ràng, có hạn chót.",
+d:[["Client","Someone needs to check how charge codes link to cost centers.","Cần có người kiểm tra mã tính phí liên kết với trung tâm chi phí thế nào."],
+["BA","I'll do it. The developer is meeting the Senior BA tomorrow, and I'll join them.","Tôi sẽ làm. Ngày mai developer họp với Senior BA, tôi sẽ tham gia."],
+["Senior BA","Good, join us.","Tốt, tham gia nhé."],
+["Client","When will I hear back?","Khi nào tôi có câu trả lời?"],
+["BA","By Friday, with the required fields and a sample invoice.","Trước thứ Sáu, kèm các trường bắt buộc và một hóa đơn mẫu."],
+["Client","Great.","Tuyệt."]],
+k:[{c:"a",t:"BA checks how charge codes link to cost centers",kw:[["charge code*","charge"],["cost center*","cost"]]},
+{c:"a",t:"BA joins the developer and Senior BA meeting tomorrow",kw:[["tomorrow"]]},
+{c:"n",t:"By Friday: required fields and a sample invoice",kw:[["friday"],["sample","field*"]]}]},
+
+{id:"L29",g:"ws",lv:"B2",t:"When you don't recognize something",vi:"Khi bạn không biết một phần của hệ thống",
+sit:"Khách chỉ vào một tab đã có sẵn mà bạn chưa từng dùng.",goal:"Bình tĩnh nói chưa biết và hứa kiểm tra.",
+d:[["Client","What's that \"Business Units\" tab?","Tab \"Business Units\" kia là gì vậy?"],
+["BA","I'm not sure. I haven't worked with that tab before.","Tôi chưa chắc. Tôi chưa làm việc với tab đó."],
+["Client","It's been there for a while.","Nó có từ lâu rồi."],
+["BA","I'll check how it's used after the call and confirm whether we should rename it \"Internal\".","Sau buổi này tôi sẽ kiểm tra cách nó được dùng và xác nhận có nên đổi tên thành \"Internal\" không."],
+["Client","Yes, keep it consistent.","Đúng, cho thống nhất."],
+["BA","Noted. I'll include it in today's update.","Đã ghi nhận. Tôi sẽ đưa vào bản cập nhật hôm nay."]],
+k:[{c:"o",t:"How the Business Units tab is used",kw:[["business unit*","unit*","tab"]]},
+{c:"o",t:"Whether to rename it \"Internal\" for consistency",kw:[["internal"]]},
+{c:"a",t:"BA checks after the call and includes it in today's update",kw:[["today","check*"]]}]}
+];
+/* ===================== DATA: TERMS THE MACHINE OFTEN MISHEARD ===================== */
+/* w: term, ipa, tip (vi), heard: what transcripts produced instead, s: practice sentence */
+const TERMS=[
+{w:"journal entry",ipa:"/ˈdʒɜːrnl ˈentri/",tip:"Bật âm /dʒ/ đầu như \"j\" trong job, giữ /r/ và /l/ rõ ở journal.",heard:["John 90","technology"],s:"Each run creates one journal entry."},
+{w:"period",ipa:"/ˈpɪriəd/",tip:"Bật hơi /p/ mạnh, nhấn âm đầu PI-ri-əd, kết thúc bằng /d/ nhẹ.",heard:["barrier","parrot"],s:"The run fails if the period is closed."},
+{w:"fiscal year",ipa:"/ˈfɪskl jɪr/",tip:"/f/ cắn môi dưới, giữ cụm /sk/ rõ. Đừng biến thành /v/.",heard:["vehicle year","fecal year"],s:"The reminder follows the fiscal year."},
+{w:"asset",ipa:"/ˈæset/",tip:"Nhấn âm đầu Æ, mở miệng rộng; bật /t/ cuối.",heard:["access","assess"],s:"The asset is in Running status."},
+{w:"depreciation",ipa:"/dɪˌpriːʃiˈeɪʃn/",tip:"Năm âm tiết: di-PRI-shi-EI-shən, nhấn ở EI.",heard:["depression","degradation"],s:"Depreciation is calculated every month."},
+{w:"child asset",ipa:"/tʃaɪld ˈæset/",tip:"/tʃ/ như \"ch\" trong church, bật /d/ cuối child trước khi sang asset.",heard:["tri biscuits","try set"],s:"The increase is held in a child asset."},
+{w:"contract",ipa:"/ˈkɑːntrækt/",tip:"Danh từ nhấn âm đầu KON; giữ cụm /tr/ và /kt/ cuối.",heard:["contrast","contest"],s:"The fee percentage comes from the contract."},
+{w:"transaction",ipa:"/trænˈzækʃn/",tip:"Nhấn âm hai ZAK, /z/ rung, kết thúc /ʃn/.",heard:["technology"],s:"Users can delete it if no transactions are posted."},
+{w:"import",ipa:"/ˈɪmpɔːrt/",tip:"Danh từ nhấn IM; ngậm môi ở /m/ rồi bật /p/, kết thúc /t/.",heard:["inbox"],s:"Users import transactions with the template."},
+{w:"upload",ipa:"/ˈʌploʊd/",tip:"Nhấn UP, /p/ bật hơi, /oʊ/ tròn môi, /d/ cuối.",heard:["block"],s:"Please upload the bank statement."},
+{w:"extract",ipa:"/ɪkˈstrækt/",tip:"Động từ nhấn âm hai STRAKT; giữ cụm /kstr/.",heard:["adjust","eject"],s:"AI extracts the lines from the scanned file."},
+{w:"propose",ipa:"/prəˈpoʊz/",tip:"Nhấn POZ, /z/ cuối rung. Đừng nói promote: hai từ khác nghĩa.",heard:["promote"],s:"Let me propose the flow for this case."},
+{w:"prefer",ipa:"/prɪˈfɜːr/",tip:"Bật /p/ đầu thật rõ, nếu không người nghe sẽ hiểu là refer.",heard:["refer"],s:"Which option do you prefer?"},
+{w:"net balance",ipa:"/net ˈbæləns/",tip:"Net ngắn, dứt khoát bằng /t/. Đừng kéo thành next.",heard:["next","neck"],s:"The net balance is shown in brackets."},
+{w:"context",ipa:"/ˈkɑːntekst/",tip:"Nhấn KON, giữ cụm /kst/ cuối, không đọc thành contest.",heard:["contest"],s:"Let me give you some business context first."},
+{w:"post",ipa:"/poʊst/",tip:"Bật hơi /p/, /oʊ/ tròn môi, giữ /st/ cuối.",heard:["board"],s:"We should post it right away."},
+{w:"job",ipa:"/dʒɑːb/",tip:"/dʒ/ như \"j\", miệng mở ở /ɑː/, ngậm môi ở /b/.",heard:["chop","top"],s:"Filter the job list by Failed run."},
+{w:"cost center",ipa:"/kɔːst ˈsentər/",tip:"Giữ /st/ trong cost, đừng nuốt thành call.",heard:["call center"],s:"Costs roll up to the cost center."},
+{w:"fraud",ipa:"/frɔːd/",tip:"/fr/ cắn môi rồi uốn lưỡi, kết thúc /d/.",heard:["prop","park"],s:"Fraud detection adds three new rules."},
+{w:"risk",ipa:"/rɪsk/",tip:"Âm /ɪ/ ngắn, giữ cụm /sk/ cuối.",heard:["rig","race"],s:"Vendor bank changes are a real risk."},
+{w:"fixed fee",ipa:"/fɪkst fiː/",tip:"Fixed kết thúc bằng cụm /kst/, đừng nuốt thành pick.",heard:["pick fee"],s:"The fixed fee is divided by the number of months."},
+{w:"scope",ipa:"/skoʊp/",tip:"Giữ cụm /sk/ đầu và bật /p/ cuối.",heard:["spot"],s:"Is that in your scope?"},
+{w:"card number",ipa:"/kɑːrd ˈnʌmbər/",tip:"/k/ bật hơi, /ɑːr/ mở miệng, /d/ cuối rồi mới sang number.",heard:["pass number","cost number"],s:"Transactions are stored by card number."},
+{w:"year-end",ipa:"/ˌjɪr ˈend/",tip:"Year bắt đầu bằng /j/, nối sang end, nhấn END.",heard:["yen"],s:"The year-end true-up uses the final rates."}
+];
+
+/* ===================== DATA: FRAMES ===================== */
+const FRAMES=[
+{id:"open",t:"Mở đầu có agenda",tpl:"Today I'll cover [three] things: [A], [B], and [C]. At the end, I'll need your [decision] on [X].",
+why:"Ở 5/15 buổi, phần mở đầu dài và không rõ mục tiêu khiến khách khó theo. Một câu agenda đánh số giúp mọi người biết sẽ nghe gì và cần quyết gì.",
+ex:["Today I'll cover three things: the combined screen, the fraud rules, and the review flow.","Today I'd like to confirm one thing: how we handle many-to-one matching.","Today I'll show three cases: an estimate change, a write-up, and a write-down. At the end, I'll ask whether we can mark the story as passed."],
+pr:[{s:"Bạn mở buổi demo đối chiếu ngân hàng. Có hai phần: màn hình import và luồng khớp giao dịch. Cuối buổi cần khách duyệt UI.",m:"Today I'll cover two things: the import screen and the matching flow. At the end, I'll need your approval on the UI."},
+{s:"Bạn mở buổi refinement về bút toán định kỳ: menu, danh sách job, và cách xử lý khi chạy lỗi.",m:"Today I'll cover three things: the menu, the job list, and how we handle failed runs."},
+{s:"Buổi ngắn: chỉ cần khách chốt nhãn của một cột.",m:"Today I'd like to confirm one thing: the label for the open amount column."}],
+kw:[["today"],["cover","show","confirm","walk you through","go through"],["thing*","case*","two","three","one","2","3"]]},
+{id:"decide",t:"Câu hỏi quyết định A hay B",tpl:"Should we [A], or [B]? I'd recommend [A] because [reason].",
+why:"Ở 4 buổi, bạn nói các quy tắc khóa hoặc mặc định như thể đã chốt, và khách phản đối. Đưa hai lựa chọn kèm khuyến nghị giúp khách quyết nhanh mà vẫn thấy được hỏi ý kiến.",
+ex:["Should we block Skip, or allow it after users reverse the invoices? I'd recommend allowing it after a reversal, because numbers can be wrong.","Should the UI support one card per account, or several? I'd recommend several, because one account can have many cardholders.","Should we include this in the current scope, or log it as a separate enhancement?"],
+pr:[{s:"Bạn muốn chặn sửa tỷ lệ sau khi tạo hóa đơn, nhưng khách có thể cần sửa khi số liệu sai.",m:"Should we block edits after invoices are generated, or allow them after users reverse the invoices? I'd recommend allowing them after a reversal, because the numbers can be wrong."},
+{s:"Phí cố định có thể chia theo ngày hoặc theo tháng. Bạn nghĩ theo tháng hợp với người dùng hơn.",m:"Should we allocate the fixed fee by day, or by month? I'd recommend by month, because that's how most users bill."},
+{s:"Đồng nghiệp đề xuất một tính năng mới trong lúc demo. Bạn cần biết đưa vào phạm vi hiện tại hay tách ra.",m:"Should we include it in the current scope, or log it as a separate enhancement? I'd recommend logging it separately, so the current release isn't delayed."}],
+kw:[["should we","should the","shall we","do we"],["or"],["recommend","suggest","prefer","would go with"]]},
+{id:"recap",t:"Chốt cuối buổi",tpl:"To recap: [1], [2], and [3]. I'll [action] by [date].",
+why:"7/15 buổi kết thúc mà không tóm tắt quyết định. Câu chốt có ba ý và một việc có hạn giúp khách yên tâm và tránh hiểu sai.",
+ex:["To recap: we'll rename the screen, allow reverse and rerun, and label it \"Invoice\" with a status. I'll send the update tomorrow.","So to confirm: four columns by default, users can switch to six, and the export matches the screen.","To recap: the UI is approved with the label changes. I'll hand it over to the developers today."],
+pr:[{s:"Vừa chốt: chế độ mặc định bốn cột, có nút chuyển sang sáu cột, file xuất theo màn hình. Bạn sẽ cập nhật đặc tả hôm nay.",m:"To recap: four columns by default, a toggle to six, and the export follows the screen. I'll update the spec today."},
+{s:"Vừa chốt: thêm bảng chi tiết theo CLIN, hai ticket chưa qua. Bạn demo lại tuần sau.",m:"To recap: we'll add a CLIN breakdown, and both tickets stay not passed. I'll demo them again next week."},
+{s:"Vừa chốt: đổi nhãn thành Starting month, hoãn nhắc việc cuối kỳ. Bạn gửi email cập nhật trước thứ Sáu.",m:"To recap: we'll rename the label to Starting month and defer the end-of-period reminder. I'll send an update by Friday."}],
+kw:[["recap","to confirm","summarize","summarise","to sum up"],["i will","we will"],["by","today","tomorrow","next"]]},
+{id:"yes",t:"Có/Không trước, điều kiện sau",tpl:"[Yes/No] — [condition or reason].",
+why:"Ở nhiều buổi, khách hỏi câu Có/Không nhưng phải chờ 4–6 lượt mới nhận được câu trả lời. Nói Yes hoặc No ngay câu đầu giúp buổi họp gọn hơn hẳn.",
+ex:["Yes, as long as no transactions are posted.","No. The invoice number is a dropdown, so manual entry isn't possible.","No, you can't import until all warnings are acknowledged."],
+pr:[{s:"Khách hỏi: Người dùng nhập tay số hóa đơn được không? (Không, đó là danh sách chọn.)",m:"No. It's a dropdown, so manual entry isn't possible."},
+{s:"Khách hỏi: Xóa năm tài chính được không? (Được, nếu chưa có giao dịch ghi sổ.)",m:"Yes, as long as no transactions are posted."},
+{s:"Khách hỏi: Import được khi còn cảnh báo không? (Không, phải xác nhận hết cảnh báo trước.)",m:"No. Users must acknowledge all warnings before they can import."}],
+kw:[["yes","no"]]},
+{id:"unknown",t:"Khi chưa biết câu trả lời",tpl:"We don't know yet. I'll ask [who] about [what] and come back to you by [date].",
+why:"Khi gặp tình huống chưa có lời giải, câu trả lời mơ hồ làm mất uy tín. Nói rõ chưa biết, hỏi ai, hỏi gì và khi nào trả lời thì khách vẫn tin bạn.",
+ex:["We don't know yet. I'll ask the provider this week and come back to you by Friday.","I'm not sure. I'll check how that tab is used after the call and confirm today.","I'll verify it today and confirm by email."],
+pr:[{s:"Khách hỏi về thẻ thay thế từ nguồn dữ liệu ngân hàng. Bạn chưa biết, sẽ hỏi nhà cung cấp trong tuần.",m:"We don't know yet. I'll ask the feed provider how replacement cards are sent and come back to you by Friday."},
+{s:"Khách chỉ vào một màn hình bạn chưa từng dùng.",m:"I'm not sure. I haven't worked with that screen yet. I'll check it after the call and confirm in today's update."},
+{s:"Khách không thấy hộp xác nhận trong bản demo.",m:"It may be missing in this build. I'll verify it today and confirm by email."}],
+kw:[["don't know","do not know","not sure"],["i will"],["by","today","tomorrow","friday","week"]]}
+];
+
+/* ===================== DATA: YOUR SENTENCE → UPGRADED ===================== */
+/* o: original pattern from the meetings (anonymized), b: better, y: why (vi), cat: category */
+const UPG=[
+{o:"We allow user for cancel.",b:"Users can cancel it.",y:"Cấu trúc đúng là \"allow users to + V\". Câu chủ động ngắn với \"can\" tự nhiên hơn.",cat:"Ngữ pháp"},
+{o:"We do not allow user for reverse.",b:"Users can't reverse it.",y:"Dùng \"can't\" thay cho \"do not allow user for\".",cat:"Ngữ pháp"},
+{o:"User have ability for switch back to Running.",b:"Users can switch it back to Running.",y:"Thiếu \"s\" số nhiều; \"ability for\" sai, dùng \"can\".",cat:"Ngữ pháp"},
+{o:"Which one you refer? I refer this one.",b:"Which option do you prefer? I'd recommend this one.",y:"\"Prefer\" (thích hơn) khác \"refer\" (nhắc đến); câu hỏi cần trợ động từ \"do\".",cat:"Dùng từ"},
+{o:"I promote you the solution.",b:"Let me propose the solution.",y:"\"Promote\" là quảng bá, ý bạn là \"propose\" (đề xuất).",cat:"Dùng từ"},
+{o:"Do you want me to clear any flow for you?",b:"Is there any flow you'd like me to clarify?",y:"Nghĩa \"làm rõ\" là \"clarify\", không phải \"clear\".",cat:"Dùng từ"},
+{o:"My prefer, we will give the toggle.",b:"My suggestion is to add a toggle.",y:"\"Prefer\" là động từ; danh từ là \"suggestion\" hoặc \"recommendation\".",cat:"Dùng từ"},
+{o:"I see, I see, I see, I see.",b:"I see what you mean.",y:"Lặp \"I see\" nhiều lần nghe thiếu tự tin. Một câu có nội dung tốt hơn.",cat:"Từ đệm"},
+{o:"Maybe it is the first time we apply the negative values.",b:"Do we already show negative values anywhere in the current reports?",y:"Khẳng định khi chưa chắc dễ bị khách phản bác. Hỏi để kiểm chứng.",cat:"Quá khẳng định"},
+{o:"Are you see my screen?",b:"Can you see my screen?",y:"Câu hỏi dùng \"can\" hoặc \"do\", không dùng \"are + V\".",cat:"Ngữ pháp"},
+{o:"Can you repeat again?",b:"Sorry, could you say that again?",y:"\"Repeat again\" bị thừa; \"could\" lịch sự hơn.",cat:"Ngữ pháp"},
+{o:"Do you want me for demo that?",b:"Shall I demo that?",y:"\"Want me to + V\"; \"Shall I...?\" tự nhiên hơn.",cat:"Ngữ pháp"},
+{o:"For the CPFF, we agreement that the fee is fixed.",b:"For CPFF, we agreed that the fee is fixed.",y:"\"Agreement\" là danh từ; cần động từ quá khứ \"agreed\".",cat:"Ngữ pháp"},
+{o:"So what we should have here is just a provisional rate, for now.",b:"To confirm the scope: does this story include all four rate types, or only the provisional rate?",y:"\"For now\" nghe như đang cắt phạm vi. Hỏi phạm vi trực tiếp dạng A hay B.",cat:"Quá mềm, mơ hồ"},
+{o:"After I generate the document, I do not allow for skip it.",b:"Once invoices are generated, should we block Skip, or allow it after users reverse them?",y:"Đề xuất khóa dữ liệu nên hỏi dạng lựa chọn thay vì áp đặt.",cat:"Quá khẳng định"},
+{o:"By all my researching, calculating by day is more exactly.",b:"Calculating by day is more precise, but your users may prefer monthly. Should we make it configurable?",y:"Đặt nhu cầu người dùng trước \"độ chính xác\" khi bị phản biện.",cat:"Quá khẳng định"},
+{o:"I can adjust it by all your expectation.",b:"You're right: without a CLIN breakdown, the customer can't verify the fee. We'll add it to both invoices.",y:"Nêu đúng vấn đề và hành động cụ thể, thay vì \"theo mong muốn của anh\".",cat:"Quá mềm, mơ hồ"},
+{o:"No, the yellow one, it just information give you.",b:"It compares the opening and closing balances with the extracted lines. It should clear once they match.",y:"Trả lời câu \"nó muốn nói gì\" bằng logic: \"It compares A with B\".",cat:"Chưa rõ ý"},
+{o:"Can you check with the dev, or I will check?",b:"I'll check with the developer and update you by Friday.",y:"BA nên chủ động nhận việc, kèm hạn chót.",cat:"Quá mềm, mơ hồ"},
+{o:"Does it dependent for the discussed or it just the defer?",b:"Is this a hard dependency, or can we defer it?",y:"\"Dependent\" là tính từ; câu hỏi cần trợ động từ đúng.",cat:"Ngữ pháp"},
+{o:"OK, I will take that.",b:"To recap: we'll rename the screen and allow reverse and rerun. I'll send the update tomorrow.",y:"Cuối buổi cần tóm tắt quyết định và nêu bước tiếp theo.",cat:"Thiếu chốt"},
+{o:"So today we're going to be demo the invoice. Let me walk through you the ticket.",b:"Today we'll demo the invoice. Let me walk you through the ticket.",y:"\"Be demo\" sai; cấu trúc đúng là \"walk you through\".",cat:"Ngữ pháp"},
+{o:"I do, I believe I do, and I see also...",b:"Yes. I confirmed it with our accounting consultant on June 12. I'll send you the reference.",y:"Khi bị hỏi nguồn, nêu nguồn, ngày và hứa gửi bằng chứng.",cat:"Quá mềm, mơ hồ"},
+{o:"Good night. Have a nice dream.",b:"Thanks for staying late. Have a good night.",y:"\"Have a nice dream\" quá thân mật trong bối cảnh công việc.",cat:"Quá thân mật"},
+{o:"Are you for go ahead?",b:"Shall we go ahead?",y:"Câu hỏi sai cấu trúc; dùng \"Shall we...?\".",cat:"Ngữ pháp"},
+{o:"Do you have any attest on the UI?",b:"Any feedback on the UI?",y:"\"Attest\" sai nghĩa; dùng \"feedback\".",cat:"Dùng từ"},
+{o:"The final screen, it will be displayed the open amount.",b:"The final screen shows only the open amount.",y:"Bị động sai và thừa chủ ngữ; câu chủ động ngắn rõ hơn.",cat:"Ngữ pháp"},
+{o:"So are you still aware and good for the approach?",b:"Are you OK with this approach?",y:"\"Aware\" (biết) không đúng nghĩa ở đây.",cat:"Dùng từ"}
+];
+
+/* ===================== DATA: CLIENT QUESTION BANK ===================== */
+/* q: client question, p: reusable pattern, m: model answer */
+const QB=[
+{q:"Will the export match the screen view?",p:"Yes. The export follows the active view. If you're on [view A], the file shows [A].",m:"Yes. The export follows the active view. If you're on the net view, the file shows the net view."},
+{q:"How do we show negative values?",p:"Currently we show them as [X]. To stay consistent with your other reports, we'll use [Y]. Can you confirm?",m:"Currently we show a minus sign. To stay consistent with your other reports, we'll use brackets. Can you confirm?"},
+{q:"Why did you remove this feature?",p:"Under [standard], [feature] isn't needed. If your users need it in practice, we can add it in [phase]. Which do you prefer?",m:"IAS 16 doesn't include it, so I removed it. If your users need it in practice, we can add it in the next phase. Which do you prefer?"},
+{q:"What's the default?",p:"By default, we show [A]. Users can [filter or switch] to see [B].",m:"By default, we show parent assets only. Users can use a filter to see child assets."},
+{q:"If they deactivate and reactivate, what happens to the missed periods?",p:"Missed periods aren't backfilled. If users need an entry for [period], they create it manually.",m:"Missed periods aren't backfilled. If users need an entry for those periods, they create it manually."},
+{q:"What else can make a run fail?",p:"There are two causes: [A] and [B]. In both cases, the user gets [notification] and can retry after [action].",m:"There are two causes: the period is locked, or it's closed. In both cases, the user gets a notification and can retry after reopening the period."},
+{q:"Is this one entry or several?",p:"Several: one per [unit]. What you see here is only the [formula].",m:"Several: one per job per run. What you see here is only the naming formula."},
+{q:"Why is this in Admin and not in Accounting?",p:"We placed it in [A] because [reason]. The risk is [risk]. We can [option 1] or [option 2]. Which do you prefer?",m:"We placed it in Admin to keep system settings in one place. The risk is that accountants might miss it. We can keep it there and rename it, or move it later. Which do you prefer?"},
+{q:"When is this being delivered?",p:"It's targeted for [release or quarter]. [Dependency, if any].",m:"It's targeted for the second quarter, in Release 2.4."},
+{q:"They can delete it if nothing is posted, right?",p:"Yes, as long as [condition]. Once [event], [rule].",m:"Yes, as long as no transactions are posted. Once something is posted, delete is blocked."},
+{q:"Is there a confirmation before users skip a run?",p:"Yes, users see [message]. Let me show you. / I'll double-check and confirm by [time].",m:"There should be. Let me show you. If it's missing, I'll confirm by email today."},
+{q:"Has the AI lead been involved in this?",p:"Not yet. We'll set up a session with [person] before [step] and share [material] in advance.",m:"Not yet. We'll set up a session with the AI lead before refinement and share the material in advance."},
+{q:"What will the final screen show?",p:"The final screen shows [A] and [B]. [C] appears only when [condition].",m:"It shows the original amount and the open amount. The amount to use appears only when you match."},
+{q:"What happens at period end?",p:"[Items] stay available in the next period until [condition].",m:"Open amounts stay available in the next period until they're fully matched."},
+{q:"Did you confirm this with an expert, or just use AI?",p:"I confirmed it with [role] on [date]. AI was only for initial research. I'll share the reference after the meeting.",m:"I confirmed it with our accounting consultant on June 12. AI was only for initial research. I'll share the reference after the meeting."},
+{q:"How do we handle replacement cards from the bank feed?",p:"We don't know yet. I'll ask [provider] about [question] and report back by [date].",m:"We don't know yet. I'll ask the provider how the feed sends replacement cards and report back by Friday."},
+{q:"Is this a 'for now' thing?",p:"No, it's in this story's scope. The only part we're deferring is [X], which is logged as [ticket].",m:"No, it's in this story's scope. The only part we're deferring is the cost pool link, which is logged as a separate ticket."},
+{q:"Can users enter the invoice number manually?",p:"No. It's [control], so [result].",m:"No. It's a dropdown, so manual entry isn't possible."},
+{q:"What if the numbers are wrong?",p:"Users can [step 1], [step 2], and [step 3].",m:"Users can reverse all generated invoices, rerun with the corrected rate, and generate them again."},
+{q:"Did you ever bring that up as part of your solution?",p:"No, I didn't. That's my miss. Here's my reasoning: [X]. Would you prefer [A] or [B]?",m:"No, I didn't. That's my miss. I chose it because it's more precise. Would you prefer to calculate by day or by month?"},
+{q:"Where did you get these rules from?",p:"From [named sources]. [How common they are]. I'll share the comparison table.",m:"From three accounting platforms and two audit guidelines. All three patterns appear in most of them. I'll share the comparison table."},
+{q:"Is this a rule or AI?",p:"Detection is [rule-based or AI]. AI [role] and learns from [feedback].",m:"Detection is rule-based. AI assigns a confidence score and learns from reviewer feedback."},
+{q:"What is this warning trying to tell me?",p:"It compares [A] with [B]. If they differ, [risk]. It should clear when [condition].",m:"It compares the opening and closing balances with the extracted lines. If they differ, some lines may be missing. It should clear once they match."},
+{q:"Is that a technical limitation?",p:"[Yes, partly, or no]. [Reason]. As a minimum, [workaround]. [Owner] will check [full solution].",m:"Partly. Preview works for PDF files only. As a minimum, we'll add a link to the original file, and the dev lead will check whether a full preview is feasible."},
+{q:"Who's following up?",p:"I will. I'll meet [person] on [day] and update you by [date].",m:"I will. I'll meet the developer on Thursday and update you by Friday."},
+{q:"Is this a dependency?",p:"Yes. [Feature A] needs [decision] from [feature B]. Both are due [date]. I'll align with [owner] by [date].",m:"Yes. This story needs the charge code decision from the cost center feature. Both are due in December, and I'll align with the Senior BA this week."}
+];
+
+/* ===================== DATA: VOCABULARY ===================== */
+const VOCRAW=[
+["Reports & ledger","Báo cáo và sổ cái",`trial balance|bảng cân đối số phát sinh|The trial balance shows opening and ending balances.
+net balance|số dư thuần|The net balance equals debit minus credit for debit-nature accounts.
+normal balance|số dư thông thường (bên Nợ hoặc Có)|We calculate the net amount by the account's normal balance.
+export|xuất file|The export follows the active view.
+brackets|dấu ngoặc (biểu thị số âm)|Negative values are shown in brackets.
+journal entry|bút toán|Each run creates one journal entry.
+general ledger|sổ cái|The menu sits between Journal Entry and General Ledger.
+post|ghi sổ|Recurring entries are posted automatically.
+posted transaction|giao dịch đã ghi sổ|Users can delete it if no transactions are posted.
+chart of accounts|hệ thống tài khoản|Accountants upload the chart of accounts in Accounting.`],
+["Fixed assets","Tài sản cố định",`fixed asset|tài sản cố định|The fixed asset is in Running status.
+depreciation|khấu hao|Depreciation is calculated monthly.
+depreciable value|giá trị phải khấu hao|A write-down reduces the remaining depreciable value.
+residual value|giá trị thu hồi ước tính|Changing the residual value only recalculates upcoming rows.
+useful life|thời gian sử dụng hữu ích|I change only the useful life.
+write-up|ghi tăng giá trị|A write-up creates a child asset.
+write-down|ghi giảm giá trị|A write-down posts a negative entry linked to the asset.
+revaluation|đánh giá lại|Each revaluation creates a new child asset.
+child asset|tài sản con|The increase is held in a child asset.
+book value|giá trị còn lại|The book value equals the parent plus all children.
+acquisition cost|nguyên giá|The acquisition cost stays the same.
+disposal|thanh lý|On disposal, we use the book value at the disposal date.`],
+["Periods & recurring entries","Kỳ kế toán và bút toán định kỳ",`accounting period|kỳ kế toán|A run fails if the accounting period is locked or closed.
+fiscal year|năm tài chính|The reminder follows the fiscal year.
+adjustment period|kỳ điều chỉnh|We won't add an adjustment period unless someone asks for it.
+recurring journal entry|bút toán định kỳ|The recurring journal entry has its own menu.
+run day|ngày chạy|Users choose the run day.
+failed run|lần chạy lỗi|Filter the list by Failed run.
+reactivate|kích hoạt lại|When a job is inactive, users can only reactivate it.
+auto-post|tự động ghi sổ|Recurring entries are auto-posted, with no approval step.
+end-of-period reminder|nhắc việc cuối kỳ|The end-of-period reminder follows the fiscal year.
+defer|hoãn lại|We'll defer the reminder until the fiscal year feature is live.`],
+["Bank & card reconciliation","Đối chiếu ngân hàng và thẻ",`bank reconciliation|đối chiếu ngân hàng|Bank reconciliation matches bank lines with journal entries.
+bank statement line|dòng sao kê ngân hàng|Each bank statement line can match several entries.
+partial match|khớp một phần|A partial match leaves an open amount.
+many-to-one matching|khớp nhiều-một|We now support many-to-one matching.
+open amount|số tiền chưa khớp|The open amount carries over to the next period.
+opening balance|số dư đầu kỳ|The opening balance plus transactions should equal the closing balance.
+closing balance|số dư cuối kỳ|The closing balance doesn't match the extracted lines.
+bank feed|nguồn dữ liệu ngân hàng tự động|The bank feed sends new card numbers.
+replacement card|thẻ thay thế|A replacement card may have a new number.
+cardholder|chủ thẻ|Users can filter by cardholder.
+sign reversal|đảo dấu|Credit card amounts need a sign reversal.
+internal bank transfer|chuyển khoản nội bộ|An internal bank transfer goes through the transit account.
+transit account|tài khoản trung gian|Internal transfers go through the transit account.`],
+["Contracts & invoices","Hợp đồng và hóa đơn",`fixed fee|phí cố định|The fixed fee is divided by the number of months.
+provisional rate|tỷ lệ tạm tính|Invoices use the provisional rate.
+true-up|điều chỉnh chênh lệch cuối kỳ|The true-up applies the final approved rates.
+cost pool|nhóm tập hợp chi phí|Cost pools drive the actual rates.
+overhead|chi phí chung|Overhead excludes subcontractor labor.
+period of performance|thời gian thực hiện hợp đồng|There is one true-up invoice per period of performance.
+credit invoice|hóa đơn ghi giảm|If the invoice is paid, issue a credit invoice.
+remaining funding|ngân sách còn lại|The true-up can't exceed the remaining funding.
+blended rate|tỷ lệ gộp|A blended rate hides the 8% and 10% fees.
+subtotal|tổng phụ|Show a subtotal before the fee.
+cumulative amount|số lũy kế|Show the cumulative billed amount per line.
+breakdown|bảng chi tiết|Add a breakdown by contract line.`],
+["Controls & AI","Kiểm soát và AI",`duplicate detection|phát hiện trùng lặp|Duplicate detection warns users about similar invoices.
+tolerance|ngưỡng chênh lệch cho phép|The tolerance is 5% or 100 dollars.
+fraud detection|phát hiện gian lận|Fraud detection adds three new rules.
+anomaly detection|phát hiện bất thường|Anomaly detection already exists.
+confidence score|điểm tin cậy|Severity is based on the confidence score.
+false positive|cảnh báo nhầm|Reviewers can mark it as a false positive.
+statement extraction|trích xuất sao kê|AI handles statement extraction for scanned files.
+acknowledge|xác nhận đã đọc|Users must acknowledge all warnings before import.
+audit trail|dấu vết kiểm toán|The history log keeps an audit trail.
+cost center|trung tâm chi phí|Costs roll up to the cost center.
+charge code|mã tính phí|Each department has its own charge codes.
+expense allocation|phân bổ chi phí|One invoice line can be allocated to two charge codes.`],
+["Project talk","Ngôn ngữ dự án",`scope|phạm vi|Is that in your scope?
+enhancement|yêu cầu cải tiến|Let's log it as an enhancement.
+dependency|sự phụ thuộc|This story has a dependency on the charge code solution.
+acceptance criteria|tiêu chí nghiệm thu|I'll add that to the acceptance criteria.
+edge case|tình huống biên|A lost card is an important edge case.
+known limitation|giới hạn đã biết|Let's start with the known limitations.
+override|ghi đè|Users can override the fee.
+sign-off|phê duyệt chính thức|We need your sign-off before handover.
+handover|bàn giao|The UI is approved for handover to the developers.
+follow up|theo dõi, phản hồi lại|I'll follow up with the provider this week.
+refinement|buổi làm rõ yêu cầu|Today is the first refinement for fraud detection.
+workaround|cách xử lý tạm thời|At a minimum, we'll add a link as a workaround.`]];
+const VOC=VOCRAW.map(([t,vi,raw])=>({t,vi,w:raw.trim().split("\n").map(l=>l.split("|").map(s=>s.trim()))}));
+
+/* ===================== STATE ===================== */
+const KEY="meetingtalk_v1";
+function defS(){return{v:1,streak:0,last:null,rate:1,mode:"part",showVi:false,cur:null,les:{},pr:{},w:{},dx:{},up:{},qb:{},fr:{},lr:{},lrLog:[],day:{d:-1,done:{}}}}
+let S=defS();
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==="object")S=Object.assign(defS(),o)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dstr(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dayIdx(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)}
+function touch(){const t=dstr(new Date());if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);S.streak=(S.last===dstr(y))?S.streak+1:1;S.last=t;save()}updTop()}
+function updTop(){const c=document.getElementById("cStreak");if(c)c.textContent=(S.streak||0)+" ngày"}
+function dayDone(k){if(S.day.d!==dayIdx())S.day={d:dayIdx(),done:{}};S.day.done[k]=1;save()}
+function isDayDone(k){return S.day.d===dayIdx()&&!!S.day.done[k]}
+/* spaced repetition (shared) */
+const INT=[0,1,3,7,14,30];
+function srsMark(map,key,ok){const t=dayIdx();const c=map[key]||{b:0,d:t};const due=!map[key]||c.d<=t;
+if(ok){if(due){c.b=Math.min(5,c.b+1);c.d=t+INT[c.b]}}else{c.b=0;c.d=t+1}map[key]=c;save();return c}
+function srsDue(map){const t=dayIdx();return Object.keys(map).filter(k=>map[k].d<=t)}
+const lesSt=id=>S.les[id]||(S.les[id]={dict:{},sh:{},notes:null,nt:{},plays:0,done:false});
+
+/* ===================== HELPERS ===================== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wcount=s=>(String(s).trim().match(/[A-Za-z0-9'’-]+/g)||[]).length;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const pct=x=>x==null?"–":Math.round(x*100)+"%";
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const IC={play:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>',
+stop:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+mic:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+meet:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="11" r="2" fill="currentColor"/><circle cx="15" cy="11" r="2" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+say:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+wave:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+card:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+redo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function softFocused(){const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))}
+function toast(m){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+let T=[],WHO={},MICCB={};
+function reg(text,who){T.push(text);const k=T.length-1;WHO[k]=who||"BA";return k}
+const ROLE={"BA":{n:"Bạn (BA)",a:"BA",c:"c-BA",loc:"en-US",g:"f"},"Client":{n:"Client",a:"C",c:"c-Client",loc:"en-US",g:"m"},"Senior BA":{n:"Senior BA",a:"SB",c:"c-Senior",loc:"en-GB",g:"f"},"AI lead":{n:"AI lead",a:"AI",c:"c-AI",loc:"en-AU",g:"m"},"Dev lead":{n:"Dev lead",a:"D",c:"c-Dev",loc:"en-IN",g:"m"}};
+const role=sp=>ROLE[sp]||ROLE.Client;
+function spChip(sp){const r=role(sp);return '<span class="sp '+r.c+'"><span class="av" aria-hidden="true">'+r.a+'</span><span>'+esc(r.n)+'</span></span>'}
+
+/* ===================== VOICES ===================== */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){voices=[]}VCACHE={}}
+let VCACHE={};
+if("speechSynthesis" in window){loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(R.tab==="home")render()}}catch(e){}}
+const isNat=v=>/natural|online|neural|premium|enhanced/i.test(v.name);
+const FEM=/aria|jenny|ava|emma|michelle|samantha|zira|sonia|libby|natasha|neerja|susan|hazel|karen|catherine|allison|joanna|serena|female/i;
+const MAL=/guy|andrew|christopher|eric|roger|brian|steffan|ryan|thomas|william|prabhat|ravi|david|mark|daniel|george|james|alex|fred|male/i;
+function hasNatural(){return voices.some(isNat)}
+function pickVoice(sp){if(VCACHE[sp]!==undefined)return VCACHE[sp];if(!voices.length)return null;const r=role(sp);const lang=v=>v.lang.replace("_","-").toLowerCase();
+let pool=voices.filter(v=>lang(v).startsWith(r.loc.toLowerCase()));if(!pool.length)pool=voices.filter(v=>/en-(us|gb)/.test(lang(v)));if(!pool.length)pool=voices;
+const rank=v=>(isNat(v)?4:0)+((r.g==="f"?FEM:MAL).test(v.name)?2:0)+(lang(v).startsWith(r.loc.toLowerCase())?1:0);
+const used=Object.values(VCACHE).filter(Boolean);
+let best=pool.slice().sort((a,b)=>rank(b)-rank(a)||(used.includes(a)?1:0)-(used.includes(b)?1:0));
+let v=best.find(x=>!used.includes(x))||best[0];VCACHE[sp]=v;return v}
+let speaking=false;
+function say(text,sp,rate){return new Promise(res=>{if(!("speechSynthesis" in window)){toast("Trình duyệt này không đọc được. Hãy mở bằng Microsoft Edge.");return res()}
+try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>{const u=new SpeechSynthesisUtterance(text);const v=pickVoice(sp||"BA");u.lang=role(sp||"BA").loc;if(v){u.voice=v;u.lang=v.lang}u.rate=rate||S.rate;let done=false;const fin=()=>{if(!done){done=true;speaking=false;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,Math.max(5000,text.length*170/(u.rate||1)));speaking=true;try{speechSynthesis.speak(u)}catch(e){fin()}},60)})}
+function sayK(k,rate){say(T[k],WHO[k],rate)}
+
+/* ===================== TEXT NORMALISATION ===================== */
+const NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","20":"twenty","28":"twenty eight","30":"thirty","100":"hundred"};
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘]/g,"'")+" ";
+s=s.replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"can not").replace(/\bcannot\b/g,"can not").replace(/n't\b/g," not").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/'ll\b/g," will").replace(/'d\b/g," would").replace(/\bi'm\b/g,"i am").replace(/\blet's\b/g,"let us").replace(/'s\b/g," is");
+s=s.replace(/%/g," percent").replace(/(\d)([a-z])/g,"$1 $2").replace(/[^a-z0-9' ]+/g," ");
+let t=s.split(/\s+/).filter(Boolean).map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean);
+const out=[];for(let i=0;i<t.length;i++){if(/^[a-z]$/.test(t[i])&&t[i]!=="a"&&t[i]!=="i"&&/^[a-z]$/.test(t[i+1]||"")){let j=i,acc="";while(/^[a-z]$/.test(t[j]||"")){acc+=t[j];j++}out.push(acc);i=j-1}else out.push(t[i])}
+return out.flatMap(w=>(NUM[w]||w).split(" "))}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const near=(a,b)=>a===b?2:(Math.min(a.length,b.length)>=4&&lev(a,b)<=1)?1:0;
+/* align target text with typed/heard text, word by word */
+function align(target,typed,fuzzy){const words=target.split(/\s+/);const toks=[],own=[];words.forEach((w,i)=>norm(w).forEach(t=>{toks.push(t);own.push(i)}));const h=norm(typed);const n=toks.length,m=h.length;
+const eq=(a,b)=>fuzzy?near(a,b)>0:a===b;
+const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=eq(toks[i],h[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+const st=new Array(n).fill(0),usedH=new Array(m).fill(false);let i=0,j=0;while(i<n&&j<m){if(eq(toks[i],h[j])){st[i]=near(toks[i],h[j])===2?2:1;usedH[j]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+const ws=words.map(()=>2);toks.forEach((t,x)=>{ws[own[x]]=Math.min(ws[own[x]],st[x])});
+const exact=st.filter(x=>x===2).length,al=st.filter(x=>x===1).length,extra=h.filter((t,x)=>!usedH[x]);
+let score=n?(exact+.75*al)/n:0;score=Math.max(0,score-Math.min(.15,extra.length*.03));
+return{score,words,ws,extra,heard:typed}}
+function wordsHTML(r){return r.words.map((w,i)=>'<span class="w '+(r.ws[i]===2?"ok":r.ws[i]===1?"al":"miss")+'">'+esc(w)+'</span>').join("")+(r.extra&&r.extra.length?'<div class="heard">Thừa: '+r.extra.map(x=>'<span class="w ex">'+esc(x)+'</span>').join("")+'</div>':"")}
+const LEGEND='<div class="legend"><span><i style="background:var(--okbg);outline:1px solid var(--ok)"></i>đúng</span><span><i style="background:var(--warnbg);outline:1px solid var(--warn)"></i>gần đúng (sai 1 ký tự)</span><span><i style="background:var(--badbg);outline:1px solid var(--bad)"></i>sai hoặc thiếu</span></div>';
+/* keyword matching for notes and free speaking */
+function kwHit(textToks,alt){const star=alt.endsWith("*");const a=norm(alt.replace(/\*$/,""));if(!a.length)return false;
+for(let i=0;i+a.length<=textToks.length;i++){let ok=true;for(let j=0;j<a.length;j++){const t=textToks[i+j];const last=j===a.length-1;if(!(t===a[j]||(last&&star&&t.startsWith(a[j]))||(a[j].length>=5&&near(t,a[j])===1))){ok=false;break}}if(ok)return true}
+const joined=textToks.join("");return a.length>1&&joined.includes(a.join(""))}
+const groupHit=(toks,g)=>g.some(alt=>kwHit(toks,alt));
+const pointHit=(toks,kw)=>kw.every(g=>groupHit(toks,g));
+
+/* ===================== SPEECH RECOGNITION ===================== */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SRERR={"not-allowed":"Chưa có quyền dùng micro. Cho phép micro trong cài đặt trình duyệt rồi thử lại.","service-not-allowed":"Trình duyệt chặn nhận giọng nói. Hãy mở bằng Microsoft Edge hoặc Chrome.","no-speech":"Không nghe thấy giọng nói. Bấm micro rồi nói to, rõ hơn.","audio-capture":"Không tìm thấy micro trên thiết bị.","network":"Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi thử lại."};
+const NOSR='<p class="note" style="margin:0">Trình duyệt này chưa chấm được giọng nói. Hãy mở bằng Microsoft Edge hoặc Chrome trên máy tính, Chrome trên Android, Safari trên iPhone.</p>';
+let activeRec=null;
+function stopRec(btn){if(!activeRec)return false;const same=activeRec._btn===btn;try{activeRec._free?activeRec.stop():activeRec.abort()}catch(e){}if(!activeRec._free){activeRec=null;document.querySelectorAll(".mic.rec").forEach(b=>b.classList.remove("rec"))}return same}
+/* listen once and score against T[k] */
+function listen(k,btn,mode){const out=document.getElementById("res"+k);
+if(!SRC){if(out)out.innerHTML=NOSR;if(MICCB[k])MICCB[k](null);return}
+if(activeRec&&stopRec(btn))return;try{speechSynthesis.cancel()}catch(e){}
+const r=new SRC();r.lang="en-US";r.interimResults=false;r.maxAlternatives=4;r.continuous=false;r._btn=btn;activeRec=r;btn.classList.add("rec");
+if(out)out.innerHTML='<span class="note">Đang nghe... hãy nói ngay.</span>';
+r.onresult=e=>{const alts=Array.from(e.results[0]).map(a=>a.transcript);if(mode==="term"){if(MICCB[k])MICCB[k](alts);return}
+let best=null;alts.forEach(a=>{const d=align(T[k],a,false);if(!best||d.score>best.score)best=d});
+const p=Math.round(best.score*100);if(out)out.innerHTML='<div><span class="sc">'+p+'%</span>'+(p>=85?"Rõ ràng, người nghe hiểu ngay.":p>=65?"Khá ổn. Nói lại các từ gạch đỏ.":"Nghe lại mẫu, nói chậm và rõ từng từ.")+'</div><div style="margin-top:6px">'+wordsHTML(Object.assign({},best,{extra:[]}))+'</div><p class="heard">Máy nghe được: “'+esc(best.heard)+'”</p>';
+if(MICCB[k])MICCB[k](best.score);touch()};
+r.onerror=e=>{if(e.error==="aborted")return;if(out)out.innerHTML='<span class="note">'+(SRERR[e.error]||"Không nhận được giọng nói. Thử lại nhé.")+"</span>"};
+r.onend=()=>{btn.classList.remove("rec");if(activeRec===r)activeRec=null;if(out&&/Đang nghe/.test(out.textContent))out.innerHTML='<span class="note">Không nghe thấy gì. Bấm micro và nói ngay sau đó.</span>'};
+try{r.start()}catch(e){btn.classList.remove("rec");activeRec=null}}
+/* free answer: user taps to start and taps again to stop */
+function listenFree(k,btn){const out=document.getElementById("res"+k);
+if(!SRC){if(out)out.innerHTML=NOSR;if(MICCB[k])MICCB[k](null,"");return}
+if(activeRec&&stopRec(btn))return;try{speechSynthesis.cancel()}catch(e){}
+const r=new SRC();r.lang="en-US";r.continuous=true;r.interimResults=true;r._btn=btn;r._free=true;activeRec=r;btn.classList.add("rec");let fin="";
+if(out)out.innerHTML='<span class="note">Đang nghe... Nói xong thì bấm micro lần nữa để dừng.</span>';
+r.onresult=e=>{let inter="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+" ";else inter+=e.results[i][0].transcript}if(out)out.innerHTML='<p class="heard" style="margin:0">'+esc(fin+inter)+'</p><span class="note">Bấm micro lần nữa để dừng.</span>'};
+r.onerror=e=>{if(e.error==="aborted"||e.error==="no-speech")return;if(out)out.innerHTML='<span class="note">'+(SRERR[e.error]||"Không nhận được giọng nói. Thử lại nhé.")+"</span>"};
+r.onend=()=>{btn.classList.remove("rec");if(activeRec===r)activeRec=null;if(!out)return;if(!wcount(fin)){out.innerHTML='<span class="note">Chưa nghe được câu trả lời. Bấm micro và thử lại.</span>';return}
+out.innerHTML='<p class="heard" style="margin:0">Máy nghe được: “'+esc(fin.trim())+'”</p>';if(MICCB[k])MICCB[k](1,fin);touch()};
+try{r.start()}catch(e){btn.classList.remove("rec");activeRec=null}}
+function micBtn(k,fn,big){return '<button class="mic'+(big?" big":"")+'" onclick="'+fn+'('+k+',this)" aria-label="Bấm và nói">'+IC.mic+'</button>'}
+function acts(k,big){return '<div class="acts"><button class="playb" onclick="sayK('+k+')" aria-label="Nghe mẫu">'+IC.play+'</button>'+micBtn(k,"listen",big)+(REC_OK?recBtn(k):"")+(big?'<span class="note">Nghe mẫu, rồi bấm micro và nói theo</span>':"")+'</div><div class="res" id="res'+k+'"></div>'}
+/* record own voice to compare (MediaRecorder) */
+const REC_OK=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+let REC={on:null,mr:null,urls:{}};
+function recBtn(k){const key=T[k];const has=REC.urls[key];return '<button class="recb" onclick="recToggle('+k+',this)">Ghi âm giọng mình</button>'+(has?'<button class="recb" onclick="recPlay('+k+')">Nghe lại giọng mình</button>':"")}
+async function recToggle(k,btn){const key=T[k];if(REC.mr&&REC.on===key){try{REC.mr.stop()}catch(e){}return}
+if(REC.mr){try{REC.mr.stop()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st);const ch=[];mr.ondataavailable=e=>ch.push(e.data);
+mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(REC.urls[key])URL.revokeObjectURL(REC.urls[key]);REC.urls[key]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"}));REC.mr=null;REC.on=null;render()};
+REC.mr=mr;REC.on=key;mr.start();btn.classList.add("on");btn.textContent="Dừng ghi âm"}catch(e){toast("Không mở được micro để ghi âm. Kiểm tra quyền micro của trình duyệt.")}}
+function recPlay(k){const u=REC.urls[T[k]];if(!u)return;try{speechSynthesis.cancel()}catch(e){}const a=new Audio(u);a.play().catch(()=>toast("Không phát được bản ghi."))}
+function stopAll(){playTok++;try{speechSynthesis.cancel()}catch(e){}if(activeRec){try{activeRec.abort()}catch(e){}activeRec=null}if(REC.mr){try{REC.mr.stop()}catch(e){}}}
+
+/* ===================== ROUTER ===================== */
+let R={tab:"home"},FC=null,DR=null,UPS=null,QS=null,DXR=null,playTok=0;
+const TABS=[["home","Hôm nay",IC.home],["les","Bài họp",IC.meet],["pron","Phát âm",IC.wave],["talk","Câu nói",IC.say],["voc","Từ vựng",IC.card]];
+function nav(){document.getElementById("navin").innerHTML=TABS.map(([k,l,ic])=>'<button data-t="'+k+'" onclick="go(\''+k+'\')">'+ic+l+'</button>').join("")}
+function go(tab,extra){stopAll();FC=null;DR=null;DXR=null;if(tab!=="talk"){UPS=null;QS=null}R=Object.assign({tab},extra||{});render();window.scrollTo(0,0)}
+function render(){T=[];WHO={};MICCB={};const v=document.getElementById("view");
+v.innerHTML=({home:vHome,les:vLes,pron:vPron,talk:vTalk,voc:vVoc,sync:vSync})[R.tab]();
+const cur=R.tab==="sync"?"home":R.tab;document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===cur?"page":"false"));updTop()}
+function speedHTML(){return '<div class="speed" role="group" aria-label="Tốc độ đọc"><span>Tốc độ</span>'+[[.5,"0.5×"],[.75,"0.75×"],[1,"1×"]].map(([r,l])=>'<button aria-pressed="'+(S.rate===r)+'" onclick="setRate('+r+')">'+l+'</button>').join("")+'</div>'}
+function setRate(r){S.rate=r;save();render()}
+
+/* ===================== PROGRESS METRICS ===================== */
+function lesDone(L){const s=S.les[L.id];return !!(s&&s.done)}
+function dictAvg(){const a=[];Object.values(S.les).forEach(s=>Object.values(s.dict||{}).forEach(x=>a.push(x)));return avg(a)}
+function shAvg(){const a=[];Object.values(S.les).forEach(s=>Object.values(s.sh||{}).forEach(x=>a.push(x)));return avg(a)}
+function notesAvg(){return avg(Object.values(S.les).filter(s=>s.notes!=null).map(s=>s.notes))}
+function termMastered(w){const p=S.pr[w];return !!(p&&p.n>=3&&(p.days||[]).length>=2)}
+const ALLW=[];VOC.forEach((tp,ti)=>tp.w.forEach(w=>ALLW.push({w:w[0],m:w[1],x:w[2],ti})));
+const wb=w=>S.w[w]?S.w[w].b:0;
+function vocDue(){const t=dayIdx();return ALLW.filter(x=>S.w[x.w]&&S.w[x.w].d<=t)}
+function vocNew(){return ALLW.filter(x=>!S.w[x.w])}
+function nextLesson(){if(S.cur){const L=LESSONS.find(x=>x.id===S.cur);if(L&&!lesDone(L))return L}return LESSONS.find(L=>!lesDone(L))||LESSONS[dayIdx()%LESSONS.length]}
+
+/* ===================== HOME ===================== */
+function plan(){const L=nextLesson();const due=vocDue().length,nw=Math.min(5,vocNew().length),dx=srsDue(S.dx).length,up=srsDue(S.up).length,lr=lrDue().length;
+const terms=TERMS.filter(t=>!termMastered(t.w)).length;const fi=dayIdx()%2;
+const t=[];
+t.push({k:"rev",ic:IC.redo,t:"Ôn tập nhanh",sub:(due+dx+up+lr)?[due?due+" từ":"",dx?dx+" câu nghe sai":"",lr?lr+" bài nghe lại":"",up?up+" câu nâng cấp":""].filter(Boolean).join(", ")+" đến hạn":"Không có gì đến hạn. Học "+nw+" từ mới",min:3,on:"startReview()"});
+t.push({k:"les",ic:IC.meet,t:L.t,sub:"Bài họp: nghe, gõ lại, shadowing, ghi thông tin",min:8,on:"openLesson('"+L.id+"')"});
+t.push({k:"pron",ic:IC.wave,t:"Phát âm 4 thuật ngữ",sub:terms?terms+" thuật ngữ chưa nói chuẩn":"Đã nói chuẩn cả "+TERMS.length+" thuật ngữ. Ôn lại 4 từ",min:2,on:"startDrill()"});
+t.push(fi?{k:"talk",ic:IC.say,t:"Một câu hỏi của khách",sub:"Nghe câu hỏi và trả lời bằng lời",min:2,on:"go('talk',{seg:'qb'});startQB()"}:{k:"talk",ic:IC.say,t:"Một khung câu",sub:"Mở đầu, hỏi A hay B, hoặc chốt cuối buổi",min:2,on:"go('talk',{seg:'fr',id:"+(dayIdx()%FRAMES.length)+"})"});
+t.forEach(x=>x.done=isDayDone(x.k));return t}
+function vHome(){const p=plan();const L=nextLesson();const next=p.find(x=>!x.done);const d=new Date();const dn=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"][d.getDay()];
+const doneN=LESSONS.filter(lesDone).length;const tm=TERMS.filter(t=>termMastered(t.w)).length;
+let h='<section class="hero"><p class="day">'+dn+', '+d.getDate()+'/'+(d.getMonth()+1)+'</p><h1>'+(doneN?"Buổi họp tiếp theo":"Buổi họp đầu tiên")+'</h1><p style="font-size:18px;margin:6px 0 2px"><b>'+esc(L.t)+'</b></p><p class="vi">'+esc(L.sit)+'</p></section>';
+if(voices.length&&!hasNatural())h+='<div class="edge" role="note"><b>Mở bằng Microsoft Edge để có giọng đọc tự nhiên</b>Trình duyệt này chỉ có giọng máy cơ bản. Edge có sẵn giọng "Natural" của Microsoft, miễn phí, rất hợp để shadowing.</div>';
+h+=next?'<button class="btn you wide" style="min-height:52px;font-size:17px;margin:8px 0" onclick="'+next.on+'">Học tiếp: '+esc(next.t)+'</button>':'<div class="fb ok"><strong>Xong kế hoạch hôm nay</strong>Muốn học thêm, chọn một bài họp khác hoặc luyện phát âm.</div>';
+h+='<h2>Hôm nay, khoảng 15 phút</h2><div class="plan">'+p.map(x=>'<button class="task'+(x.done?" done":"")+'" onclick="'+x.on+'"><span class="ico">'+x.ic+'</span><span><b>'+esc(x.t)+'</b><small>'+esc(x.sub)+' · '+x.min+' phút</small></span><span class="st">'+(x.done?"Xong":"Làm")+'</span></button>').join("")+'</div>';
+h+='<h2>Tiến bộ của bạn</h2><div class="stats">'+
+stat(doneN+"/"+LESSONS.length,"bài họp hoàn thành")+stat(pct(dictAvg()),"điểm gõ lại trung bình")+
+stat(tm+"/"+TERMS.length,"thuật ngữ máy đã nghe đúng")+stat(pct(notesAvg()),"ý chính ghi lại được")+
+stat(pct(shAvg()),"điểm shadowing trung bình")+stat(pct(avg(S.lrLog)),"gõ lại khi nghe lại bài sau ≥7 ngày")+stat(String(Object.keys(S.dx).length),"câu nghe sai đang chờ ôn")+stat(Object.values(S.up).filter(x=>x.b>=3).length+"/"+UPG.length,"câu nâng cấp đã thuộc")+'</div>'+
+'<p class="note">Thuật ngữ được tính là nói chuẩn khi máy nhận đúng 3 lần, ở ít nhất 2 ngày khác nhau.</p>';
+h+='<div class="card"><h3>Giọng đọc</h3><p class="note">'+(voices.length?"Đang dùng: Bạn (BA) "+esc(voiceName("BA"))+"; Client "+esc(voiceName("Client"))+".":"Chưa tải được danh sách giọng đọc.")+'</p><div class="row">'+speedHTML()+'<button class="btn ghost sm" onclick="say(\'Thanks for joining. Today I will cover three things.\',\'BA\');setTimeout(()=>say(\'Sure, go ahead.\',\'Client\'),3200)">Nghe thử</button></div></div>';
+h+='<div class="card"><h3>Đổi máy (điện thoại và laptop)</h3><p class="note">Tiến độ lưu trên từng trình duyệt. Tạo mã chuyển ở máy này rồi dán vào máy kia, tiến độ hai máy sẽ được gộp lại.</p><button class="btn ghost" onclick="go(\'sync\')">Chuyển tiến độ</button></div>';
+h+='<p class="foot">Nội dung dựng từ các buổi họp thật đã ẩn danh: công ty Northwind Trading, người và số liệu đều là giả. Tiến độ chỉ lưu trên trình duyệt này. <button class="link" onclick="resetAll()">Xóa tiến độ</button></p>';return h}
+function voiceName(sp){const v=pickVoice(sp);return v?v.name.replace(/^Microsoft /,"").replace(/ - .*$/,""):"giọng mặc định"}
+function stat(b,s){return '<div class="stat"><b>'+esc(b)+'</b><small>'+esc(s)+'</small></div>'}
+function resetAll(){if(confirm("Xóa toàn bộ tiến độ trên trình duyệt này? Không hoàn tác được.")){S=defS();save();render()}}
+
+/* ===================== LESSONS ===================== */
+function openLesson(id){const i=LESSONS.findIndex(x=>x.id===id);S.cur=id;save();go("les",{id:i,step:1})}
+function vLes(){if(R.id!=null)return vLesson();
+const grp=k=>LESSONS.map((L,i)=>[L,i]).filter(([L])=>L.g===k);
+return '<h1 style="margin-top:14px">Bài họp</h1><p class="note">'+LESSONS.length+' đoạn họp ngắn dựng lại từ chính các buổi họp của bạn. Mỗi bài có 4 bước: nghe cả đoạn, gõ lại từng câu, nói theo vai BA, rồi ghi lại thông tin như viết biên bản.</p>'+
+["ws","demo","status"].map(k=>'<h2>'+GROUPS_VI[k]+' <span class="lv">'+GROUPS[k]+'</span></h2><div class="ls">'+grp(k).map(([L,i])=>{const s=S.les[L.id];const dv=s?avg(Object.values(s.dict||{})):null;
+const due=S.lr[L.id]&&S.lr[L.id].d<=dayIdx();return '<button class="li'+(lesDone(L)?" done":"")+(S.cur===L.id&&!lesDone(L)?" cur":"")+'" onclick="openLesson(\''+L.id+'\')"><span><b>'+esc(L.t)+'</b><small>'+esc(L.vi)+'</small></span><span class="meta">'+(due?'<span style="color:var(--you)">Đến hạn nghe lại</span><br>':lesDone(L)?"Xong<br>":"")+(dv!=null?"gõ "+pct(dv):L.lv)+'</span></button>'}).join("")+'</div>').join("")+EXTHTML}
+const EXTHTML='<h2>Nghe thêm người thật</h2><p class="note">Giọng máy giúp luyện cấu trúc câu, nhưng tai cần quen với người thật nói nhanh, nói chen. Mỗi tuần nghe thêm 2–3 bài miễn phí, có transcript:</p><div class="ls">'+[["BBC Learning English: Business English","https://www.bbc.co.uk/learningenglish/english/business-english","Các series tiếng Anh công sở, giọng Anh."],["British Council: B2 listening","https://learnenglish.britishcouncil.org/free-resources/listening/b2","Phỏng vấn kinh doanh, thuyết trình sản phẩm, bản tin kinh tế."],["British Council: Podcasts for professionals","https://learnenglish.britishcouncil.org/business/podcasts-professionals","Họp, xung đột, quản lý; có bài tập."]].map(x=>'<a class="li" href="'+x[1]+'" target="_blank" rel="noopener"><span><b>'+x[0]+'</b><small>'+x[2]+'</small></span><span class="meta">Mở</span></a>').join("")+'</div><p class="note">Cách nghe: lần 1 không xem transcript và ghi 3 ý chính; lần 2 xem transcript; rồi nói theo 5 câu bạn thích.</p>';
+const STEPN=["Nghe","Gõ lại","Nói theo","Ghi lại"];
+function vLesson(){const L=LESSONS[R.id];const s=lesSt(L.id);const st=R.step||1;
+const fin=[s.plays>0,Object.keys(s.dict).length>=L.d.length,Object.keys(s.sh).length>0,s.notes!=null];
+let h='<button class="back" onclick="go(\'les\')">‹ Tất cả bài họp</button><div class="row" style="gap:6px"><span class="lv">'+GROUPS[L.g]+'</span><span class="lv">'+L.lv+'</span></div><h1 style="margin-top:8px">'+esc(L.t)+'</h1><p class="vi">'+esc(L.vi)+'</p>'+
+'<div class="ctx"><b>Tình huống:</b> '+esc(L.sit)+'<br><b>Mục tiêu giao tiếp:</b> '+esc(L.goal)+'</div>'+
+'<ol class="steps" aria-label="Các bước">'+STEPN.map((n,i)=>'<li><button '+(st===i+1?'aria-current="step"':'')+' class="'+(fin[i]&&st!==i+1?"fin":"")+'" onclick="lesStep('+(i+1)+')"><span>'+(fin[i]&&st!==i+1?"✓":i+1)+'</span>'+n+'</button></li>').join("")+'</ol><div style="margin:10px 0">'+speedHTML()+'</div>';
+h+=[stepListen,stepDict,stepShadow,stepNotes][st-1](L,s);return h}
+function lesStep(n){stopAll();DR=null;R.step=n;render();window.scrollTo(0,0)}
+function cast(L){return [...new Set(L.d.map(l=>l[0]))]}
+/* step 1: listen */
+function stepListen(L,s){return '<p>Nghe cả đoạn họp một lần, <b>không nhìn chữ</b>. Để ý: khách cần gì, chốt điều gì, ai làm việc gì.</p>'+
+'<div class="stage" aria-live="polite"><div class="tiles">'+cast(L).map(sp=>{const r=role(sp);return '<div class="tile '+r.c+'" id="tile-'+r.a+'"><div class="big" aria-hidden="true">'+r.a+'</div><div class="nm">'+esc(r.n)+'</div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>'}).join("")+'</div>'+
+'<div class="prog" aria-hidden="true"><i id="lsProg" style="width:0%"></i></div><div class="cap" id="lsCap">'+(s.plays?"Đã nghe "+s.plays+" lần":"Bấm Nghe cả đoạn để bắt đầu")+'</div></div>'+
+'<div class="row"><button class="btn you" onclick="playAll()">'+IC.play+' Nghe cả đoạn</button><button class="btn ghost" onclick="stopAll();stageReset()">'+IC.stop+' Dừng</button></div>'+
+'<p class="note">Thi thật thường chỉ nghe 1–2 lần. Nếu chưa bắt được ý, cứ sang bước 2: gõ lại từng câu sẽ giúp bạn nghe ra.</p><button class="btn wide" style="margin-top:8px" onclick="lesStep(2)">Sang bước 2: Gõ lại từng câu</button>'}
+function stageReset(){document.querySelectorAll(".tile").forEach(t=>t.classList.remove("talk"))}
+async function playAll(){const L=LESSONS[R.id];const s=lesSt(L.id);const tok=++playTok;s.plays++;save();touch();
+for(let i=0;i<L.d.length;i++){if(tok!==playTok)return;stageReset();const t=document.getElementById("tile-"+role(L.d[i][0]).a);if(t)t.classList.add("talk");const cap=document.getElementById("lsCap");if(cap)cap.textContent=role(L.d[i][0]).n+" đang nói ("+(i+1)+"/"+L.d.length+")";const pg=document.getElementById("lsProg");if(pg)pg.style.width=((i+1)/L.d.length*100)+"%";
+await say(L.d[i][1],L.d[i][0]);await wait(380)}
+if(tok!==playTok)return;stageReset();const cap=document.getElementById("lsCap");if(cap)cap.textContent="Đã nghe "+s.plays+" lần";}
+/* step 2: dictation */
+const STOP=new Set("the a an and or but to of in on at for is are was were be been it its this that these those we you they i he she our your their my me us them with as by from so if then than do does did can will would should could have has had not no yes just only also all any one".split(" "));
+function splitWord(w){const m=w.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/);return{pre:m[1],core:m[2],post:m[3]}}
+function hiddenIdx(L,i){const words=L.d[i][1].split(/\s+/);let el=words.map((w,x)=>({x,c:splitWord(w).core})).filter(o=>o.c&&(/\d/.test(o.c)||(o.c.length>=3&&!STOP.has(o.c.toLowerCase()))));if(!el.length)el=words.map((w,x)=>({x,c:splitWord(w).core})).filter(o=>o.c);
+const n=Math.max(1,Math.ceil(el.length*.4));return el.sort((a,b)=>hash(L.id+i+a.c)-hash(L.id+i+b.c)).slice(0,n).map(o=>o.x).sort((a,b)=>a-b)}
+const cmpW=(typed,core)=>{const a=norm(typed).join(""),b=norm(core).join("");return near(a,b)};
+function stepDict(L,s){if(!DR||DR.id!==L.id)DR={id:L.id,i:Object.keys(s.dict).length>=L.d.length?0:Math.min(Object.keys(s.dict).length,L.d.length-1),res:null};
+if(DR.i>=L.d.length)return dictSummary(L,s);
+const line=L.d[DR.i];const k=reg(line[1],line[0]);const mode=S.mode;
+let h=(DR.rt?'<div class="fb mid"><strong>Nghe lại bài sau một thời gian</strong>Gõ cả câu, không xem lời thoại. Kết quả cho biết bạn còn nhớ và nghe ra đoạn này đến đâu.</div>':'')+'<p>Nghe từng câu rồi gõ lại. Nghe bao nhiêu lần cũng được. Lỗi gõ nhỏ (sai 1 ký tự) tính là gần đúng; số viết bằng chữ hay bằng số, viết tắt như <i>we\'ll</i> đều được chấp nhận.</p>'+
+'<div class="seg" role="tablist" aria-label="Kiểu gõ"><button role="tab" aria-selected="'+(mode==="part")+'" onclick="setMode(\'part\')">Điền từ còn thiếu</button><button role="tab" aria-selected="'+(mode==="full")+'" onclick="setMode(\'full\')">Gõ cả câu</button></div>'+
+'<div class="prog"><i style="width:'+(DR.i/L.d.length*100)+'%"></i></div>'+
+'<div class="dline"><div class="hd"><span>Câu '+(DR.i+1)+'/'+L.d.length+'</span>'+spChip(line[0])+'</div><div class="acts"><button class="btn you sm" onclick="sayK('+k+')">'+IC.play+' Nghe câu</button><button class="btn ghost sm" onclick="sayK('+k+',.6)">Nghe chậm</button></div>';
+if(mode==="part"){const hid=hiddenIdx(L,DR.i);h+='<div class="gaptext" style="margin-top:10px">'+line[1].split(/\s+/).map((w,x)=>{if(!hid.includes(x))return esc(w);const p=splitWord(w);const done=DR.res;let cls="";if(done){const r=done.g[x];cls=r===2?"ok":r===1?"al":"miss"}
+return esc(p.pre)+(done?'<span class="w '+cls+'">'+esc(p.core)+'</span>'+(done.t[x]&&done.g[x]!==2?'<small class="note"> ('+esc(done.t[x])+')</small>':''):'<input class="gap" data-x="'+x+'" aria-label="Từ còn thiếu" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:'+Math.max(3,p.core.length+1)+'ch" onkeydown="if(event.key===\'Enter\')dictCheck()">')+esc(p.post)}).join(" ")+'</div>'}
+else{h+=DR.res?'':'<textarea id="dtyped" style="margin-top:10px" placeholder="Gõ lại câu bạn nghe được..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'}
+if(!DR.res)h+='<div class="row" style="margin-top:10px"><button class="btn" onclick="dictCheck()">Kiểm tra</button><button class="link" onclick="dictCheck(true)">Không nghe ra, xem đáp án</button></div>';
+else{const p=Math.round(DR.res.score*100);h+='<div class="res" id="dres"><div><span class="sc">'+p+'%</span>'+(p>=90?"Rất tốt.":p>=70?"Khá. Xem lại các từ tô màu.":"Câu này nên ôn lại. App sẽ đưa nó vào phần ôn câu nghe sai.")+'</div>'+(mode==="full"?'<div style="margin-top:6px">'+wordsHTML(DR.res)+'</div>'+LEGEND:'<p style="margin:6px 0 0">'+esc(line[1])+'</p>')+(S.showVi?'<p class="vi">'+esc(line[2])+'</p>':'')+'</div>'+
+'<div class="row" style="margin-top:10px"><button class="btn you" onclick="dictNext()">'+(DR.i<L.d.length-1?"Câu tiếp":"Xem kết quả")+'</button><button class="btn ghost sm" onclick="DR.res=null;render()">Gõ lại câu này</button><label class="note"><input type="checkbox" '+(S.showVi?"checked":"")+' onchange="S.showVi=this.checked;save();render()"> Hiện nghĩa tiếng Việt</label></div>'}
+h+='</div>';setTimeout(()=>{const e=document.querySelector(".gap,#dtyped");if(e&&DR&&!DR.res&&!softFocused())e.focus({preventScroll:true})},30);return h}
+function setMode(m){S.mode=m;save();if(DR)DR.res=null;render()}
+function dictCheck(giveUp){const L=LESSONS[R.id];const line=L.d[DR.i];let res;
+if(S.mode==="part"){const hid=hiddenIdx(L,DR.i);const words=line[1].split(/\s+/);const g={},t={};let sc=0;
+hid.forEach(x=>{const inp=document.querySelector('.gap[data-x="'+x+'"]');const v=giveUp?"":(inp?inp.value:"");t[x]=v.trim();const r=v.trim()?cmpW(v,splitWord(words[x]).core):0;g[x]=r;sc+=r===2?1:r===1?.75:0});
+if(!giveUp&&hid.every(x=>!t[x])){toast("Hãy điền ít nhất một từ, hoặc bấm xem đáp án.");return}
+res={score:sc/hid.length,g,t}}
+else{const e=document.getElementById("dtyped");const v=giveUp?"":(e?e.value:"");if(!giveUp&&!v.trim()){toast("Hãy gõ câu bạn nghe được, hoặc bấm xem đáp án.");return}res=align(line[1],v,true)}
+DR.res=res;if(DR.rt)DR.rt[DR.i]=res.score;const s=lesSt(L.id);s.dict[DR.i]=Math.max(s.dict[DR.i]||0,res.score);
+const key=L.id+":"+DR.i;if(res.score<.7)srsMark(S.dx,key,false);else if(S.dx[key])srsMark(S.dx,key,true);
+checkDone(L);save();touch();render()}
+function dictNext(){DR.i++;DR.res=null;render();const L=LESSONS[R.id];const i=DR.i;if(i<L.d.length)setTimeout(()=>{if(DR&&DR.i===i&&R.step===2)say(L.d[i][1],L.d[i][0])},150)}
+function startRetest(id){const i=LESSONS.findIndex(x=>x.id===id);stopAll();R={tab:"les",id:i,step:2,retest:1};DR={id,i:0,res:null,rt:{}};S.mode="full";save();render();window.scrollTo(0,0);setTimeout(()=>{if(DR&&DR.i===0)say(LESSONS[i].d[0][1],LESSONS[i].d[0][0])},250)}
+function retestSummary(L){const sc=avg(Object.values(DR.rt))||0;if(!DR.saved){DR.saved=1;const t=dayIdx();const c=S.lr[L.id]||{b:3,d:t};if(sc>=.8){c.b=Math.min(5,c.b+1);c.d=t+INT[c.b]}else{c.b=2;c.d=t+3}S.lr[L.id]=c;S.lrLog.push(sc);S.lrLog=S.lrLog.slice(-60);save()}const c=S.lr[L.id];
+return '<div class="card" style="text-align:center"><div class="big-num">'+pct(sc)+'</div><p>điểm gõ cả câu khi nghe lại bài này sau một thời gian</p><p class="note">'+(sc>=.8?"Bạn vẫn nghe tốt đoạn này. Lần nghe lại tiếp theo sau "+(c.d-dayIdx())+" ngày.":"Bạn đã quên một phần. App sẽ hẹn nghe lại sau 3 ngày. Xem lại lời thoại bên dưới.")+'</p><div class="row center"><button class="btn you" onclick="go(\'home\')">Về trang Hôm nay</button></div></div>'+transcriptHTML(L,false)}
+function lrDue(){const t=dayIdx();return Object.keys(S.lr).filter(k=>S.lr[k].d<=t&&LESSONS.some(L=>L.id===k))}
+function dictSummary(L,s){if(DR.rt)return retestSummary(L);const sc=avg(Object.values(s.dict))||0;const weak=Object.keys(s.dict).filter(i=>s.dict[i]<.7).length;
+return '<div class="card" style="text-align:center"><div class="big-num">'+pct(sc)+'</div><p>điểm gõ lại trung bình của bài này</p><p class="note">'+(weak?weak+" câu dưới 70% đã được đưa vào phần ôn câu nghe sai. App sẽ nhắc bạn ôn lại vào ngày mai.":"Không có câu nào dưới 70%. Tai bạn đã quen với đoạn này.")+'</p><div class="row center"><button class="btn ghost" onclick="DR={id:\''+L.id+'\',i:0,res:null};render()">Làm lại từ đầu</button><button class="btn you" onclick="lesStep(3)">Sang bước 3: Nói theo</button></div></div>'+transcriptHTML(L,false)}
+function transcriptHTML(L,withActs){return '<h2>Lời thoại</h2><label class="note"><input type="checkbox" '+(S.showVi?"checked":"")+' onchange="S.showVi=this.checked;save();render()"> Hiện nghĩa tiếng Việt</label><ul class="tr">'+L.d.map((l,i)=>{const k=reg(l[1],l[0]);return '<li class="'+(l[0]==="BA"?"me":"")+'">'+spChip(l[0])+'<p class="en">'+esc(l[1])+'</p>'+(S.showVi?'<p class="vi">'+esc(l[2])+'</p>':'')+(withActs?acts(k):'<div class="acts"><button class="playb" onclick="sayK('+k+')" aria-label="Nghe câu này">'+IC.play+'</button></div>')+'</li>'}).join("")+'</ul>'}
+/* step 3: shadowing */
+function stepShadow(L,s){const all=!!R.all;let h='<p>Shadowing: nghe từng câu rồi nói lại ngay, bắt chước nhịp và ngữ điệu. Các câu của vai BA đã được nâng cấp từ cách bạn từng nói trong buổi họp thật. Mục tiêu: từ 85% trở lên.</p>'+
+'<div class="seg" role="tablist"><button role="tab" aria-selected="'+(!all)+'" onclick="R.all=0;render()">Chỉ vai của bạn (BA)</button><button role="tab" aria-selected="'+all+'" onclick="R.all=1;render()">Tất cả các câu</button></div>'+
+'<label class="note"><input type="checkbox" '+(S.showVi?"checked":"")+' onchange="S.showVi=this.checked;save();render()"> Hiện nghĩa tiếng Việt</label><ul class="tr">';
+L.d.forEach((l,i)=>{if(!all&&l[0]!=="BA")return;const k=reg(l[1],l[0]);MICCB[k]=sc=>{if(sc==null)return;s.sh[i]=Math.max(s.sh[i]||0,sc);checkDone(L);save()};
+h+='<li class="'+(l[0]==="BA"?"me":"")+'">'+spChip(l[0])+(s.sh[i]!=null?' <span class="lv">tốt nhất '+pct(s.sh[i])+'</span>':'')+'<p class="en">'+esc(l[1])+'</p>'+(S.showVi?'<p class="vi">'+esc(l[2])+'</p>':'')+acts(k)+'</li>'});
+h+='</ul><p class="note">Nút Ghi âm giọng mình giúp bạn nghe lại và so với giọng mẫu. Bản ghi chỉ nằm trong trình duyệt, không gửi đi đâu, và mất khi tải lại trang.</p><button class="btn wide" onclick="lesStep(4)">Sang bước 4: Ghi lại thông tin</button>';return h}
+/* step 4: notes */
+function stepNotes(L,s){const sub=R.nres;let h='<p>Viết lại thông tin như khi ghi biên bản họp: ngắn, gạch đầu dòng, bằng tiếng Anh. Không cần viết đúng nguyên câu, chỉ cần đủ ý chính. Bạn được nghe lại cả đoạn nếu cần.</p>'+
+'<div class="row"><button class="btn ghost sm" onclick="playAll()">'+IC.play+' Nghe lại cả đoạn</button><button class="btn ghost sm" onclick="stopAll()">'+IC.stop+' Dừng</button></div>'+
+'<div class="nf">'+["d","n","o","a"].map(c=>'<label for="nt-'+c+'">'+CAT[c]+'</label><textarea id="nt-'+c+'" placeholder="'+({d:"VD: default view = 4 columns",n:"VD: 300 open; by Friday",o:"VD: client to check with finance",a:"VD: BA – update spec today"}[c])+'" oninput="ntSave(\''+c+'\',this.value)">'+esc(s.nt[c]||"")+'</textarea>').join("")+'</div>'+
+'<button class="btn you wide" style="margin-top:12px" onclick="notesCheck()">Chấm biên bản</button>';
+if(sub){const p=Math.round(sub.score*100);h+='<div class="card" id="nres"><div class="row"><span class="big-num">'+p+'%</span><span>Bạn ghi được '+sub.hit+'/'+L.k.length+' ý chính.</span></div><ul class="kp">'+L.k.map((x,i)=>'<li class="'+(sub.h[i]?"y":"n")+'">'+(sub.h[i]?"✓ ":"✗ ")+esc(x.t)+'<small>'+CAT[x.c]+'</small></li>').join("")+'</ul>'+
+'<p class="note">Máy chấm theo từ khóa, nên có thể chấm sót nếu bạn diễn đạt khác. Hãy tự so với đáp án đầy đủ bên dưới.</p>'+
+'<h3 style="margin-top:12px">Đáp án đầy đủ</h3>'+["d","n","o","a"].map(c=>{const ks=L.k.filter(x=>x.c===c);return ks.length?'<p><b>'+CAT[c]+':</b></p><ul style="margin:0;padding-left:20px">'+ks.map(x=>'<li>'+esc(x.t)+'</li>').join("")+'</ul>':""}).join("")+
+'<div class="row" style="margin-top:14px">'+(lesDone(L)?'<span class="fb ok" style="margin:0"><strong>Đã hoàn thành bài này</strong></span>':'<span class="note">Hoàn thành bài khi đã gõ lại hết các câu và chấm biên bản.</span>')+'</div>'+
+(nextAfter(L)?'<button class="btn you wide" style="margin-top:12px" onclick="openLesson(\''+nextAfter(L).id+'\')">Bài tiếp theo: '+esc(nextAfter(L).t)+'</button>':'')+'</div>'+transcriptHTML(L,false)}
+return h}
+function nextAfter(L){const i=LESSONS.indexOf(L);return LESSONS.slice(i+1).find(x=>!lesDone(x))||LESSONS.find(x=>!lesDone(x)&&x!==L)}
+function ntSave(c,v){const s=lesSt(LESSONS[R.id].id);s.nt[c]=v;save()}
+function notesCheck(){const L=LESSONS[R.id];const s=lesSt(L.id);const txt=["d","n","o","a"].map(c=>s.nt[c]||"").join(" \n ");if(wcount(txt)<2){toast("Hãy ghi ít nhất vài từ khóa trước khi chấm.");return}
+const toks=norm(txt);const h=L.k.map(x=>pointHit(toks,x.kw));const hit=h.filter(Boolean).length;const score=hit/L.k.length;s.notes=Math.max(s.notes||0,score);R.nres={h,hit,score};checkDone(L);save();touch();render();
+setTimeout(()=>{const e=document.getElementById("nres");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)}
+function checkDone(L){const s=lesSt(L.id);const was=s.done;s.done=Object.keys(s.dict).length>=L.d.length&&s.notes!=null;if(s.done&&!was){dayDone("les");if(!S.lr[L.id])S.lr[L.id]={b:3,d:dayIdx()+7};toast("Hoàn thành bài: "+L.t+". App sẽ hẹn bạn nghe lại bài này sau 7 ngày.")}}
+
+/* ===================== DICTATION REVIEW (lines you missed) ===================== */
+function startDxReview(){const ids=shuffle(srsDue(S.dx)).slice(0,8);if(!ids.length){toast("Không có câu nghe sai nào đến hạn ôn.");return false}DXR={ids,i:0,res:null,ok:0};R={tab:"les",dx:1};render();window.scrollTo(0,0);return true}
+function dxItem(id){const [lid,li]=id.split(":");const L=LESSONS.find(x=>x.id===lid);return L&&L.d[+li]?{L,li:+li,line:L.d[+li]}:null}
+const _vLes=vLes;vLes=function(){if(!DXR||!R.dx)return _vLes();
+if(DXR.i>=DXR.ids.length)return '<h1 style="margin-top:14px">Ôn câu nghe sai</h1><div class="card" style="text-align:center"><div class="big-num">'+DXR.ok+'/'+DXR.ids.length+'</div><p>câu gõ lại đạt từ 70%</p><p class="note">Câu đạt sẽ được hẹn ôn thưa dần (1, 3, 7, 14, 30 ngày). Câu chưa đạt sẽ quay lại vào ngày mai.</p><button class="btn you" onclick="go(\'home\')">Về trang Hôm nay</button></div>';
+const it=dxItem(DXR.ids[DXR.i]);if(!it){delete S.dx[DXR.ids[DXR.i]];DXR.i++;save();return vLes()}
+const k=reg(it.line[1],it.line[0]);let h='<button class="back" onclick="DXR=null;go(\'home\')">‹ Thoát</button><h1>Ôn câu nghe sai</h1><p class="note">Từ bài: '+esc(it.L.t)+'. Câu '+(DXR.i+1)+'/'+DXR.ids.length+'.</p><div style="margin:8px 0">'+speedHTML()+'</div>'+
+'<div class="dline"><div class="hd">'+spChip(it.line[0])+'</div><div class="acts"><button class="btn you sm" onclick="sayK('+k+')">'+IC.play+' Nghe câu</button><button class="btn ghost sm" onclick="sayK('+k+',.6)">Nghe chậm</button></div>';
+if(!DXR.res)h+='<textarea id="dtyped" style="margin-top:10px" placeholder="Gõ lại cả câu..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" onclick="dxCheck()">Kiểm tra</button><button class="link" onclick="dxCheck(true)">Xem đáp án</button></div>';
+else h+='<div class="res"><div><span class="sc">'+pct(DXR.res.score)+'</span></div><div style="margin-top:6px">'+wordsHTML(DXR.res)+'</div>'+LEGEND+'<p class="vi">'+esc(it.line[2])+'</p></div><button class="btn you" style="margin-top:10px" onclick="DXR.i++;DXR.res=null;render()">'+(DXR.i<DXR.ids.length-1?"Câu tiếp":"Xem kết quả")+'</button>';
+return h+'</div>'};
+function dxCheck(giveUp){const id=DXR.ids[DXR.i];const it=dxItem(id);const e=document.getElementById("dtyped");const v=giveUp?"":(e?e.value:"");if(!giveUp&&!v.trim()){toast("Hãy gõ câu bạn nghe được.");return}
+const r=align(it.line[1],v,true);DXR.res=r;const ok=r.score>=.7;if(ok)DXR.ok++;const c=srsMark(S.dx,id,ok);if(ok&&c.b>=3)delete S.dx[id];save();touch();render()}
+
+/* ===================== REVIEW HUB ===================== */
+function startReview(){dayDone("rev");if(vocDue().length){startFlash(-1);return}if(srsDue(S.dx).length&&startDxReview())return;const lr=lrDue();if(lr.length){startRetest(lr[0]);return}if(srsDue(S.up).length){go("talk",{seg:"up"});startUp();return}if(vocNew().length){startFlash(-1);return}toast("Hôm nay không còn gì cần ôn.")}
+
+/* ===================== PRONUNCIATION ===================== */
+function vPron(){if(DR&&DR.terms)return drillHTML();if(R.id!=null)return termDetail(R.id);
+const m=TERMS.filter(t=>termMastered(t.w)).length;
+return '<h1 style="margin-top:14px">Phát âm thuật ngữ</h1><p class="note">'+TERMS.length+' thuật ngữ mà bản ghi tự động trong các buổi họp của bạn đã nghe nhầm (ví dụ journal entry thành "John 90", fiscal thành "vehicle"). Nếu máy nghe nhầm, khách cũng có thể nghe nhầm. Mục tiêu: máy nhận đúng 3 lần, ở 2 ngày khác nhau.</p>'+
+'<div class="card"><b>'+m+'/'+TERMS.length+' thuật ngữ đã nói chuẩn</b><div class="prog"><i style="width:'+(m/TERMS.length*100)+'%"></i></div><button class="btn you wide" style="margin-top:8px" onclick="startDrill()">Luyện 4 thuật ngữ chưa chuẩn</button></div>'+
+'<div class="terms">'+TERMS.map((t,i)=>{const p=S.pr[t.w]||{n:0};return '<button class="term" onclick="go(\'pron\',{id:'+i+'})"><span><b>'+esc(t.w)+'</b> <span class="note">'+esc(t.ipa)+'</span><small>Máy từng nghe thành: '+t.heard.map(esc).join(", ")+'</small></span><span class="dots" aria-label="'+Math.min(3,p.n)+' trên 3 lần đúng">'+[0,1,2].map(j=>'<i class="'+(j<Math.min(3,p.n)?"on":"")+'"></i>').join("")+'</span></button>'}).join("")+'</div>'}
+function termHit(t,alts){const tt=norm(t.w);return alts.some(a=>{const h=norm(a);if(h.join("").includes(tt.join("")))return true;for(let i=0;i+tt.length<=h.length;i++){if(tt.every((x,j)=>near(h[i+j],x)===2))return true}return false})}
+function termCard(i,inDrill){const t=TERMS[i];const kw=reg(t.w,"BA"),ks=reg(t.s,"BA");const p=S.pr[t.w]||{n:0,days:[]};
+MICCB[kw]=alts=>{const out=document.getElementById("res"+kw);if(alts==null)return;const ok=termHit(t,alts);
+if(ok){const pp=S.pr[t.w]||(S.pr[t.w]={n:0,days:[]});pp.n++;const d=dayIdx();if(!pp.days.includes(d))pp.days.push(d);pp.days=pp.days.slice(-5);save();if(inDrill)DR.ok[i]=1}
+if(out)out.innerHTML='<div class="fb '+(ok?"ok":"bad")+'" style="margin:0"><strong>'+(ok?"Máy nghe đúng: "+esc(t.w):"Máy chưa nghe ra từ này")+'</strong>Máy nghe được: “'+esc(alts[0]||"")+'”'+(ok?"":". Đọc lại mẹo phía trên, nghe chậm rồi thử lại.")+'</div>';
+const d=document.getElementById("pdots");if(d)d.innerHTML=dotsHTML(S.pr[t.w])};
+return '<div class="drill"><div class="wd">'+esc(t.w)+'</div><div class="ipa">'+esc(t.ipa)+'</div><p>'+esc(t.tip)+'</p><div class="misheard" aria-label="Máy từng nghe nhầm thành">'+t.heard.map(h=>'<span>'+esc(h)+'</span>').join("")+'</div>'+
+'<div class="acts center"><button class="playb" onclick="sayK('+kw+',.85)" aria-label="Nghe">'+IC.play+'</button><button class="btn ghost sm" onclick="sayK('+kw+',.5)">Nghe chậm</button>'+micBtn(kw,"listenTerm",true)+'</div><div class="res" id="res'+kw+'"></div><p class="note" id="pdots">'+dotsHTML(p)+'</p></div>'+
+'<h3>Nói cả câu</h3><p class="en">'+esc(t.s)+'</p>'+acts(ks)}
+function dotsHTML(p){p=p||{n:0,days:[]};return 'Đúng '+Math.min(p.n,99)+' lần, ở '+(p.days||[]).length+' ngày. '+(p.n>=3&&(p.days||[]).length>=2?"Đã nói chuẩn.":"Cần 3 lần đúng ở 2 ngày khác nhau.")}
+function listenTerm(k,btn){listen(k,btn,"term")}
+function termDetail(i){return '<button class="back" onclick="go(\'pron\')">‹ Tất cả thuật ngữ</button>'+termCard(i,false)+'<div class="row" style="margin-top:16px">'+(i>0?'<button class="btn ghost" onclick="go(\'pron\',{id:'+(i-1)+'})">Từ trước</button>':'')+(i<TERMS.length-1?'<button class="btn" onclick="go(\'pron\',{id:'+(i+1)+'})">Từ tiếp</button>':'')+'</div>'}
+function startDrill(){const not=TERMS.map((t,i)=>i).filter(i=>!termMastered(TERMS[i].w));const pool=(not.length?not:TERMS.map((t,i)=>i)).sort((a,b)=>((S.pr[TERMS[a].w]||{n:0}).n-(S.pr[TERMS[b].w]||{n:0}).n)||a-b).slice(0,4);
+stopAll();R={tab:"pron"};DR={terms:pool,i:0,ok:{}};dayDone("pron");render();window.scrollTo(0,0)}
+function drillHTML(){if(DR.i>=DR.terms.length)return '<h1 style="margin-top:14px">Xong lượt luyện</h1><div class="card" style="text-align:center"><div class="big-num">'+Object.keys(DR.ok).length+'/'+DR.terms.length+'</div><p>thuật ngữ máy nghe đúng trong lượt này</p><div class="row center"><button class="btn ghost" onclick="DR=null;render()">Xem tất cả thuật ngữ</button><button class="btn you" onclick="startDrill()">Luyện thêm 4 từ</button></div></div>';
+const i=DR.terms[DR.i];return '<div class="row" style="justify-content:space-between;margin-top:8px"><button class="back" onclick="DR=null;render()">‹ Thoát</button><span class="note">'+(DR.i+1)+'/'+DR.terms.length+'</span></div>'+termCard(i,true)+'<button class="btn you wide" style="margin-top:14px" onclick="DR.i++;stopAll();render();window.scrollTo(0,0)">'+(DR.i<DR.terms.length-1?"Thuật ngữ tiếp":"Xem kết quả")+'</button>'}
+
+/* ===================== TALK: frames, upgrades, client questions ===================== */
+function vTalk(){const seg=R.seg||"fr";let h='<h1 style="margin-top:14px">Câu nói trong họp</h1><div class="seg" role="tablist"><button role="tab" aria-selected="'+(seg==="fr")+'" onclick="go(\'talk\',{seg:\'fr\'})">Khung câu</button><button role="tab" aria-selected="'+(seg==="up")+'" onclick="go(\'talk\',{seg:\'up\'})">Câu nâng cấp</button><button role="tab" aria-selected="'+(seg==="qb")+'" onclick="go(\'talk\',{seg:\'qb\'})">Câu hỏi khách</button></div>';
+return h+(seg==="fr"?vFrames():seg==="up"?vUp():vQB())}
+/* frames */
+function vFrames(){if(R.id!=null)return frameDetail(FRAMES[R.id]);
+return '<p class="note">Năm khung câu sửa đúng những thói quen lặp lại nhiều nhất trong 15 buổi họp của bạn. Thuộc khung, rồi thay nội dung theo từng buổi.</p><div class="ls">'+FRAMES.map((f,i)=>'<button class="li" onclick="go(\'talk\',{seg:\'fr\',id:'+i+'})"><span><b>'+esc(f.t)+'</b><small>'+esc(f.tpl)+'</small></span><span class="meta">'+(S.fr[f.id]?S.fr[f.id]+" lần":"")+'</span></button>').join("")+'</div>'}
+function frameDetail(f){const fi=FRAMES.indexOf(f);let h='<button class="back" onclick="go(\'talk\',{seg:\'fr\'})">‹ Tất cả khung câu</button><h2 style="margin-top:4px">'+esc(f.t)+'</h2><div class="tpl">'+esc(f.tpl)+'</div><p>'+esc(f.why)+'</p><h3>Câu mẫu</h3><ul class="tr">'+f.ex.map(e=>{const k=reg(e,"BA");return '<li class="me"><p class="en" style="margin:0">'+esc(e)+'</p>'+acts(k)+'</li>'}).join("")+'</ul><h3 style="margin-top:16px">Tự nói theo tình huống</h3><p class="note">Đọc tình huống, tự nói câu của bạn theo khung, rồi mới xem câu mẫu.</p>';
+f.pr.forEach((p,pi)=>{const k=reg(p.m,"BA");const shown=R.show&&R.show[pi];MICCB[k]=(sc,txt)=>{if(sc==null)return;const toks=norm(txt||"");const okG=f.kw.map(g=>groupHit(toks,g));const n=okG.filter(Boolean).length;const out=document.getElementById("res"+k);
+if(out)out.innerHTML+='<div class="fb '+(n===f.kw.length?"ok":"mid")+'"><strong>'+(n===f.kw.length?"Câu của bạn đã đúng khung":"Câu của bạn có "+n+"/"+f.kw.length+" phần của khung")+'</strong>Máy chỉ kiểm tra các cụm từ của khung, không chấm toàn bộ câu. So với câu mẫu nhé.</div>';S.fr[f.id]=(S.fr[f.id]||0)+1;dayDone("talk");save()};
+h+='<div class="qcard"><p><b>Tình huống '+(pi+1)+':</b> '+esc(p.s)+'</p><div class="acts">'+micBtn(k,"listenFree")+'<span class="note">Bấm để nói, bấm lần nữa để dừng</span></div><div class="res" id="res'+k+'"></div>'+
+(shown?'<div class="model"><small>Câu mẫu</small>'+esc(p.m)+'</div>'+'<div class="acts"><button class="playb" onclick="sayK('+k+')" aria-label="Nghe câu mẫu">'+IC.play+'</button></div>':'<button class="link" onclick="R.show=Object.assign(R.show||{},{'+pi+':1});render()">Xem câu mẫu</button>')+'</div>'});
+h+='<div class="row" style="margin-top:12px">'+(fi>0?'<button class="btn ghost" onclick="go(\'talk\',{seg:\'fr\',id:'+(fi-1)+'})">Khung trước</button>':'')+(fi<FRAMES.length-1?'<button class="btn" onclick="go(\'talk\',{seg:\'fr\',id:'+(fi+1)+'})">Khung tiếp</button>':'')+'</div>';return h}
+/* upgrades */
+function startUp(){const due=srsDue(S.up).map(Number);const fresh=UPG.map((u,i)=>i).filter(i=>!S.up[i]);const list=shuffle(due).concat(fresh).slice(0,6);UPS={list:list.length?list:shuffle(UPG.map((u,i)=>i)).slice(0,6),i:0,stage:0,txt:""};R.seg="up";render();window.scrollTo(0,0)}
+function vUp(){if(!UPS){const learned=Object.values(S.up).filter(x=>x.b>=3).length;return '<p class="note">'+UPG.length+' câu bạn từng nói trong họp (đã ẩn danh) và cách nói tốt hơn. Bạn tự viết lại trước, rồi so với câu mẫu và nói to câu mẫu.</p><div class="card"><b>'+learned+'/'+UPG.length+' câu đã thuộc</b><p class="note">'+srsDue(S.up).length+' câu đến hạn ôn hôm nay.</p><button class="btn you wide" onclick="startUp()">Luyện 6 câu</button></div><ul class="wlist">'+UPG.map((u,i)=>'<li><span><small>'+esc(u.cat)+'</small><br><s class="note">'+esc(u.o)+'</s><br>'+esc(u.b)+'</span><span class="dots">'+[0,1,2].map(j=>'<i class="'+(S.up[i]&&j<S.up[i].b?"on":"")+'"></i>').join("")+'</span></li>').join("")+'</ul>'}
+if(UPS.i>=UPS.list.length)return '<div class="card" style="text-align:center"><p class="big-num">Xong</p><p>Câu bạn đánh dấu "đúng ý" sẽ được ôn thưa dần, câu "chưa đúng" quay lại vào ngày mai.</p><div class="row center"><button class="btn ghost" onclick="UPS=null;render()">Xem danh sách</button><button class="btn you" onclick="startUp()">Luyện thêm</button></div></div>';
+const u=UPG[UPS.list[UPS.i]];const k=reg(u.b,"BA");let h='<div class="row" style="justify-content:space-between"><button class="back" onclick="UPS=null;render()">‹ Thoát</button><span class="note">'+(UPS.i+1)+'/'+UPS.list.length+'</span></div><div class="orig"><small>Câu từng nói ('+esc(u.cat)+')</small>'+esc(u.o)+'</div>';
+if(UPS.stage===0)h+='<label for="uptx"><b>Viết lại cho tự nhiên và chuyên nghiệp hơn:</b></label><textarea id="uptx" placeholder="Câu của bạn..." spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" onclick="upCompare()">So với câu mẫu</button><button class="link" onclick="upCompare(true)">Chưa nghĩ ra, xem luôn</button></div>';
+else{const r=UPS.txt?align(u.b,UPS.txt,true):null;h+=(UPS.txt?'<div class="ctx"><small class="note">Câu của bạn</small><br>'+esc(UPS.txt)+'</div>':'')+'<div class="model"><small>Câu mẫu</small>'+esc(u.b)+'</div><p>'+esc(u.y)+'</p>'+(r?'<p class="note">Giống câu mẫu khoảng '+pct(r.score)+'. Khác chữ vẫn có thể đúng ý, bạn tự đánh giá nhé.</p>':'')+
+'<h3>Nói to câu mẫu</h3>'+acts(k)+'<p style="margin-top:14px"><b>Bạn đã viết đúng ý chưa?</b></p><div class="row"><button class="btn ghost" onclick="upMark(0)">Chưa đúng</button><button class="btn you" onclick="upMark(1)">Đúng ý</button></div>'}
+return h}
+function upCompare(skip){const e=document.getElementById("uptx");UPS.txt=skip?"":(e?e.value.trim():"");if(!skip&&!UPS.txt){toast("Hãy viết thử một câu trước.");return}UPS.stage=1;render();touch()}
+function upMark(ok){srsMark(S.up,UPS.list[UPS.i],!!ok);dayDone("rev");UPS.i++;UPS.stage=0;UPS.txt="";stopAll();render();window.scrollTo(0,0)}
+/* client questions */
+function startQB(){const due=srsDue(S.qb).map(Number);const fresh=QB.map((q,i)=>i).filter(i=>!S.qb[i]);const list=shuffle(due).concat(fresh).slice(0,5);QS={list:list.length?list:shuffle(QB.map((q,i)=>i)).slice(0,5),i:0,show:0,reveal:0};R.seg="qb";render();window.scrollTo(0,0)}
+function vQB(){if(!QS){return '<p class="note">'+QB.length+' câu khách từng hỏi trong các buổi họp, kèm mẫu câu trả lời dùng lại được. Nghe câu hỏi, tự trả lời bằng lời, rồi so với câu trả lời mẫu.</p><button class="btn you wide" onclick="startQB()">Luyện 5 câu hỏi</button><ul class="wlist">'+QB.map((q,i)=>'<li><span>'+esc(q.q)+'<br><small>'+esc(q.p)+'</small></span><span class="dots">'+[0,1,2].map(j=>'<i class="'+(S.qb[i]&&j<S.qb[i].b?"on":"")+'"></i>').join("")+'</span></li>').join("")+'</ul>'}
+if(QS.i>=QS.list.length)return '<div class="card" style="text-align:center"><p class="big-num">Xong</p><p>Câu bạn trả lời tốt sẽ được hỏi lại thưa dần, câu cần luyện quay lại vào ngày mai.</p><div class="row center"><button class="btn ghost" onclick="QS=null;render()">Xem danh sách</button><button class="btn you" onclick="startQB()">Luyện thêm</button></div></div>';
+const q=QB[QS.list[QS.i]];const kq=reg(q.q,"Client"),km=reg(q.m,"BA");MICCB[km]=(sc,txt)=>{if(typeof txt!=="string"||!txt.trim())return;const cw=[...new Set(norm(q.m).filter(w=>w.length>=4&&!STOP.has(w)))];const at=norm(txt);const hit=cw.filter(w=>at.some(a=>near(a,w)>0));const c=cw.length?hit.length/cw.length:0;const out=document.getElementById("res"+km);
+if(out)out.innerHTML+='<div class="fb '+(c>=.5?"ok":"mid")+'" style="margin-top:8px"><strong>Câu của bạn có '+hit.length+'/'+cw.length+' từ khóa của câu mẫu</strong>'+(c>=.5?"Đủ ý chính. So với câu mẫu để học thêm cách nói.":"Còn thiếu ý. Xem câu mẫu, chú ý: "+cw.filter(w=>!hit.includes(w)).slice(0,5).join(", "))+'</div>'};
+let h='<div class="row" style="justify-content:space-between"><button class="back" onclick="QS=null;render()">‹ Thoát</button><span class="note">'+(QS.i+1)+'/'+QS.list.length+'</span></div><div class="qcard">'+spChip("Client")+'<div class="acts"><button class="btn you sm" onclick="sayK('+kq+')">'+IC.play+' Nghe câu hỏi</button>'+(QS.show?'':'<button class="link" onclick="QS.show=1;render()">Hiện chữ</button>')+'</div>'+(QS.show?'<p class="qtext">'+esc(q.q)+'</p>':'')+
+'<p style="margin-top:12px"><b>Trả lời bằng lời của bạn:</b></p><div class="acts">'+micBtn(km,"listenFree")+'<span class="note">Bấm để nói, bấm lần nữa để dừng</span></div><div class="res" id="res'+km+'"></div></div>';
+if(!QS.reveal)h+='<button class="btn wide" onclick="QS.reveal=1;QS.show=1;render()">Xem câu trả lời mẫu</button>';
+else h+='<div class="tpl"><small class="note" style="font-family:var(--fb)">Mẫu câu dùng lại được</small><br>'+esc(q.p)+'</div><div class="model"><small>Câu trả lời mẫu</small>'+esc(q.m)+'</div><h3>Nói to câu mẫu</h3>'+acts(km)+'<p style="margin-top:14px"><b>Câu trả lời của bạn thế nào?</b></p><div class="row"><button class="btn ghost" onclick="qbMark(0)">Cần luyện thêm</button><button class="btn you" onclick="qbMark(1)">Ổn rồi</button></div>';
+setTimeout(()=>{if(QS&&!QS.played){QS.played=1;say(q.q,"Client")}},250);return h}
+function qbMark(ok){srsMark(S.qb,QS.list[QS.i],!!ok);dayDone("talk");QS.i++;QS.show=0;QS.reveal=0;QS.played=0;stopAll();render();window.scrollTo(0,0)}
+
+/* ===================== VOCAB ===================== */
+function vVoc(){if(FC)return flashHTML();
+if(R.id!=null){const tp=VOC[R.id];return '<button class="back" onclick="go(\'voc\')">‹ Từ vựng</button><h1>'+esc(tp.t)+'</h1><p class="vi">'+esc(tp.vi)+'</p><button class="btn you" style="margin:12px 0" onclick="startFlash('+R.id+')">Học chủ đề này</button><ul class="wlist">'+tp.w.map(w=>{const k=reg(w[0],"BA");return '<li><span><b>'+esc(w[0])+'</b> <small>'+esc(w[1])+'</small><br><small><i>'+esc(w[2])+'</i></small></span><span class="row" style="gap:8px"><span class="dots">'+[0,1,2,3].map(j=>'<i class="'+(j<wb(w[0])?"on":"")+'"></i>').join("")+'</span><button class="playb" onclick="sayK('+k+')" aria-label="Nghe">'+IC.play+'</button></span></li>'}).join("")+'</ul>'}
+const due=vocDue().length,nw=vocNew().length,learned=ALLW.filter(x=>wb(x.w)>=4).length;
+return '<h1 style="margin-top:14px">Từ vựng</h1><p class="note">'+ALLW.length+' thuật ngữ và cụm từ lấy từ các buổi họp của bạn. Từ mới thì lật thẻ; từ đã nhớ 2 lần chuyển sang gõ lại hoặc điền vào câu. Từ được tính là đã thuộc khi nhớ đúng ở lần ôn cách ít nhất 7 ngày.</p>'+
+'<div class="card"><b>Hôm nay: '+due+' từ đến hạn, còn '+nw+' từ mới</b><p class="note">Đã thuộc '+learned+'/'+ALLW.length+'. Mỗi lượt: ôn từ đến hạn trước, rồi thêm tối đa 5 từ mới.</p><button class="btn you wide" onclick="startFlash(-1)">Bắt đầu ôn</button></div>'+
+'<div class="ls">'+VOC.map((tp,i)=>{const n=tp.w.filter(w=>wb(w[0])>=4).length;return '<button class="li" onclick="go(\'voc\',{id:'+i+'})"><span><b>'+esc(tp.t)+'</b><small>'+esc(tp.vi)+'</small></span><span class="meta">'+n+'/'+tp.w.length+'</span></button>'}).join("")+'</div>'}
+function escRe(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function clozeOf(c){const toks=c.w.split(/[\s-]+/).map(t=>{let r=escRe(t);if(/y$/i.test(t))r=r.slice(0,-1)+"(?:y|i)";else if(/e$/i.test(t))r=r.slice(0,-1)+"(?:e)?";return r+"[a-z]*"});
+try{const m=c.x.match(new RegExp("\\b"+toks.join("[\\s-]+")+"\\b","i"));if(!m)return null;return{form:m[0],text:c.x.slice(0,m.index)+"_____"+c.x.slice(m.index+m[0].length)}}catch(e){return null}}
+function cardMode(c){if(wb(c.w)<2)return{m:"flip"};const cz=clozeOf(c);if(cz&&Math.random()<.5)return{m:"cloze",cz};return{m:"type"}}
+const nrm2=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9]/g,"");
+function startFlash(ti){stopAll();let pool;
+if(ti<0){const due=shuffle(vocDue()).sort((a,b)=>wb(a.w)-wb(b.w)).slice(0,15);pool=due.concat(vocNew().slice(0,5));if(!pool.length){toast("Hôm nay đã ôn xong từ vựng. Chọn một chủ đề nếu muốn học thêm.");return}}
+else pool=shuffle(ALLW.filter(w=>w.ti===ti)).sort((a,b)=>wb(a.w)-wb(b.w)).slice(0,12);
+FC={list:pool,i:0,flip:false,known:0,ti,re:{},cm:cardMode(pool[0]),res:null};R={tab:"voc",id:ti<0?null:ti};render();window.scrollTo(0,0);fcAfter()}
+function fcAfter(){if(!FC||FC.i>=FC.list.length)return;const c=FC.list[FC.i];if(FC.cm.m==="flip")setTimeout(()=>say(c.w,"BA"),200);else setTimeout(()=>{const e=document.getElementById("fin");if(e&&!softFocused())e.focus({preventScroll:true})},50)}
+function flashHTML(){if(FC.i>=FC.list.length)return '<div class="card" style="text-align:center;margin-top:16px"><div class="big-num">'+FC.known+'</div><p>lần nhớ đúng trong lượt này</p><p class="note">Từ chưa nhớ sẽ quay lại ở lượt ôn sau.</p><div class="row center"><button class="btn ghost" onclick="FC=null;render()">Xong</button><button class="btn you" onclick="startFlash('+FC.ti+')">Ôn thêm</button></div></div>';
+const c=FC.list[FC.i];const k=reg(c.w,"BA"),kx=reg(c.x,"BA");const cm=FC.cm;
+let h='<div class="row" style="justify-content:space-between;margin-top:8px"><button class="back" onclick="FC=null;render()">‹ Thoát</button><span class="note">'+(FC.i+1)+'/'+FC.list.length+'</span></div><div class="prog"><i style="width:'+(FC.i/FC.list.length*100)+'%"></i></div><p class="note" style="text-align:center;margin:4px 0 0">'+esc(VOC[c.ti].vi)+(S.w[c.w]?"":", từ mới")+'</p>';
+if(cm.m==="flip")return h+'<button class="flash" onclick="FC.flip=!FC.flip;render()" aria-label="Lật thẻ"><span class="wd">'+esc(c.w)+'</span>'+(FC.flip?'<span class="mean">'+esc(c.m)+'</span><span class="exs">'+esc(c.x)+'</span>':'<span class="note">Tự nhớ nghĩa trước, rồi chạm để lật thẻ</span>')+'</button><div class="acts center"><button class="playb" onclick="sayK('+k+')" aria-label="Nghe từ">'+IC.play+'</button>'+(FC.flip?'<button class="btn ghost sm" onclick="sayK('+kx+')">'+IC.play+' Nghe câu ví dụ</button>':'')+'</div>'+
+(FC.flip?'<div class="row" style="margin-top:14px"><button class="btn ghost" style="flex:1" onclick="fcMark(0)">Chưa nhớ</button><button class="btn you" style="flex:1" onclick="fcMark(1)">Nhớ rồi</button></div>':'');
+const hint=c.w.split(/\s+/).map(t=>t[0]+"…").join(" ");
+h+='<div class="flash" style="cursor:default">'+(cm.m==="cloze"?'<span class="note">Điền từ còn thiếu</span><span class="mean" style="font-weight:400">'+esc(cm.cz.text)+'</span><span class="exs">Nghĩa: '+esc(c.m)+'</span>':'<span class="note">Gõ thuật ngữ tiếng Anh có nghĩa là</span><span class="wd" style="font-size:clamp(22px,6.5vw,30px)">'+esc(c.m)+'</span><span class="exs">Gợi ý: '+esc(hint)+'</span>')+'</div>';
+if(!FC.res)return h+'<input id="fin" class="tin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Đáp án" placeholder="Gõ đáp án..." onkeydown="if(event.key===\'Enter\')fcCheck()"><div class="row" style="margin-top:10px"><button class="btn you" style="flex:1" onclick="fcCheck()">Kiểm tra</button><button class="btn ghost" onclick="fcCheck(true)">Không nhớ</button></div>';
+const r=FC.res;return h+'<div class="fb '+(r.ok?"ok":"bad")+'"><strong>'+r.msg+'</strong>Đáp án: <b>'+esc(cm.m==="cloze"?cm.cz.form:c.w)+'</b>'+(r.typed?' (bạn gõ: “'+esc(r.typed)+'”)':'')+'<br>'+esc(c.x)+'</div><div class="acts"><button class="playb" onclick="sayK('+k+')" aria-label="Nghe từ">'+IC.play+'</button><button class="btn ghost sm" onclick="sayK('+kx+')">'+IC.play+' Nghe câu ví dụ</button></div><button class="btn wide" style="margin-top:12px" onclick="fcMark('+(r.ok?1:0)+')">Tiếp</button>'}
+function fcCheck(giveUp){const c=FC.list[FC.i],cm=FC.cm;const e=document.getElementById("fin");const typed=giveUp?"":(e?e.value:"");if(!giveUp&&!typed.trim()){e&&e.focus();return}
+const ans=cm.m==="cloze"?cm.cz.form:c.w;const a=nrm2(typed),b=nrm2(ans);let ok=false,msg;
+if(giveUp)msg="Chưa nhớ, từ này sẽ quay lại";else if(a===b){ok=true;msg="Chính xác"}else if(cm.m==="cloze"&&a===nrm2(c.w)){ok=true;msg="Đúng từ; trong câu cần chia đúng dạng như đáp án"}else if(b.length>=4&&lev(a,b)<=1)msg="Gần đúng, sai 1 ký tự. Tính là sai để bạn ôn lại.";else msg="Chưa đúng";
+FC.res={ok,msg,typed:typed.trim()};render();say(c.w,"BA")}
+function fcMark(ok){const c=FC.list[FC.i];const t=dayIdx();const cur=S.w[c.w]||{b:0,d:t};const wasDue=!S.w[c.w]||cur.d<=t;
+if(ok){if(wasDue){cur.b=Math.min(5,cur.b+1);cur.d=t+INT[cur.b]}FC.known++}else{cur.b=0;cur.d=t;if(!FC.re[c.w]){FC.re[c.w]=1;FC.list.push(c)}}
+S.w[c.w]=cur;save();touch();FC.i++;FC.flip=false;FC.res=null;if(FC.i<FC.list.length)FC.cm=cardMode(FC.list[FC.i]);render();fcAfter()}
+
+/* ===================== SYNC ===================== */
+let SYNC={code:"",msg:"",ok:false};
+function b64u(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64u(str){str=str.replace(/-/g,"+").replace(/_/g,"/");while(str.length%4)str+="=";const bin=atob(str);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+async function makeCode(){const data=JSON.stringify(Object.assign({},S,{v:1,at:Date.now()}));
+if(window.CompressionStream){const cs=new Blob([data]).stream().pipeThrough(new CompressionStream("gzip"));return "MT1."+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}
+return "MT0."+b64u(new TextEncoder().encode(data))}
+async function readCode(code){code=(code||"").trim().replace(/\s+/g,"");const pre=code.slice(0,4);let txt;
+if(pre!=="MT1."&&pre!=="MT0.")throw new Error("Mã không đúng định dạng. Mã của MeetingTalk luôn bắt đầu bằng MT1.");
+const u=unb64u(code.slice(4));
+if(pre==="MT1."){if(!window.DecompressionStream)throw new Error("Trình duyệt này quá cũ để đọc mã nén. Hãy cập nhật trình duyệt.");txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}else txt=new TextDecoder().decode(u);
+const o=JSON.parse(txt);if(!o||o.v!==1)throw new Error("Mã không hợp lệ.");return o}
+function mergeSrs(a,b){Object.keys(b||{}).forEach(k=>{const x=a[k],y=b[k];if(!x||y.b>x.b||(y.b===x.b&&y.d>x.d))a[k]=y})}
+function mergeS(o){const t=S;const dn=x=>{if(!x)return 0;const [y,m,d]=String(x).split("-").map(Number);return y*10000+m*100+d};
+if(dn(o.last)>dn(t.last)){t.last=o.last;t.streak=o.streak||0}else if(o.last===t.last)t.streak=Math.max(t.streak||0,o.streak||0);
+Object.keys(o.les||{}).forEach(id=>{const a=lesSt(id),b=o.les[id];["dict","sh"].forEach(f=>Object.keys(b[f]||{}).forEach(i=>{a[f][i]=Math.max(a[f][i]||0,b[f][i])}));
+if(b.notes!=null&&(a.notes==null||b.notes>a.notes)){a.notes=b.notes;a.nt=b.nt||a.nt}a.plays=Math.max(a.plays||0,b.plays||0);a.done=a.done||!!b.done});
+Object.keys(o.pr||{}).forEach(w=>{const a=t.pr[w],b=o.pr[w];if(!a){t.pr[w]=b;return}a.n=Math.max(a.n,b.n);a.days=[...new Set((a.days||[]).concat(b.days||[]))].sort((x,y)=>x-y).slice(-5)});
+["w","dx","up","qb","lr"].forEach(k=>mergeSrs(t[k],o[k]));if((o.lrLog||[]).length>(t.lrLog||[]).length)t.lrLog=o.lrLog;Object.keys(o.fr||{}).forEach(k=>{t.fr[k]=Math.max(t.fr[k]||0,o.fr[k])});save()}
+function vSync(){return '<button class="back" onclick="go(\'home\')">‹ Hôm nay</button><h1>Chuyển tiến độ</h1>'+
+'<p class="note">App không có tài khoản hay máy chủ, nên tiến độ nằm trong trình duyệt của từng máy. Tạo <b>mã chuyển</b> ở máy cũ rồi dán vào máy mới. Mã khá dài: gửi cho chính bạn qua Zalo hoặc email, hoặc tải thành file.</p>'+
+'<div class="card"><h3>Bước 1. Ở máy đang có tiến độ</h3><div class="row" style="margin-top:8px"><button class="btn you" onclick="syncMake()">Tạo mã chuyển</button></div>'+
+(SYNC.code?'<textarea id="scode" class="mono" readonly style="min-height:110px">'+esc(SYNC.code)+'</textarea><p class="note">'+SYNC.code.length.toLocaleString()+' ký tự.</p><div class="row"><button class="btn" onclick="syncCopy()">Sao chép mã</button><button class="btn ghost" onclick="syncFile()">Tải file mã</button></div>':"")+'</div>'+
+'<div class="card"><h3>Bước 2. Ở máy mới</h3><p class="note">Dán mã hoặc chọn file mã. Tiến độ được <b>gộp</b>: mỗi phần giữ kết quả tốt hơn của hai máy, không xóa gì.</p><textarea id="sin" class="mono" placeholder="Dán mã bắt đầu bằng MT1. ở đây..." style="min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="btn you" onclick="syncImport()">Nhập tiến độ</button><label class="btn ghost" style="cursor:pointer">Chọn file<input type="file" accept=".txt,text/plain" style="display:none" onchange="syncReadFile(this)"></label></div>'+(SYNC.msg?'<div class="fb '+(SYNC.ok?"ok":"bad")+'" role="status">'+esc(SYNC.msg)+'</div>':"")+'</div>'}
+async function syncMake(){try{SYNC.code=await makeCode();SYNC.msg="";render()}catch(e){toast("Không tạo được mã: "+e.message)}}
+async function syncCopy(){try{await navigator.clipboard.writeText(SYNC.code);toast("Đã sao chép mã")}catch(e){const t=document.getElementById("scode");if(t){t.select();try{document.execCommand("copy");toast("Đã sao chép mã")}catch(x){toast("Hãy bôi đen mã và sao chép thủ công")}}}}
+function syncFile(){const b=new Blob([SYNC.code],{type:"text/plain"});const a=document.createElement("a");const d=new Date();a.href=URL.createObjectURL(b);a.download="meetingtalk-tien-do-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".txt";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function syncImport(txt){const v=txt!=null?txt:(document.getElementById("sin")||{}).value;if(!v||!v.trim()){toast("Hãy dán mã trước");return}
+try{const o=await readCode(v);const b=LESSONS.filter(lesDone).length;mergeS(o);SYNC.ok=true;SYNC.msg="Đã gộp tiến độ từ mã tạo lúc "+new Date(o.at).toLocaleString()+". Bài họp hoàn thành: "+b+" → "+LESSONS.filter(lesDone).length+"."}catch(e){SYNC.ok=false;SYNC.msg="Không đọc được mã. "+(e.message||"")}render()}
+function syncReadFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>syncImport(String(r.result));r.readAsText(f)}
+
+nav();render();
+
+</script>
+</body>
+</html>
