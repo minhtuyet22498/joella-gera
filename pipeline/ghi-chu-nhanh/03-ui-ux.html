@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghi chú nhanh — prototype</title>
+<style>
+  :root{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#23211D;--muted:#6B675F;--line:#E2DFD8;--accent:#B4530F;--accent-soft:#FBE6D6;--danger:#A3261F;--danger-soft:#F9E3E1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .proto-bar{background:#1F1D1A;color:#fff;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .proto-bar span{opacity:.7;margin-right:4px}
+  .proto-bar button{background:#3A3732;color:#fff;border:0;border-radius:14px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .proto-bar button[aria-pressed="true"]{background:var(--accent)}
+  .wrap{max-width:460px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:22px;margin:6px 0 12px}
+  .note-input{display:flex;gap:8px;align-items:flex-start}
+  textarea,input[type=search]{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font:inherit;color:inherit}
+  textarea{min-height:52px;resize:none}
+  button.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;min-height:48px;cursor:pointer}
+  button.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;min-height:44px;cursor:pointer}
+  button.link{background:none;border:0;color:var(--accent);font:inherit;padding:8px 4px;cursor:pointer;min-height:44px}
+  .counter{font-size:12px;color:var(--muted);text-align:right;margin:4px 2px 0}
+  .counter.over{color:var(--danger);font-weight:600}
+  .hint{font-size:13px;color:var(--muted);margin:6px 2px 0}
+  .msg{border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0;display:none}
+  .msg.show{display:block}
+  .msg.err{background:var(--danger-soft);color:var(--danger)}
+  .msg.info{background:var(--accent-soft);color:#7A3A0A}
+  .search{margin:14px 0 8px;position:relative}
+  .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:32px}
+  .chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .filter-off{font-size:13px;color:var(--muted);margin:0 0 8px;display:none}
+  .filter-off.show{display:flex;align-items:center;gap:8px}
+  .list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .note .body{white-space:pre-wrap;word-break:break-word;cursor:pointer}
+  .note .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .note .tags span{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:2px 8px}
+  .note .meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+  .empty{text-align:center;color:var(--muted);padding:34px 12px;border:1px dashed var(--line);border-radius:14px}
+  .editor{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:12px}
+  .editor .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .confirm{background:var(--danger-soft);border:1px solid var(--danger);border-radius:14px;padding:12px;margin-top:8px}
+  .confirm p{margin:0 0 10px;color:var(--danger)}
+  .confirm .row{display:flex;gap:8px;justify-content:flex-end}
+  .btn-danger{background:var(--danger);color:#fff;border:0;border-radius:12px;padding:10px 14px;font:inherit;min-height:44px;cursor:pointer}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="proto-bar" role="toolbar" aria-label="Chọn trạng thái để xem">
+  <span>Trạng thái:</span>
+  <button data-state="empty" aria-pressed="false">Trống</button>
+  <button data-state="list" aria-pressed="true">Có ghi chú</button>
+  <button data-state="filter" aria-pressed="false">Lọc theo nhãn</button>
+  <button data-state="search0" aria-pressed="false">Tìm không ra</button>
+  <button data-state="edit" aria-pressed="false">Đang sửa</button>
+  <button data-state="confirm" aria-pressed="false">Xác nhận xóa</button>
+  <button data-state="err" aria-pressed="false">Lỗi / quá dài</button>
+</div>
+
+<div class="wrap">
+  <h1>Ghi chú nhanh</h1>
+
+  <div class="note-input">
+    <textarea id="input" aria-label="Nội dung ghi chú" placeholder="Ghi nhanh… (Enter để lưu, Shift+Enter xuống dòng)"></textarea>
+    <button class="primary" id="saveBtn" type="button">Lưu</button>
+  </div>
+  <div class="counter" id="counter">0 / 500</div>
+  <div class="msg err" id="msgErr" role="alert">Tối đa 500 ký tự. Rút ngắn nội dung rồi lưu lại.</div>
+  <div class="msg info" id="msgInfo" role="status">Không lưu được trên trình duyệt này. Ghi chú vẫn hiện đến khi tải lại trang.</div>
+
+  <div class="search">
+    <input type="search" aria-label="Tìm ghi chú" placeholder="Tìm trong ghi chú…" value="">
+    <button class="clear hidden" type="button" aria-label="Xóa từ khóa tìm">×</button>
+  </div>
+
+  <div class="chips" aria-label="Lọc theo nhãn">
+    <button class="chip" aria-pressed="false">#việc</button>
+    <button class="chip" aria-pressed="false">#gấp</button>
+    <button class="chip" aria-pressed="false">#công-việc</button>
+  </div>
+  <div class="filter-off" id="filterOff">Đang lọc: <b>#công-việc</b> <button class="link" type="button">Bỏ lọc</button></div>
+
+  <ul class="list" id="list">
+    <li class="note">
+      <div class="body">Gọi thợ sửa bàn học #việc #gấp</div>
+      <div class="tags"><span>#việc</span><span>#gấp</span></div>
+      <div class="meta"><span>28/12 · 09:14</span><button class="link" type="button">Xóa</button></div>
+    </li>
+    <li class="note">
+      <div class="body">Mua pin AA cho đồng hồ treo tường #việc</div>
+      <div class="tags"><span>#việc</span></div>
+      <div class="meta"><span>27/12 · 20:02</span><button class="link" type="button">Xóa</button></div>
+    </li>
+    <li class="note">
+      <div class="body">Ý: trang chủ có bảng tóm tắt tuần #công-việc</div>
+      <div class="tags"><span>#công-việc</span></div>
+      <div class="meta"><span>26/12 · 17:40</span><button class="link" type="button">Xóa</button></div>
+    </li>
+  </ul>
+
+  <div class="empty hidden" id="emptyBox">
+    <p style="margin:0 0 6px"><b>Chưa có ghi chú nào.</b></p>
+    <p style="margin:0">Gõ ý đầu tiên ở ô phía trên, rồi nhấn Enter.</p>
+  </div>
+  <div class="empty hidden" id="noMatch">Không có ghi chú nào khớp.</div>
+
+  <!-- Trạng thái đang sửa: ghi chú đầu tiên chuyển thành ô sửa -->
+  <div class="editor hidden" id="editor" aria-label="Sửa ghi chú">
+    <textarea aria-label="Nội dung đang sửa">Gọi thợ sửa bàn học #việc #gấp</textarea>
+    <div class="row">
+      <button class="ghost" type="button">Hủy</button>
+      <button class="primary" type="button">Lưu sửa</button>
+    </div>
+  </div>
+
+  <!-- Xác nhận xóa: hiện dưới ghi chú đầu tiên -->
+  <div class="confirm hidden" id="confirm" role="alertdialog" aria-label="Xác nhận xóa">
+    <p>Xóa ghi chú này? Không hoàn tác được.</p>
+    <div class="row">
+      <button class="ghost" type="button">Giữ lại</button>
+      <button class="btn-danger" type="button">Xóa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var input = document.getElementById('input');
+    var counter = document.getElementById('counter');
+    var msgErr = document.getElementById('msgErr');
+    var msgInfo = document.getElementById('msgInfo');
+    var list = document.getElementById('list');
+    var emptyBox = document.getElementById('emptyBox');
+    var noMatch = document.getElementById('noMatch');
+    var editor = document.getElementById('editor');
+    var confirmBox = document.getElementById('confirm');
+    var filterOff = document.getElementById('filterOff');
+    var bar = document.querySelector('.proto-bar');
+
+    function show(el, on){ el.classList.toggle('hidden', !on); }
+
+    // Đếm ký tự khi gõ (AC1.3)
+    input.addEventListener('input', function(){
+      var n = input.value.length;
+      counter.textContent = n + ' / 500';
+      counter.classList.toggle('over', n > 500);
+    });
+
+    // Chỉ để xem trạng thái trong prototype
+    var states = {
+      empty:   function(){ list.classList.add('hidden'); show(emptyBox,true); show(noMatch,false); show(editor,false); show(confirmBox,false); show(filterOff,false); show(msgErr,false); show(msgInfo,false); },
+      list:    function(){ list.classList.remove('hidden'); show(emptyBox,false); show(noMatch,false); show(editor,false); show(confirmBox,false); show(filterOff,false); show(msgErr,false); show(msgInfo,false); },
+      filter:  function(){ states.list(); show(filterOff,true); },
+      search0: function(){ states.list(); list.classList.add('hidden'); show(noMatch,true); },
+      edit:    function(){ states.list(); show(editor,true); },
+      confirm: function(){ states.list(); show(confirmBox,true); },
+      err:     function(){ states.list(); show(msgErr,true); input.value = 'x'.repeat(501); input.dispatchEvent(new Event('input')); }
+    };
+
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-state]');
+      if(!b) return;
+      bar.querySelectorAll('button[data-state]').forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false'); });
+      if(b.dataset.state !== 'err'){ input.value = ''; input.dispatchEvent(new Event('input')); }
+      states[b.dataset.state]();
+    });
+  })();
+</script>
+</body>
+</html>

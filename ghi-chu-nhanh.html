@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghi chú nhanh</title>
+<style>
+  :root{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#23211D;--muted:#6B675F;--line:#E2DFD8;--accent:#B4530F;--accent-soft:#FBE6D6;--danger:#A3261F;--danger-soft:#F9E3E1;--warn:#7A3A0A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .wrap{max-width:460px;margin:0 auto;padding:18px 14px 60px}
+  h1{font-size:22px;margin:4px 0 12px}
+  .note-input{display:flex;gap:8px;align-items:flex-start}
+  textarea,input[type=search]{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font:inherit;color:inherit}
+  textarea{min-height:52px;resize:none}
+  textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  button{font:inherit;cursor:pointer}
+  .primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:600;min-height:48px}
+  .ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+  .link{background:none;border:0;color:var(--accent);padding:8px 4px;min-height:44px}
+  .danger-btn{background:var(--danger);color:#fff;border:0;border-radius:12px;padding:10px 14px;min-height:44px}
+  .counter{font-size:12px;color:var(--muted);text-align:right;margin:4px 2px 0}
+  .counter.over{color:var(--danger);font-weight:600}
+  .msg{border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+  .msg[hidden]{display:none}
+  .msg.err{background:var(--danger-soft);color:var(--danger)}
+  .msg.info{background:var(--accent-soft);color:var(--warn)}
+  .search{margin:14px 0 8px;position:relative}
+  .search input{padding-right:48px}
+  .search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;color:var(--muted);min-width:44px;min-height:44px}
+  .search .clear[hidden]{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px 11px;font-size:13px;min-height:32px;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .filter-off{font-size:13px;color:var(--muted);margin:6px 0;display:flex;align-items:center;gap:8px}
+  .filter-off[hidden]{display:none}
+  .list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
+  .note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .body{white-space:pre-wrap;word-break:break-word;cursor:pointer}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tags span{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:2px 8px}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .editor textarea{border-color:var(--accent);min-height:80px}
+  .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .confirm{background:var(--danger-soft);border:1px solid var(--danger);border-radius:12px;padding:12px;margin-top:8px}
+  .confirm p{margin:0 0 10px;color:var(--danger)}
+  .empty{text-align:center;color:var(--muted);padding:30px 12px;border:1px dashed var(--line);border-radius:14px;margin-top:10px}
+  .empty[hidden]{display:none}
+  .empty p{margin:0}
+  .empty p + p{margin-top:6px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ghi chú nhanh</h1>
+
+  <div class="note-input">
+    <textarea id="input" aria-label="Nội dung ghi chú" placeholder="Ghi nhanh… (Enter để lưu, Shift+Enter xuống dòng)"></textarea>
+    <button class="primary" id="saveBtn" type="button">Lưu</button>
+  </div>
+  <div class="counter" id="counter">0 / 500</div>
+  <div class="msg err" id="msgErr" role="alert" hidden></div>
+  <div class="msg info" id="msgInfo" role="status" hidden></div>
+
+  <div class="search">
+    <input type="search" id="search" aria-label="Tìm ghi chú" placeholder="Tìm trong ghi chú…">
+    <button class="clear" id="clearSearch" type="button" aria-label="Xóa từ khóa tìm" hidden>×</button>
+  </div>
+
+  <div class="chips" id="chips" aria-label="Lọc theo nhãn"></div>
+  <div class="filter-off" id="filterOff" hidden>
+    <span>Đang lọc: <b id="filterName"></b></span>
+    <button class="link" id="clearFilter" type="button">Bỏ lọc</button>
+  </div>
+
+  <ul class="list" id="list"></ul>
+
+  <div class="empty" id="emptyBox" hidden>
+    <p><b>Chưa có ghi chú nào.</b></p>
+    <p>Gõ ý đầu tiên ở ô phía trên, rồi nhấn Enter.</p>
+  </div>
+  <div class="empty" id="noMatch" hidden>Không có ghi chú nào khớp.</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "ghi-chu-nhanh-v1";
+  var MAX_LEN = 500;
+  var MAX_TAGS = 10;
+
+  var notes = [];         // mảng ghi chú, đã sắp mới nhất trước khi hiển thị
+  var query = "";         // từ khóa tìm
+  var activeTag = "";     // nhãn đang lọc ("" = không lọc)
+  var editingId = null;   // id ghi chú đang sửa
+  var confirmId = null;   // id ghi chú đang hỏi xóa
+
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $("input"), counter = $("counter"), msgErr = $("msgErr"), msgInfo = $("msgInfo");
+  var list = $("list"), emptyBox = $("emptyBox"), noMatch = $("noMatch");
+  var search = $("search"), clearSearch = $("clearSearch");
+  var chipsBox = $("chips"), filterOff = $("filterOff"), filterName = $("filterName");
+
+  /* ---------- Lưu trữ ---------- */
+  var storageOk = true;
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) arr = [];
+      notes = arr.filter(function(n){
+        return n && typeof n.id === "string" && typeof n.text === "string";
+      }).map(function(n){
+        return { id: n.id, text: n.text, tags: Array.isArray(n.tags) ? n.tags : [], created: +n.created || 0, updated: +n.updated || 0 };
+      });
+    } catch (e) {
+      notes = [];
+    }
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify(notes));
+      storageOk = true;
+    } catch (e) {
+      storageOk = false;
+    }
+    showInfo(storageOk ? "" : "Không lưu được trên trình duyệt này. Ghi chú vẫn hiện đến khi tải lại trang.");
+  }
+
+  /* ---------- Tiện ích ---------- */
+  function uid(){ return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Chuẩn hóa để tìm kiếm không phân biệt hoa thường và dấu
+  function fold(s){
+    return String(s).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  }
+
+  // Lấy nhãn từ nội dung: chữ thường, bỏ trùng, tối đa MAX_TAGS
+  function parseTags(text){
+    var found = [], seen = {};
+    var re = /#([\p{L}\p{N}_-]+)/gu, m;
+    while ((m = re.exec(text)) !== null){
+      var t = m[1].toLowerCase();
+      if (!seen[t]){ seen[t] = true; found.push(t); }
+    }
+    return { tags: found.slice(0, MAX_TAGS), trimmed: found.length > MAX_TAGS };
+  }
+
+  function fmtTime(ts){
+    var d = new Date(ts);
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + " · " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function showErr(text){
+    msgErr.textContent = text || "";
+    msgErr.hidden = !text;
+  }
+  function showInfo(text){
+    msgInfo.textContent = text || "";
+    msgInfo.hidden = !text;
+  }
+
+  /* ---------- Tạo ghi chú ---------- */
+  function addNote(){
+    var text = input.value.trim();
+    if (!text){ return; }                                // AC1.2: rỗng thì không lưu
+    if (input.value.length > MAX_LEN){                   // AC1.3: quá dài
+      showErr("Tối đa " + MAX_LEN + " ký tự. Rút ngắn nội dung rồi lưu lại.");
+      return;
+    }
+    var parsed = parseTags(text);
+    var now = Date.now();
+    notes.unshift({ id: uid(), text: text, tags: parsed.tags, created: now, updated: now });
+    save();
+    input.value = "";
+    updateCounter();
+    showErr("");
+    if (parsed.trimmed) showInfo("Chỉ giữ 10 nhãn đầu.");
+    render();
+    input.focus();
+  }
+
+  function updateCounter(){
+    var n = input.value.length;
+    counter.textContent = n + " / " + MAX_LEN;
+    counter.classList.toggle("over", n > MAX_LEN);
+  }
+
+  input.addEventListener("input", function(){ updateCounter(); showErr(""); });
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing){
+      e.preventDefault();
+      addNote();
+    }
+  });
+  $("saveBtn").addEventListener("click", addNote);
+
+  /* ---------- Tìm và lọc ---------- */
+  function visibleNotes(){
+    var q = fold(query.trim());
+    return notes
+      .filter(function(n){ return !activeTag || n.tags.indexOf(activeTag) !== -1; })
+      .filter(function(n){ return !q || fold(n.text).indexOf(q) !== -1; })
+      .slice()
+      .sort(function(a, b){ return b.created - a.created; });
+  }
+
+  search.addEventListener("input", function(){
+    query = search.value;
+    clearSearch.hidden = !query;
+    render();
+  });
+  clearSearch.addEventListener("click", function(){
+    query = ""; search.value = ""; clearSearch.hidden = true; render(); search.focus();
+  });
+
+  function renderChips(){
+    var count = {};
+    notes.forEach(function(n){ n.tags.forEach(function(t){ count[t] = (count[t] || 0) + 1; }); });
+    var tags = Object.keys(count).sort(function(a, b){ return count[b] - count[a] || (a < b ? -1 : 1); });
+    chipsBox.innerHTML = tags.map(function(t){
+      return '<button class="chip" type="button" data-tag="' + esc(t) + '" aria-pressed="' + (activeTag === t) + '">#' + esc(t) + '</button>';
+    }).join("");
+    chipsBox.hidden = tags.length === 0;
+    filterOff.hidden = !activeTag;
+    filterName.textContent = activeTag ? "#" + activeTag : "";
+  }
+
+  chipsBox.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-tag]");
+    if (!b) return;
+    var t = b.dataset.tag;
+    activeTag = activeTag === t ? "" : t;   // bấm lại để bỏ lọc
+    render();
+  });
+  $("clearFilter").addEventListener("click", function(){ activeTag = ""; render(); });
+
+  /* ---------- Hiển thị ---------- */
+  function noteHtml(n){
+    if (editingId === n.id){
+      return '<li class="note editor" data-id="' + esc(n.id) + '">' +
+        '<textarea aria-label="Sửa nội dung">' + esc(n.text) + '</textarea>' +
+        '<div class="row"><button class="ghost" type="button" data-act="cancel">Hủy</button>' +
+        '<button class="primary" type="button" data-act="saveEdit">Lưu sửa</button></div></li>';
+    }
+    var tags = n.tags.map(function(t){ return '<span>#' + esc(t) + '</span>'; }).join("");
+    var confirm = confirmId === n.id
+      ? '<div class="confirm"><p>Xóa ghi chú này? Không hoàn tác được.</p>' +
+        '<div class="row"><button class="ghost" type="button" data-act="keep">Giữ lại</button>' +
+        '<button class="danger-btn" type="button" data-act="del">Xóa</button></div></div>'
+      : "";
+    return '<li class="note" data-id="' + esc(n.id) + '">' +
+      '<div class="body" data-act="edit" role="button" tabindex="0">' + esc(n.text) + '</div>' +
+      (tags ? '<div class="tags">' + tags + '</div>' : "") +
+      '<div class="meta"><span>' + fmtTime(n.created) + '</span>' +
+      '<button class="link" type="button" data-act="ask">Xóa</button></div>' +
+      confirm + '</li>';
+  }
+
+  function render(){
+    var all = notes.length;
+    var shown = visibleNotes();
+    renderChips();
+    list.innerHTML = shown.map(noteHtml).join("");
+    emptyBox.hidden = all !== 0;
+    noMatch.hidden = !(all > 0 && shown.length === 0);
+    list.hidden = shown.length === 0;
+    if (editingId){
+      var ta = list.querySelector(".editor textarea");
+      if (ta) ta.focus();
+    }
+  }
+
+  /* ---------- Sửa và xóa ---------- */
+  list.addEventListener("click", function(e){
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var li = el.closest("li[data-id]");
+    var id = li && li.dataset.id;
+    var act = el.dataset.act;
+    if (act === "edit"){ editingId = id; confirmId = null; render(); }
+    else if (act === "cancel"){ editingId = null; render(); }
+    else if (act === "saveEdit"){ saveEdit(li); }
+    else if (act === "ask"){ confirmId = id; editingId = null; render(); }
+    else if (act === "keep"){ confirmId = null; render(); }
+    else if (act === "del"){ removeNote(id); }
+  });
+
+  list.addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('.body[data-act="edit"]')){
+      e.preventDefault();
+      var li = e.target.closest("li[data-id]");
+      editingId = li.dataset.id; confirmId = null; render();
+    }
+  });
+
+  function saveEdit(li){
+    var n = notes.find(function(x){ return x.id === li.dataset.id; });
+    var ta = li.querySelector("textarea");
+    if (!n || !ta) return;
+    var text = ta.value.trim();
+    if (!text){ showErr("Nội dung trống. Dùng Xóa nếu muốn bỏ ghi chú này."); return; }
+    if (ta.value.length > MAX_LEN){ showErr("Tối đa " + MAX_LEN + " ký tự."); return; }
+    var parsed = parseTags(text);
+    n.text = text;
+    n.tags = parsed.tags;
+    n.updated = Date.now();
+    editingId = null;
+    save();
+    showErr("");
+    render();
+  }
+
+  function removeNote(id){
+    notes = notes.filter(function(n){ return n.id !== id; });
+    confirmId = null;
+    save();
+    render();
+  }
+
+  /* ---------- Khởi động ---------- */
+  load();
+  updateCounter();
+  render();
+  if (!storageOk) showInfo("Không lưu được trên trình duyệt này.");
+})();
+</script>
+</body>
+</html>
