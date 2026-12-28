@@ -101,10 +101,58 @@ details.sync p{color:var(--muted);font-size:14px;margin:8px 0 12px}
   .add .title{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+
+/* Công tắc chế độ */
+.modes{display:flex;gap:6px;margin:0 0 18px;background:var(--line);border-radius:10px;padding:4px}
+.modes button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:8px;padding:8px 10px;min-height:40px;cursor:pointer;font-weight:600}
+.modes button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* Ghi chú (đặt tiền tố nt- để không đụng CSS việc) */
+.nt-input{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.nt-input textarea,.nt-search input,.nt-editor textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:10px 12px;font:inherit;color:inherit}
+.nt-input textarea{min-height:52px;resize:none}
+.nt-editor textarea{border-color:var(--accent);min-height:80px}
+.nt-counter{font-size:12px;color:var(--muted);text-align:right;margin:4px 2px 0}
+.nt-counter.over{color:var(--red);font-weight:600}
+.nt-msg{border-radius:6px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.nt-msg[hidden]{display:none}
+.nt-err{background:var(--red-soft);color:var(--red)}
+.nt-info{background:var(--amber-soft);color:var(--amber)}
+.nt-search{position:relative;margin:16px 0 8px}
+.nt-search input{padding-right:44px}
+.nt-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;color:var(--muted);min-width:44px;min-height:44px;cursor:pointer}
+.nt-clear[hidden]{display:none}
+.nt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.nt-chips[hidden]{display:none}
+.nt-chip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px 11px;font:inherit;font-size:13px;min-height:32px;color:var(--ink);cursor:pointer}
+.nt-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nt-filter{font-size:13px;color:var(--muted);margin:6px 0;display:flex;align-items:center;gap:8px}
+.nt-filter[hidden]{display:none}
+.nt-link{background:none;border:0;color:var(--accent);padding:8px 4px;min-height:44px;cursor:pointer;font:inherit}
+.nt-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.nt-note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.nt-body{white-space:pre-wrap;word-break:break-word;cursor:pointer}
+.nt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.nt-tags span{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px}
+.nt-meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nt-row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.nt-danger{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;font:inherit}
+.nt-confirm{background:var(--red-soft);border:1px solid var(--red);border-radius:8px;padding:12px;margin-top:8px}
+.nt-confirm p{margin:0 0 10px;color:var(--red)}
+.nt-empty{text-align:center;color:var(--muted);padding:30px 12px;border:1px dashed var(--line);border-radius:8px;margin-top:10px}
+.nt-empty[hidden]{display:none}
+.nt-empty p{margin:0}
+.nt-empty p+p{margin-top:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="modes" aria-label="Chế độ">
+    <button type="button" data-mode="tasks" aria-pressed="true">Việc cần làm</button>
+    <button type="button" data-mode="notes" aria-pressed="false">Ghi chú</button>
+  </nav>
+
+  <div id="tasksView">
   <header>
     <p class="dayname" id="dayname"></p>
     <h1 class="date" id="date"></h1>
@@ -143,6 +191,34 @@ details.sync p{color:var(--muted);font-size:14px;margin:8px 0 12px}
     </div>
     <div class="msg" id="syncMsg" role="status"></div>
   </details>
+  </div>
+
+  <div id="notesView" hidden>
+    <div class="nt-input">
+      <textarea id="ntInput" aria-label="Nội dung ghi chú" placeholder="Ghi nhanh… (Enter để lưu, Shift+Enter xuống dòng)"></textarea>
+      <button class="btn primary" id="ntSave" type="button">Lưu</button>
+    </div>
+    <div class="nt-counter" id="ntCounter">0 / 500</div>
+    <div class="nt-msg nt-err" id="ntErr" role="alert" hidden></div>
+    <div class="nt-msg nt-info" id="ntInfo" role="status" hidden></div>
+
+    <div class="nt-search">
+      <input type="search" id="ntSearch" aria-label="Tìm ghi chú" placeholder="Tìm trong ghi chú…">
+      <button class="nt-clear" id="ntClear" type="button" aria-label="Xóa từ khóa tìm" hidden>×</button>
+    </div>
+    <div class="nt-chips" id="ntChips" aria-label="Lọc theo nhãn"></div>
+    <div class="nt-filter" id="ntFilterOff" hidden>
+      <span>Đang lọc: <b id="ntFilterName"></b></span>
+      <button class="nt-link" id="ntClearFilter" type="button">Bỏ lọc</button>
+    </div>
+
+    <div class="nt-list" id="ntList"></div>
+    <div class="nt-empty" id="ntEmpty" hidden>
+      <p><b>Chưa có ghi chú nào.</b></p>
+      <p>Gõ ý đầu tiên ở ô phía trên, rồi nhấn Enter.</p>
+    </div>
+    <div class="nt-empty" id="ntNoMatch" hidden>Không có ghi chú nào khớp.</div>
+  </div>
 </div>
 
 <script>
@@ -411,10 +487,186 @@ details.sync p{color:var(--muted);font-size:14px;margin:8px 0 12px}
   });
   setInterval(tick, 60000);
 
+  /* ================= Chế độ Ghi chú (dữ liệu giữ nguyên khóa cũ của Ghi chú nhanh) ================= */
+  var MODE_KEY = "today-checklist-mode";
+  var NT_KEY = "ghi-chu-nhanh-v1";
+  var NT_MAX = 500, NT_MAX_TAGS = 10;
+  var notes = [], ntQuery = "", ntTag = "", ntEditing = null, ntConfirm = null;
+  var mode = "tasks";
+  function $id(id){ return document.getElementById(id); }
+
+  function setMode(m, remember){
+    mode = m === "notes" ? "notes" : "tasks";
+    $id("tasksView").hidden = mode !== "tasks";
+    $id("notesView").hidden = mode !== "notes";
+    document.querySelectorAll(".modes button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false");
+    });
+    if (remember){ try { localStorage.setItem(MODE_KEY, mode); } catch(e){} }
+    if (mode === "notes") ntRender();
+  }
+
+  function ntLoad(){
+    try {
+      var arr = JSON.parse(localStorage.getItem(NT_KEY) || "[]");
+      if (!Array.isArray(arr)) arr = [];
+      notes = arr.filter(function(n){ return n && typeof n.id === "string" && typeof n.text === "string"; })
+        .map(function(n){ return { id: n.id, text: n.text, tags: Array.isArray(n.tags) ? n.tags : [], created: +n.created || 0, updated: +n.updated || 0 }; });
+    } catch(e){ notes = []; }
+  }
+  function ntSaveData(){
+    var ok = true;
+    try { localStorage.setItem(NT_KEY, JSON.stringify(notes)); } catch(e){ ok = false; }
+    ntInfo(ok ? "" : "Không lưu được trên trình duyệt này. Ghi chú vẫn hiện đến khi tải lại trang.");
+  }
+  function ntInfo(t){ var el = $id("ntInfo"); el.textContent = t || ""; el.hidden = !t; }
+  function ntErr(t){ var el = $id("ntErr"); el.textContent = t || ""; el.hidden = !t; }
+  function ntUid(){ return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function fold(s){ return String(s).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase(); }
+  function ntParseTags(text){
+    var found = [], seen = {}, re = /#([\p{L}\p{N}_-]+)/gu, m;
+    while ((m = re.exec(text)) !== null){
+      var t = m[1].toLowerCase();
+      if (!seen[t]){ seen[t] = true; found.push(t); }
+    }
+    return { tags: found.slice(0, NT_MAX_TAGS), trimmed: found.length > NT_MAX_TAGS };
+  }
+  function ntTime(ts){
+    var d = new Date(ts);
+    return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " · " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function ntCounter(){
+    var n = $id("ntInput").value.length, c = $id("ntCounter");
+    c.textContent = n + " / " + NT_MAX;
+    c.classList.toggle("over", n > NT_MAX);
+  }
+  function ntAdd(){
+    var raw = $id("ntInput").value, text = raw.trim();
+    if (!text) return;
+    if (raw.length > NT_MAX){ ntErr("Tối đa " + NT_MAX + " ký tự. Rút ngắn nội dung rồi lưu lại."); return; }
+    var p = ntParseTags(text), now = Date.now();
+    notes.unshift({ id: ntUid(), text: text, tags: p.tags, created: now, updated: now });
+    ntSaveData();
+    $id("ntInput").value = ""; ntCounter(); ntErr("");
+    if (p.trimmed) ntInfo("Chỉ giữ 10 nhãn đầu.");
+    ntRender();
+    $id("ntInput").focus();
+  }
+  function ntVisible(){
+    var q = fold(ntQuery.trim());
+    return notes
+      .filter(function(n){ return !ntTag || n.tags.indexOf(ntTag) !== -1; })
+      .filter(function(n){ return !q || fold(n.text).indexOf(q) !== -1; })
+      .slice().sort(function(a, b){ return b.created - a.created; });
+  }
+  function ntRenderChips(){
+    var count = {};
+    notes.forEach(function(n){ n.tags.forEach(function(t){ count[t] = (count[t] || 0) + 1; }); });
+    var tags = Object.keys(count).sort(function(a, b){ return count[b] - count[a] || (a < b ? -1 : 1); });
+    $id("ntChips").innerHTML = tags.map(function(t){
+      return '<button class="nt-chip" type="button" data-tag="' + esc(t) + '" aria-pressed="' + (ntTag === t) + '">#' + esc(t) + '</button>';
+    }).join("");
+    $id("ntChips").hidden = tags.length === 0;
+    $id("ntFilterOff").hidden = !ntTag;
+    $id("ntFilterName").textContent = ntTag ? "#" + ntTag : "";
+  }
+  function ntNoteHtml(n){
+    if (ntEditing === n.id){
+      return '<div class="nt-note nt-editor" data-id="' + esc(n.id) + '">' +
+        '<textarea aria-label="Sửa nội dung">' + esc(n.text) + '</textarea>' +
+        '<div class="nt-row"><button class="btn" type="button" data-act="cancel">Hủy</button>' +
+        '<button class="btn primary" type="button" data-act="saveEdit">Lưu sửa</button></div></div>';
+    }
+    var tags = n.tags.map(function(t){ return '<span>#' + esc(t) + '</span>'; }).join("");
+    var confirm = ntConfirm === n.id
+      ? '<div class="nt-confirm"><p>Xóa ghi chú này? Không hoàn tác được.</p>' +
+        '<div class="nt-row"><button class="btn" type="button" data-act="keep">Giữ lại</button>' +
+        '<button class="nt-danger" type="button" data-act="del">Xóa</button></div></div>'
+      : "";
+    return '<div class="nt-note" data-id="' + esc(n.id) + '">' +
+      '<div class="nt-body" data-act="edit" role="button" tabindex="0">' + esc(n.text) + '</div>' +
+      (tags ? '<div class="nt-tags">' + tags + '</div>' : "") +
+      '<div class="nt-meta"><span>' + ntTime(n.created) + '</span>' +
+      '<button class="nt-link" type="button" data-act="ask">Xóa</button></div>' +
+      confirm + '</div>';
+  }
+  function ntRender(){
+    var all = notes.length, shown = ntVisible();
+    ntRenderChips();
+    $id("ntList").innerHTML = shown.map(ntNoteHtml).join("");
+    $id("ntEmpty").hidden = all !== 0;
+    $id("ntNoMatch").hidden = !(all > 0 && shown.length === 0);
+    var ta = $id("ntList").querySelector(".nt-editor textarea");
+    if (ntEditing && ta) ta.focus();
+  }
+  function ntSaveEdit(card){
+    var n = notes.find(function(x){ return x.id === card.dataset.id; });
+    var ta = card.querySelector("textarea");
+    if (!n || !ta) return;
+    var text = ta.value.trim();
+    if (!text){ ntErr("Nội dung trống. Dùng Xóa nếu muốn bỏ ghi chú này."); return; }
+    if (ta.value.length > NT_MAX){ ntErr("Tối đa " + NT_MAX + " ký tự."); return; }
+    var p = ntParseTags(text);
+    n.text = text; n.tags = p.tags; n.updated = Date.now();
+    ntEditing = null;
+    ntSaveData(); ntErr(""); ntRender();
+  }
+
+  // Sự kiện
+  document.querySelectorAll(".modes button").forEach(function(b){
+    b.addEventListener("click", function(){ setMode(b.dataset.mode, true); });
+  });
+  $id("ntSave").addEventListener("click", ntAdd);
+  $id("ntInput").addEventListener("input", function(){ ntCounter(); ntErr(""); });
+  $id("ntInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); ntAdd(); }
+  });
+  $id("ntSearch").addEventListener("input", function(){
+    ntQuery = this.value; $id("ntClear").hidden = !ntQuery; ntRender();
+  });
+  $id("ntClear").addEventListener("click", function(){
+    ntQuery = ""; $id("ntSearch").value = ""; this.hidden = true; ntRender(); $id("ntSearch").focus();
+  });
+  $id("ntChips").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-tag]"); if (!b) return;
+    var t = b.dataset.tag;
+    ntTag = ntTag === t ? "" : t;
+    ntRender();
+  });
+  $id("ntClearFilter").addEventListener("click", function(){ ntTag = ""; ntRender(); });
+  $id("ntList").addEventListener("click", function(e){
+    var el = e.target.closest("[data-act]"); if (!el) return;
+    var card = el.closest("[data-id]");
+    var id = card && card.dataset.id, act = el.dataset.act;
+    if (act === "edit"){ ntEditing = id; ntConfirm = null; ntRender(); }
+    else if (act === "cancel"){ ntEditing = null; ntRender(); }
+    else if (act === "saveEdit"){ ntSaveEdit(card); }
+    else if (act === "ask"){ ntConfirm = id; ntEditing = null; ntRender(); }
+    else if (act === "keep"){ ntConfirm = null; ntRender(); }
+    else if (act === "del"){
+      notes = notes.filter(function(n){ return n.id !== id; });
+      ntConfirm = null; ntSaveData(); ntRender();
+    }
+  });
+  $id("ntList").addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('.nt-body[data-act="edit"]')){
+      e.preventDefault();
+      var card = e.target.closest("[data-id]");
+      ntEditing = card.dataset.id; ntConfirm = null; ntRender();
+    }
+  });
+
+  /* ---------- Khởi động ---------- */
   today = fmt(new Date());
   load();
   save();
   render();
+  ntLoad();
+  ntCounter();
+  var fromUrl = new URLSearchParams(location.search).get("mode");
+  var saved = null;
+  try { saved = localStorage.getItem(MODE_KEY); } catch(e){}
+  setMode(fromUrl || saved || "tasks", false);
 })();
 </script>
 </body>
