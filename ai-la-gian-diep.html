@@ -21,6 +21,7 @@
     --green:#22C55E;
     --green-dark:#16A34A;
     --blue:#3B82F6;
+    --blue-dark:#1D4ED8;
     --line:#E7E2FA;
     --shadow: 0 10px 0 rgba(36,27,69,0.12);
     --shadow-sm: 0 5px 0 rgba(36,27,69,0.12);
@@ -67,6 +68,19 @@
     margin:0 0 14px; color:var(--ink);
   }
 
+  /* MODE SWITCH */
+  .mode-switch{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;}
+  @media (max-width:480px){ .mode-switch{grid-template-columns:1fr;} }
+  .mode-btn{
+    text-align:left; background:var(--surface-soft); color:var(--ink);
+    border:2px solid var(--line); box-shadow:none; padding:12px 14px;
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .mode-btn:hover{border-color:var(--violet-2); transform:none;}
+  .mode-btn .mode-name{font-family:'Baloo 2',sans-serif; font-weight:700; font-size:16px;}
+  .mode-btn .mode-desc{font-size:12.5px; font-weight:500; color:var(--ink-soft); line-height:1.4;}
+  .mode-btn.active{border-color:var(--violet-2); background:#fff; box-shadow:0 0 0 3px rgba(123,63,228,0.15);}
+
   /* SETUP */
   textarea#playerInput{
     width:100%; font-family:'Inter',sans-serif; font-size:16px; font-weight:500;
@@ -107,10 +121,9 @@
     background:rgba(255,255,255,0.16); color:#fff;
   }
 
-  /* SPY COUNT STEPPER */
   .stepper-row{
     display:flex; align-items:center; justify-content:space-between;
-    background:var(--surface-soft); border-radius:16px; padding:12px 16px; margin-bottom:0;
+    background:var(--surface-soft); border-radius:16px; padding:12px 16px;
   }
   .stepper-label{font-weight:700; font-size:14.5px; color:var(--ink);}
   .stepper-controls{display:flex; align-items:center; gap:14px;}
@@ -172,17 +185,26 @@
   }
   .spy-row.revealed .tap-hint{display:none;}
 
-  /* KEYWORD BUTTON */
-  .keyword-cta{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    background:linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  /* KEYWORD BUTTONS */
+  .keyword-cta,
+  .kw-cta{
+    display:flex; flex-direction:column; align-items:flex-start; gap:6px;
     border-radius:16px; padding:16px 18px; margin-top:16px; cursor:pointer;
+  }
+  .keyword-cta{
+    flex-direction:row; align-items:center; justify-content:space-between;
+    background:linear-gradient(135deg, var(--yellow), var(--yellow-dark));
   }
   .keyword-cta .kw-label{font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15.5px; color:#4A3600;}
   .keyword-cta .kw-icon{font-size:22px;}
+  .kw-buttons{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:480px){ .kw-buttons{grid-template-columns:1fr;} }
+  .kw-cta.majority{background:linear-gradient(135deg, var(--blue), var(--blue-dark));}
+  .kw-cta.spy{background:linear-gradient(135deg, var(--red), var(--red-dark));}
+  .kw-cta .kw-tag{font-family:'Inter',sans-serif; font-weight:700; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.85);}
+  .kw-cta .kw-label{font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15px; color:#fff;}
 
   .used-hint{text-align:center; font-size:12.5px; color:var(--ink-soft); margin-top:14px; font-weight:500;}
-
   .round-actions{display:flex; gap:10px; justify-content:center; margin-top:22px; flex-wrap:wrap;}
 
   /* FULLSCREEN KEYWORD OVERLAY */
@@ -192,10 +214,14 @@
     align-items:center; justify-content:center; flex-direction:column; text-align:center;
     padding:32px;
   }
+  #keywordOverlay.majority{background:linear-gradient(160deg, var(--blue), var(--blue-dark));}
+  #keywordOverlay.spy{background:linear-gradient(160deg, var(--red), var(--red-dark));}
   #keywordOverlay .kw-eyebrow{
     font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:14px;
     color:var(--yellow); margin-bottom:18px;
   }
+  #keywordOverlay.majority .kw-eyebrow,
+  #keywordOverlay.spy .kw-eyebrow{color:#fff; opacity:.85;}
   #keywordOverlay .kw-word{
     font-family:'Baloo 2',sans-serif; font-weight:800; color:#fff;
     font-size:clamp(36px,11vw,84px); line-height:1.1; text-shadow:0 4px 0 rgba(0,0,0,0.18);
@@ -212,12 +238,24 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">🕵️ Trò chơi nhóm</div>
-    <h1>Ai Là <span class="hl">Gián Điệp?</span></h1>
-    <p class="sub">Nhập tên người chơi, chọn số gián điệp, quay 1 lần để chọn ngẫu nhiên — rồi bốc từ khóa cho cả nhóm cùng diễn tả. Gián điệp không biết từ đó là gì.</p>
+    <div class="eyebrow" id="eyebrow">🕵️ Trò chơi nhóm</div>
+    <h1 id="mainTitle">Ai Là <span class="hl">Gián Điệp?</span></h1>
+    <p class="sub" id="introText"></p>
   </header>
 
   <div class="panel" id="setupPanel">
+    <h2>Chọn chế độ</h2>
+    <div class="mode-switch" id="modeSwitch">
+      <button type="button" class="mode-btn" data-mode="classic" aria-pressed="false">
+        <span class="mode-name">Ai Là Gián Điệp?</span>
+        <span class="mode-desc">Cả nhóm nhận 1 từ khóa; gián điệp không biết từ.</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="twoword" aria-pressed="false">
+        <span class="mode-name">Từ Lạc</span>
+        <span class="mode-desc">Đa số nhận 1 từ, gián điệp nhận 1 từ gần nghĩa.</span>
+      </button>
+    </div>
+
     <h2>Danh sách người chơi</h2>
     <textarea id="playerInput" placeholder="Nhập tên, cách nhau bằng dấu phẩy. Ví dụ: An, Bình, Chi, Dũng, Em"></textarea>
     <div class="preview-hint" id="previewHint">Cần tối thiểu 3 người chơi.</div>
@@ -235,9 +273,9 @@
       <div class="stepper-row">
         <span class="stepper-label">Số lượng gián điệp</span>
         <div class="stepper-controls">
-          <button class="stepper-btn" id="decSpyBtn">−</button>
+          <button class="stepper-btn" id="decSpyBtn" aria-label="Giảm">−</button>
           <span class="stepper-value" id="spyCountValue">1</span>
-          <button class="stepper-btn" id="incSpyBtn">+</button>
+          <button class="stepper-btn" id="incSpyBtn" aria-label="Tăng">+</button>
         </div>
       </div>
     </div>
@@ -255,11 +293,20 @@
       <h2 id="revealTitle">Gián điệp vòng này (chạm để xem riêng)</h2>
       <div class="spy-list" id="spyList"></div>
 
-      <div class="keyword-cta" id="keywordCta">
-        <div>
-          <div class="kw-label">Xem từ khóa toàn màn hình</div>
-        </div>
+      <div class="keyword-cta" id="keywordCta" style="display:none;">
+        <div class="kw-label">Xem từ khóa toàn màn hình</div>
         <div class="kw-icon">🔑</div>
+      </div>
+
+      <div class="kw-buttons" id="kwButtons" style="display:none;">
+        <div class="kw-cta majority" id="majorityCta">
+          <span class="kw-tag">Đa số</span>
+          <span class="kw-label">Xem từ của Đa số</span>
+        </div>
+        <div class="kw-cta spy" id="spyCta">
+          <span class="kw-tag">Gián điệp</span>
+          <span class="kw-label">Xem từ của Gián điệp</span>
+        </div>
       </div>
 
       <div class="used-hint" id="usedHint"></div>
@@ -273,52 +320,108 @@
 </div>
 
 <div id="keywordOverlay">
-  <div class="kw-eyebrow">Từ khóa vòng này</div>
+  <div class="kw-eyebrow" id="kwOverlayLabel">Từ khóa vòng này</div>
   <div class="kw-word" id="kwOverlayWord">—</div>
   <button id="closeKeywordBtn">Đóng</button>
 </div>
 
 <script>
 const WORDS = ["cái bàn", "cái ghế", "cây bút", "quyển sách", "chiếc gương", "cái đồng hồ", "cái ô", "cái ba lô", "chiếc vali", "cái ví", "cây kim", "cuộn chỉ", "cái kéo", "cái búa", "cái đinh", "ổ khóa", "chiếc chìa khóa", "đèn pin", "cây nến", "cái quạt", "cái chăn", "cái gối", "tấm thảm", "bức tranh", "lọ hoa", "chiếc nhẫn", "dây chuyền", "vòng tay", "đôi giày", "đôi dép", "cái mũ", "khăn quàng cổ", "áo mưa", "cây thước kẻ", "cục tẩy", "hộp bút chì", "máy tính bỏ túi", "cái loa", "tai nghe", "sạc điện thoại", "cục pin", "ổ cắm điện", "bình nước", "cái ly", "cái tô", "đôi đũa", "cái muỗng", "cái nồi", "cái chảo", "cái thớt", "cái rổ", "cái xô", "cây chổi", "cái cân", "cái gương soi", "cái lược", "bàn chải đánh răng", "kem đánh răng", "xà phòng", "khăn tắm", "con chó", "con mèo", "con gà", "con vịt", "con heo", "con bò", "con trâu", "con dê", "con cừu", "con ngựa", "con voi", "con hổ", "con sư tử", "con gấu", "con khỉ", "con hươu cao cổ", "con cá sấu", "con rùa", "con rắn", "con thằn lằn", "con ếch", "con cá", "con tôm", "con cua", "con mực", "con sò", "con chim", "con công", "con đại bàng", "con cú", "con dơi", "con chuột", "con thỏ", "con sóc", "con nhím", "con kiến", "con ong", "con bướm", "con nhện", "con muỗi", "con lạc đà", "con gấu trúc", "con cáo", "con sói", "con nai", "con chuồn chuồn", "con sên", "con ốc sên", "bác sĩ", "y tá", "giáo viên", "kỹ sư", "luật sư", "cảnh sát", "lính cứu hỏa", "phi công", "tiếp viên hàng không", "đầu bếp", "thợ may", "thợ điện", "thợ mộc", "ca sĩ", "diễn viên", "họa sĩ", "nhạc sĩ", "nhà văn", "nhà báo", "phóng viên", "nông dân", "ngư dân", "thợ săn", "hướng dẫn viên du lịch", "tài xế", "thợ hớt tóc", "nha sĩ", "dược sĩ", "kế toán", "lập trình viên", "kiến trúc sư", "thẩm phán", "công an", "bộ đội", "thư ký", "người mẫu", "vận động viên", "huấn luyện viên", "thợ sửa xe", "người giao hàng", "bệnh viện", "trường học", "thư viện", "công viên", "sân bay", "nhà ga", "bến xe", "siêu thị", "chợ", "quán cà phê", "nhà hàng", "rạp chiếu phim", "sở thú", "bãi biển", "ngọn núi", "khu rừng", "sa mạc", "hòn đảo", "hồ nước", "con sông", "thác nước", "nhà thờ", "ngôi chùa", "viện bảo tàng", "tòa nhà chọc trời", "sân vận động", "hồ bơi", "khách sạn", "nhà tù", "đồn công an", "bưu điện", "ngân hàng", "tiệm bánh", "tiệm tạp hóa", "tiệm sửa xe", "công trường xây dựng", "nông trại", "bến cảng", "quảng trường", "đại sứ quán", "phở", "bún chả", "bánh mì", "cơm tấm", "bánh xèo", "bánh cuốn", "chả giò", "gỏi cuốn", "hủ tiếu", "bún bò Huế", "bánh chưng", "xôi", "cháo", "mì gói", "lẩu", "nem rán", "thịt kho", "canh chua", "cá kho", "tôm rang", "gà rán", "pizza", "hamburger", "mì Ý", "sushi", "kim chi", "kem", "bánh kem", "bánh quy", "chocolate", "kẹo", "trà sữa", "cà phê sữa đá", "nước cam", "sinh tố", "nước dừa", "bia", "rượu vang", "trà đá", "sữa chua", "bánh flan", "chè", "xoài", "dưa hấu", "sầu riêng", "bánh tráng trộn", "chè đậu xanh", "bánh bao", "xe máy", "xe đạp", "ô tô", "xe buýt", "xe tải", "xe taxi", "xe cứu thương", "xe cứu hỏa", "tàu hỏa", "tàu thủy", "chiếc thuyền", "máy bay", "máy bay trực thăng", "khinh khí cầu", "xe lửa", "xích lô", "xe ba gác", "xe điện", "xe cẩu", "xe ủi đất", "bóng đá", "bóng rổ", "bóng chuyền", "cầu lông", "bơi lội", "chạy bộ", "đạp xe", "leo núi", "câu cá", "cắm trại", "nhảy dây", "đá cầu", "cờ vua", "cờ tướng", "chơi bida", "bowling", "đánh golf", "quyền anh", "võ thuật", "tập yoga", "khiêu vũ", "hát karaoke", "vẽ tranh", "chụp ảnh", "nấu ăn", "làm vườn", "đọc sách", "chơi game", "xem phim", "đi mua sắm", "cơn mưa", "ánh nắng", "cơn gió", "cơn bão", "sấm sét", "cầu vồng", "sương mù", "tuyết rơi", "động đất", "sóng thần", "núi lửa", "nhật thực", "nguyệt thực", "hoàng hôn", "bình minh", "đám mây", "sao băng", "thủy triều", "lũ lụt", "hạn hán"];
+
+const PAIRS = [["Cà phê", "Trà"], ["Trà sữa", "Sinh tố"], ["Nước cam", "Nước chanh"], ["Bia", "Rượu vang"], ["Phở", "Bún bò Huế"], ["Bánh mì", "Bánh bao"], ["Cơm tấm", "Cơm gà"], ["Bánh chưng", "Bánh tét"], ["Bánh xèo", "Bánh khọt"], ["Kem", "Sữa chua"], ["Chè", "Cháo"], ["Táo", "Lê"], ["Cam", "Quýt"], ["Xoài", "Dưa hấu"], ["Sầu riêng", "Mít"], ["Chó", "Mèo"], ["Sư tử", "Hổ"], ["Voi", "Tê giác"], ["Gà", "Vịt"], ["Ngựa", "Lừa"], ["Cá", "Tôm"], ["Chim", "Dơi"], ["Rắn", "Thằn lằn"], ["Ong", "Bướm"], ["Sóc", "Nhím"], ["Bóng đá", "Bóng rổ"], ["Bóng chuyền", "Cầu lông"], ["Golf", "Tennis"], ["Yoga", "Gym"], ["Bơi lội", "Chạy bộ"], ["Đạp xe", "Leo núi"], ["Cờ vua", "Cờ tướng"], ["Bowling", "Bida"], ["Đọc sách", "Xem phim"], ["Vẽ tranh", "Chụp ảnh"], ["Guitar", "Violin"], ["Piano", "Trống"], ["Nhạc Pop", "Nhạc Rap"], ["Karaoke", "Kịch"], ["Facebook", "Instagram"], ["Tiktok", "Youtube"], ["Zalo", "Messenger"], ["Điện thoại", "Máy tính bảng"], ["Laptop", "Máy tính bàn"], ["Wifi", "4G"], ["Trường tiểu học", "Trường mầm non"], ["Đại học", "Cao đẳng"], ["Giáo viên", "Giảng viên"], ["Học sinh", "Sinh viên"], ["Bác sĩ", "Nha sĩ"], ["Y tá", "Dược sĩ"], ["Công an", "Bộ đội"], ["Luật sư", "Thẩm phán"], ["Ca sĩ", "Nhạc sĩ"], ["Diễn viên", "Đạo diễn"], ["Họa sĩ", "Nhiếp ảnh gia"], ["Đầu bếp", "Phục vụ"], ["Kỹ sư", "Kiến trúc sư"], ["Lập trình viên", "Thiết kế đồ họa"], ["Giám đốc", "Trưởng phòng"], ["Tổng thống", "Thủ tướng"], ["Vua", "Hoàng hậu"], ["Công chúa", "Hoàng tử"], ["Mặt trời", "Mặt trăng"], ["Cầu vồng", "Hoàng hôn"], ["Bình minh", "Hoàng hôn"], ["Sao chổi", "Sao băng"], ["Núi lửa", "Động đất"], ["Bão", "Lốc xoáy"], ["Lũ lụt", "Hạn hán"], ["Mùa xuân", "Mùa thu"], ["Mùa hè", "Mùa đông"], ["Mưa", "Tuyết"], ["Sấm", "Chớp"], ["Biển", "Hồ"], ["Sông", "Suối"], ["Núi", "Đồi"], ["Rừng", "Sa mạc"], ["Đảo", "Bán đảo"], ["Chùa", "Đền"], ["Nhà thờ", "Miếu"], ["Lễ hội", "Hội chợ"], ["Sinh nhật", "Đám cưới"], ["Đám cưới", "Đám hỏi"], ["Tết", "Giáng sinh"], ["Xe máy", "Xe đạp"], ["Ô tô", "Xe tải"], ["Taxi", "Xe ôm công nghệ"], ["Xe buýt", "Xe khách"], ["Tàu hỏa", "Tàu thủy"], ["Máy bay", "Trực thăng"], ["Sân bay", "Bến xe"], ["Khách sạn", "Homestay"], ["Resort", "Villa"], ["Tủ lạnh", "Lò vi sóng"], ["Máy giặt", "Máy sấy"], ["Quạt", "Máy lạnh"], ["Đèn pin", "Nến"], ["Gương", "Kính"], ["Đồng hồ", "Lịch"], ["Ba lô", "Vali"], ["Giày", "Dép"], ["Áo mưa", "Ô"], ["Khăn tắm", "Khăn giấy"], ["Chăn", "Gối"], ["Ghế", "Sofa"], ["Bàn học", "Bàn ăn"], ["Tủ quần áo", "Tủ giày"], ["Đèn học", "Đèn ngủ"], ["Bút bi", "Bút chì"], ["Sách giáo khoa", "Truyện tranh"], ["Vở", "Sổ tay"], ["Cặp sách", "Ba lô"], ["Xà phòng", "Dầu gội"], ["Kem đánh răng", "Nước súc miệng"], ["Trà đá", "Nước ngọt"], ["Mì gói", "Bún gói"], ["Lẩu", "Nướng"], ["Gỏi cuốn", "Chả giò"], ["Hủ tiếu", "Bún riêu"], ["Xôi", "Bánh giò"], ["Pizza", "Hamburger"], ["Sushi", "Kim chi"], ["Mì Ý", "Mì xào"], ["Bánh kem", "Bánh quy"], ["Chocolate", "Kẹo"], ["Cà phê sữa đá", "Cà phê đen"], ["Khiêu vũ", "Múa"], ["Trượt băng", "Trượt tuyết"], ["Câu cá", "Cắm trại"], ["Làm vườn", "Nấu ăn"], ["Chơi game", "Xem phim"], ["Đi mua sắm", "Đi dạo"], ["Rạp chiếu phim", "Sân khấu kịch"], ["Công viên", "Sở thú"], ["Siêu thị", "Chợ"], ["Thư viện", "Bảo tàng"], ["Bể bơi", "Bãi biển"], ["Sân vận động", "Nhà thi đấu"], ["Bệnh viện", "Phòng khám"], ["Ngân hàng", "Bưu điện"], ["Đồn công an", "Tòa án"], ["Nhà tù", "Trại giam"], ["Nông trại", "Vườn thú"]];
+
+const MODES = {
+  classic: {
+    title: 'Ai Là Gián Điệp?',
+    eyebrow: '🕵️ Trò chơi nhóm',
+    intro: 'Nhập tên người chơi, chọn số gián điệp, quay 1 lần để chọn ngẫu nhiên — rồi bốc từ khóa cho cả nhóm cùng diễn tả. Gián điệp không biết từ đó là gì.',
+    bag: WORDS,
+    unit: 'từ khóa'
+  },
+  twoword: {
+    title: 'Từ Lạc — Ai Là Gián Điệp?',
+    eyebrow: '🎭 Trò chơi nhóm · Từ Lạc',
+    intro: 'Đa số nhận 1 từ, gián điệp nhận từ khác nhưng liên quan — mọi người cùng mô tả từ của mình mà không nói thẳng ra, tìm xem ai đang lạc từ.',
+    bag: PAIRS,
+    unit: 'cặp từ'
+  }
+};
+
+/* ---------- STORAGE (safe: some browsers block localStorage) ---------- */
+const STORE_KEY = 'gianDiep.v2';
+function loadStore(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveStore(patch){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(Object.assign(loadStore(), patch))); }catch(e){}
+}
+
 /* ---------- STATE ---------- */
+let mode = 'classic';
 let players = [];
-let wordBag = [];
+let bag = [];
 let currentRotation = 0;
 let spinning = false;
 let spyCount = 1;
+let currentRound = null;
 
 /* ---------- DOM ---------- */
-const playerInput = document.getElementById('playerInput');
-const previewHint = document.getElementById('previewHint');
-const previewChips = document.getElementById('previewChips');
-const setupError = document.getElementById('setupError');
-const startGameBtn = document.getElementById('startGameBtn');
-const setupPanel = document.getElementById('setupPanel');
-const gameEl = document.getElementById('game');
-const playerStrip = document.getElementById('playerStrip');
-const wheelSvg = document.getElementById('wheel');
-const spinBtn = document.getElementById('spinBtn');
-const revealPanel = document.getElementById('revealPanel');
-const revealTitle = document.getElementById('revealTitle');
-const spyList = document.getElementById('spyList');
-const keywordCta = document.getElementById('keywordCta');
-const usedHint = document.getElementById('usedHint');
-const newRoundBtn = document.getElementById('newRoundBtn');
-const editPlayersBtn = document.getElementById('editPlayersBtn');
-const decSpyBtn = document.getElementById('decSpyBtn');
-const incSpyBtn = document.getElementById('incSpyBtn');
-const spyCountValue = document.getElementById('spyCountValue');
-const keywordOverlay = document.getElementById('keywordOverlay');
-const kwOverlayWord = document.getElementById('kwOverlayWord');
-const closeKeywordBtn = document.getElementById('closeKeywordBtn');
-
-let currentKeyword = '—';
+const $ = id => document.getElementById(id);
+const playerInput = $('playerInput');
+const previewHint = $('previewHint');
+const previewChips = $('previewChips');
+const setupError = $('setupError');
+const startGameBtn = $('startGameBtn');
+const setupPanel = $('setupPanel');
+const gameEl = $('game');
+const playerStrip = $('playerStrip');
+const wheelSvg = $('wheel');
+const spinBtn = $('spinBtn');
+const revealPanel = $('revealPanel');
+const revealTitle = $('revealTitle');
+const spyList = $('spyList');
+const usedHint = $('usedHint');
+const newRoundBtn = $('newRoundBtn');
+const editPlayersBtn = $('editPlayersBtn');
+const decSpyBtn = $('decSpyBtn');
+const incSpyBtn = $('incSpyBtn');
+const spyCountValue = $('spyCountValue');
+const keywordCta = $('keywordCta');
+const kwButtons = $('kwButtons');
+const majorityCta = $('majorityCta');
+const spyCta = $('spyCta');
+const keywordOverlay = $('keywordOverlay');
+const kwOverlayWord = $('kwOverlayWord');
+const kwOverlayLabel = $('kwOverlayLabel');
+const closeKeywordBtn = $('closeKeywordBtn');
 
 const WHEEL_COLORS = ['#7B3FE4','#FF3B5C','#FFD23F','#22C55E','#3B82F6','#FF8A3D','#14C7B8','#E056E0'];
 
 function escapeHtml(s){
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+/* ---------- MODE ---------- */
+function setMode(next){
+  mode = MODES[next] ? next : 'classic';
+  const m = MODES[mode];
+  document.title = m.title.replace('—', '·');
+  $('eyebrow').textContent = m.eyebrow;
+  $('introText').textContent = m.intro;
+  $('mainTitle').innerHTML = mode === 'twoword'
+    ? 'Từ Lạc — Ai Là <span class="hl">Gián Điệp?</span>'
+    : 'Ai Là <span class="hl">Gián Điệp?</span>';
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  saveStore({mode});
+}
+
+document.querySelectorAll('.mode-btn').forEach(b => {
+  b.addEventListener('click', () => setMode(b.dataset.mode));
+});
 
 /* ---------- SETUP: parse comma-separated names ---------- */
 function parsePlayers(raw){
@@ -368,14 +471,13 @@ startGameBtn.addEventListener('click', ()=>{
   const list = updateSetupPreview();
   if(list.length < 3 || list.length > 20) return;
   players = list;
-  spyCount = 1;
-  spyCountValue.textContent = spyCount;
-
+  saveStore({players});
+  spyCount = clampSpy(loadStore().spyCount || 1);
   setupPanel.style.display='none';
   gameEl.style.display='block';
   renderPlayerStrip();
   buildWheel();
-  resetWordBag();
+  resetBag();
   revealPanel.style.display='none';
   spinBtn.disabled=false;
   spinBtn.textContent='Quay để chọn gián điệp';
@@ -403,18 +505,18 @@ function renderPlayerStrip(){
 function maxSpyCount(){
   return Math.max(1, players.length - 2);
 }
+function clampSpy(n){
+  return Math.min(Math.max(1, n), maxSpyCount());
+}
 function clampSpyCount(){
-  const max = maxSpyCount();
-  if(spyCount > max) spyCount = max;
-  if(spyCount < 1) spyCount = 1;
+  spyCount = clampSpy(spyCount);
   spyCountValue.textContent = spyCount;
 }
 decSpyBtn.addEventListener('click', ()=>{
-  if(spyCount > 1){ spyCount--; spyCountValue.textContent = spyCount; }
+  if(spyCount > 1){ spyCount--; spyCountValue.textContent = spyCount; saveStore({spyCount}); }
 });
 incSpyBtn.addEventListener('click', ()=>{
-  const max = maxSpyCount();
-  if(spyCount < max){ spyCount++; spyCountValue.textContent = spyCount; }
+  if(spyCount < maxSpyCount()){ spyCount++; spyCountValue.textContent = spyCount; saveStore({spyCount}); }
 });
 
 /* ---------- WORD BAG (no repeat until exhausted) ---------- */
@@ -427,18 +529,27 @@ function shuffle(arr){
   return a;
 }
 
-function resetWordBag(){
-  wordBag = shuffle(WORDS);
-  usedHint.textContent = 'Còn '+wordBag.length+' / '+WORDS.length+' từ khóa chưa dùng trong bộ này.';
+function updateUsedHint(){
+  const m = MODES[mode];
+  usedHint.textContent = 'Còn '+bag.length+' / '+m.bag.length+' '+m.unit+' chưa dùng trong bộ này.';
 }
 
-function drawKeyword(){
-  if(wordBag.length===0){
-    resetWordBag();
+function resetBag(){
+  bag = shuffle(MODES[mode].bag);
+  updateUsedHint();
+}
+
+/* Draws one round's words. Classic: one shared word. Từ Lạc: a pair, with
+   the majority/spy sides randomised so the order never gives anything away. */
+function drawRound(){
+  if(bag.length === 0) resetBag();
+  const item = bag.pop();
+  updateUsedHint();
+  if(mode === 'twoword'){
+    const flip = Math.random() < 0.5;
+    return { majority: flip ? item[0] : item[1], spy: flip ? item[1] : item[0] };
   }
-  const w = wordBag.pop();
-  usedHint.textContent = 'Còn '+wordBag.length+' / '+WORDS.length+' từ khóa chưa dùng trong bộ này.';
-  return w;
+  return { word: item };
 }
 
 /* ---------- WHEEL ---------- */
@@ -478,9 +589,7 @@ function truncateLabel(name){
   return name.length > 10 ? name.slice(0,9)+'…' : name;
 }
 
-/* Single spin: the wheel spins once as an exciting randomizer, then the
-   full set of spies for this round is drawn independently (so however many
-   spies are needed, they all come from this one spin). */
+/* One spin is a visual randomiser; the spies are drawn independently. */
 function spinWheel(){
   if(spinning) return;
   spinning = true;
@@ -501,11 +610,17 @@ function spinWheel(){
   currentRotation = currentRotation + extraSpins*360 + deltaToTarget;
   wheelSvg.style.transform = 'rotate('+currentRotation+'deg)';
 
-  wheelSvg.addEventListener('transitionend', function handler(){
-    wheelSvg.removeEventListener('transitionend', handler);
+  // Fallback: some mobile browsers (Reduce Motion on, or the app backgrounded
+  // mid-spin) never fire transitionend, which would leave the button stuck.
+  let settled = false;
+  function settleOnce(){
+    if(settled) return;
+    settled = true;
     spinning = false;
     finishRound();
-  }, {once:true});
+  }
+  wheelSvg.addEventListener('transitionend', settleOnce, {once:true});
+  setTimeout(settleOnce, 4300);
 }
 
 spinBtn.addEventListener('click', spinWheel);
@@ -513,9 +628,8 @@ spinBtn.addEventListener('click', spinWheel);
 /* ---------- ROUND RESULT ---------- */
 function finishRound(){
   clampSpyCount();
-  const indices = shuffle(players.map((_,i)=>i)).slice(0, spyCount);
-  const spyNames = indices.map(i => players[i]);
-  currentKeyword = drawKeyword();
+  const spyNames = shuffle(players).slice(0, spyCount);
+  currentRound = drawRound();
 
   revealTitle.textContent = spyCount === 1
     ? 'Gián điệp vòng này (chạm để xem riêng)'
@@ -533,15 +647,32 @@ function finishRound(){
     spyList.appendChild(row);
   });
 
+  const twoWord = mode === 'twoword';
+  keywordCta.style.display = twoWord ? 'none' : 'flex';
+  kwButtons.style.display  = twoWord ? 'grid' : 'none';
+
   revealPanel.style.display='block';
   spinBtn.textContent='Quay lại (đổi gián điệp)';
   spinBtn.disabled=false;
 }
 
 /* ---------- FULLSCREEN KEYWORD ---------- */
-keywordCta.addEventListener('click', ()=>{
-  kwOverlayWord.textContent = currentKeyword;
+function showKeyword(word, label, variant){
+  kwOverlayLabel.textContent = label;
+  kwOverlayWord.textContent = word;
+  keywordOverlay.classList.remove('majority','spy');
+  if(variant) keywordOverlay.classList.add(variant);
   keywordOverlay.style.display='flex';
+}
+
+keywordCta.addEventListener('click', ()=>{
+  if(currentRound) showKeyword(currentRound.word, 'Từ khóa vòng này', '');
+});
+majorityCta.addEventListener('click', ()=>{
+  if(currentRound) showKeyword(currentRound.majority, 'Từ của bạn', 'majority');
+});
+spyCta.addEventListener('click', ()=>{
+  if(currentRound) showKeyword(currentRound.spy, 'Từ của bạn', 'spy');
 });
 closeKeywordBtn.addEventListener('click', ()=>{
   keywordOverlay.style.display='none';
@@ -554,6 +685,18 @@ newRoundBtn.addEventListener('click', ()=>{
   revealPanel.style.display='none';
   spinWheel();
 });
+
+/* ---------- INIT: restore last session, honour ?mode= from old links ---------- */
+(function init(){
+  const store = loadStore();
+  const fromUrl = new URLSearchParams(location.search).get('mode');
+  setMode(fromUrl || store.mode || 'classic');
+  if(Array.isArray(store.players) && store.players.length){
+    playerInput.value = store.players.join(', ');
+    updateSetupPreview();
+  }
+  if(store.spyCount) spyCount = store.spyCount;
+})();
 </script>
 </body>
 </html>

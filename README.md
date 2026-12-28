@@ -17,8 +17,7 @@ Bấm tên app để mở ngay.
 | Học tập | <img src="icons/hsk.svg" width="28" height="28" alt="" align="top"> | **[HSK AI Tutor](https://minhtuyet22498.github.io/joella-gera/hsk-ai-tutor.html)** | Học tiếng Trung HSK1 cho người Việt |
 | Năng suất | <img src="icons/today-checklist.svg" width="28" height="28" alt="" align="top"> | **[Today Checklist](https://minhtuyet22498.github.io/joella-gera/today-checklist.html)** | Tự quản lý checklist việc hằng ngày |
 | Giải trí | <img src="icons/word-chain.svg" width="28" height="28" alt="" align="top"> | **[Word Chain](https://minhtuyet22498.github.io/joella-gera/word-chain.html)** | Nối từ tiếng Anh, vừa học vừa chơi |
-| Giải trí | <img src="icons/ai-la-gian-diep.svg" width="28" height="28" alt="" align="top"> | **[Ai Là Gián Điệp?](https://minhtuyet22498.github.io/joella-gera/ai-la-gian-diep.html)** | Game nhóm đoán gián điệp |
-| Giải trí | <img src="icons/tu-lac.svg" width="28" height="28" alt="" align="top"> | **[Từ Lạc](https://minhtuyet22498.github.io/joella-gera/tu-lac-gian-diep.html)** | Bản khó hơn của Ai Là Gián Điệp |
+| Giải trí | <img src="icons/ai-la-gian-diep.svg" width="28" height="28" alt="" align="top"> | **[Ai Là Gián Điệp?](https://minhtuyet22498.github.io/joella-gera/ai-la-gian-diep.html)** | Game nhóm đoán gián điệp, có chế độ Từ Lạc (bản khó) |
 | Giải trí | <img src="icons/today-song.svg" width="28" height="28" alt="" align="top"> | **[Today's Song](https://minhtuyet22498.github.io/joella-gera/today-song.html)** | Mỗi ngày một bài hát |
 
 ---
@@ -88,17 +87,16 @@ Gõ 1 từ tiếng Anh, app gợi ý 10 từ bắt đầu bằng chữ cái cu�
 
 ▶️ **[Chơi Word Chain](https://minhtuyet22498.github.io/joella-gera/word-chain.html)**
 
-### <img src="icons/ai-la-gian-diep.svg" width="32" height="32" alt="" align="top"> Ai Là Gián Điệp?
+### <img src="icons/ai-la-gian-diep.svg" width="32" height="32" alt="" align="top"> Ai Là Gián Điệp? (có chế độ Từ Lạc)
 
-Nhập tên người chơi, chọn số gián điệp, quay ngẫu nhiên để chọn ai là gián điệp. Mỗi vòng có 1 từ khóa cho cả nhóm cùng mô tả; gián điệp không biết từ, phải nghe người khác mô tả để đoán và giả vờ hòa nhập.
+Nhập tên người chơi, chọn số gián điệp, quay ngẫu nhiên để chọn ai là gián điệp. Có hai chế độ:
 
-▶️ **[Chơi Ai Là Gián Điệp?](https://minhtuyet22498.github.io/joella-gera/ai-la-gian-diep.html)**
+- **Ai Là Gián Điệp?** — cả nhóm nhận chung 1 từ khóa; gián điệp không biết từ, phải nghe người khác mô tả để đoán và giả vờ hòa nhập.
+- **Từ Lạc** — đa số nhận 1 từ, gián điệp nhận 1 từ khác nhưng có liên quan (ví dụ Cà phê / Trà, Chó / Mèo). Mọi người mô tả từ của mình mà không nói thẳng ra: đa số phải tìm gián điệp, còn gián điệp phải mô tả sao cho không bị lộ.
 
-### <img src="icons/tu-lac.svg" width="32" height="32" alt="" align="top"> Từ Lạc — Ai Là Gián Điệp? (bản khó)
+▶️ **[Chơi Ai Là Gián Điệp?](https://minhtuyet22498.github.io/joella-gera/ai-la-gian-diep.html)** · chế độ Từ Lạc: thêm `?mode=twoword` vào link.
 
-Đa số nhận 1 từ, gián điệp nhận 1 từ khác nhưng có liên quan (ví dụ Cà phê / Trà, Chó / Mèo). Ai cũng mô tả từ của mình mà không nói thẳng ra: mọi người phải tìm gián điệp, còn gián điệp phải mô tả sao cho không bị lộ dù không biết từ thật.
-
-▶️ **[Chơi Từ Lạc](https://minhtuyet22498.github.io/joella-gera/tu-lac-gian-diep.html)**
+> Link cũ `tu-lac-gian-diep.html` vẫn mở được; trang đó tự chuyển sang chế độ Từ Lạc.
 
 ### <img src="icons/today-song.svg" width="32" height="32" alt="" align="top"> Today's Song — Nhạc Hôm Nay
 
@@ -111,7 +109,7 @@ Bấm 1 nút là ra bài hát của hôm nay (đổi mỗi ngày, ai bấm cùng
 ## <img src="icons/group-tips.svg" width="26" height="26" alt="" align="top"> Lưu ý khi dùng
 
 - **Mở đúng link có đuôi `.html`** ở trên, không phải link xem code dạng `github.com/.../blob/...`. Nếu không chạy, thử mở lại bằng Chrome, Edge hoặc Safari.
-- **Tiến độ học lưu trên trình duyệt của từng máy.** Các app học tập có **mã chuyển tiến độ** để chuyển giữa điện thoại và laptop.
+- **Tiến độ học lưu trên trình duyệt của từng máy.** Các app học tập có **mã chuyển tiến độ** để chuyển giữa điện thoại và laptop. Game Ai Là Gián Điệp nhớ danh sách người chơi và chế độ đã chọn trên máy.
 - **iPhone:** mở bằng Safari rồi chọn **Thêm vào Màn hình chính** để không bị mất tiến độ.
 - **Chấm phát âm** cần cho phép micro và có mạng; chạy tốt nhất trên Edge, Chrome hoặc Safari.
 
