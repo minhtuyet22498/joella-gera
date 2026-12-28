@@ -620,7 +620,7 @@ function streak(){let d=today(),n=0;if(!(S.days[d]>0))d--;while(S.days[d]>0){n++
 const learned=()=>Object.keys(S.cards).filter(id=>BY[id]).length;
 const cnt=ws=>ws.filter(w=>S.cards[w.id]).length;
 const new300Done=()=>WORDS.filter(w=>w.isNew&&S.cards[w.id]).length;
-const mastered=()=>Object.values(S.cards).filter(c=>c.box>=3).length;
+const mastered=()=>Object.values(S.cards).filter(c=>c&&c.box>=3).length;
 const isDue=w=>{const c=S.cards[w.id];return c&&c.due<=today()};
 
 /* ---------- utils ---------- */
@@ -726,6 +726,21 @@ document.addEventListener('keydown',e=>{
   if(k!==undefined){e.preventDefault();rate(k)}
 });
 
+/* Ôn từ hay sai: tối đa 10 thẻ đã học có số lần chấm "Chưa nhớ" cao nhất */
+function wrongWords(){return WORDS.filter(w=>S.cards[w.id]&&S.cards[w.id].wrong>0).sort((a,b)=>S.cards[b.id].wrong-S.cards[a.id].wrong).slice(0,10)}
+function startWrong(){
+  const q=wrongWords();
+  if(!q.length){toast('Chưa có từ nào hay sai.');return}
+  sess={q,i:0,flip:false,re:new Set(),xp0:S.xp,n:0,extra:0,dirs:[]};
+  render();
+}
+window.startWrong=startWrong;
+function wrongHtml(){
+  const n=wrongWords().length;
+  return n?`<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="startWrong()">Ôn ${n} từ hay sai</button></div>`
+          :`<div class="row" style="margin-top:12px"><button class="btn ghost" disabled>Chưa có từ hay sai</button></div>`;
+}
+
 function renderLearn(){
   if(sess)return renderCard();
   const t=today(),dueN=WORDS.filter(isDue).length;
@@ -757,7 +772,7 @@ function renderLearn(){
   const lessons1=LESSONS.slice(0,8).map((ls,i)=>lessonHtml(ls,i)).join('');
   const lessons2=LESSONS.slice(8).map((ls,i)=>lessonHtml(ls,i+8)).join('');
   $('#view').innerHTML=`
-    <section class="panel">${head}</section>
+    <section class="panel">${head}${wrongHtml()}</section>
     <section class="panel">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><b>Lộ trình HSK1</b><span class="small muted">Ngày ${dayIdx}</span></div>
       <div class="phase ${inP1?'cur':'done'}"><div class="ph-top"><span>Giai đoạn 1 · 150 từ cốt lõi · 30 ngày</span><b>${p1}/${PHASE1.length}</b></div><div class="bar"><i style="width:${p1/PHASE1.length*100}%"></i></div></div>
