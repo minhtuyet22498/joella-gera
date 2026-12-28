@@ -718,6 +718,13 @@ window.rate=(r)=>{stopSeq();
   else{c.box=Math.min(6,c.box+1);c.due=t+IV[c.box];addXP(3)}
   save();sess.i++;sess.n++;sess.flip=false;checkBadges();render();
 };
+// Phím tắt khi học trên máy tính: 1 = Chưa nhớ, 2 = Hơi khó, 3 = Nhớ rồi (sau khi lật thẻ)
+document.addEventListener('keydown',e=>{
+  if(!sess||!sess.flip||TAB!=='learn'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.matches&&e.target.matches('input,textarea,select'))return;
+  const k={'1':0,'2':1,'3':2}[e.key];
+  if(k!==undefined){e.preventDefault();rate(k)}
+});
 
 function renderLearn(){
   if(sess)return renderCard();
