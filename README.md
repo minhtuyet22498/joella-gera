@@ -96,8 +96,6 @@ Nhập tên người chơi, chọn số gián điệp, quay ngẫu nhiên để 
 
 ▶️ **[Chơi Ai Là Gián Điệp?](https://minhtuyet22498.github.io/joella-gera/ai-la-gian-diep.html)** · chế độ Từ Lạc: thêm `?mode=twoword` vào link.
 
-> Link cũ `tu-lac-gian-diep.html` vẫn mở được; trang đó tự chuyển sang chế độ Từ Lạc.
-
 ### <img src="icons/today-song.svg" width="32" height="32" alt="" align="top"> Today's Song — Nhạc Hôm Nay
 
 Bấm 1 nút là ra bài hát của hôm nay (đổi mỗi ngày, ai bấm cùng ngày cũng ra cùng bài), kèm nút nghe trên YouTube. Không thích thì bấm "Gen bài khác" để chọn ngẫu nhiên trong kho gần 100 bài nhiều thể loại (Vpop, Rap Việt, US-UK, Kpop, Latin, Afrobeats, J-pop...); link YouTube chính thức đã được kiểm tra.
