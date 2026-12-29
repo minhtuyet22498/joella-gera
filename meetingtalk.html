@@ -1222,5 +1222,8 @@ function syncReadFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=
 nav();render();
 
 </script>
+<a class="jl-back" href="index.html" hidden>‹ Trang chính</a>
+<style>.jl-back{position:fixed;right:14px;bottom:86px;z-index:1000;background:#FFFFFF;border:1px solid #E3DFD6;border-radius:999px;padding:4px 10px;font:700 12px/1.4 "Nunito",system-ui,sans-serif;color:#B4530F;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}.jl-back[hidden]{display:none}</style>
+<script>if(sessionStorage.getItem("jl-from")==="index"){document.querySelector(".jl-back").hidden=false}</script>
 </body>
 </html>

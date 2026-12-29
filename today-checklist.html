@@ -509,7 +509,6 @@ details.sync p{color:var(--muted);font-size:14px;margin:8px 0 12px}
     document.querySelectorAll(".modes button").forEach(function(b){
       b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false");
     });
-    if (remember){ try { localStorage.setItem(MODE_KEY, mode); } catch(e){} }
     if (mode === "notes") ntRender();
   }
 
@@ -671,10 +670,11 @@ details.sync p{color:var(--muted);font-size:14px;margin:8px 0 12px}
   ntLoad();
   ntCounter();
   var fromUrl = new URLSearchParams(location.search).get("mode");
-  var saved = null;
-  try { saved = localStorage.getItem(MODE_KEY); } catch(e){}
-  setMode(fromUrl || saved || "tasks", false);
+  setMode(fromUrl || "tasks", false);
 })();
 </script>
+<a class="jl-back" href="index.html" hidden>‹ Trang chính</a>
+<style>.jl-back{position:fixed;right:14px;bottom:14px;z-index:1000;background:#FFFFFF;border:1px solid #E3DFD6;border-radius:999px;padding:4px 10px;font:700 12px/1.4 "Nunito",system-ui,sans-serif;color:#B4530F;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}.jl-back[hidden]{display:none}</style>
+<script>if(sessionStorage.getItem("jl-from")==="index"){document.querySelector(".jl-back").hidden=false}</script>
 </body>
 </html>
