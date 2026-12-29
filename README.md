@@ -98,7 +98,7 @@ Nhập tên người chơi, chọn số gián điệp, quay ngẫu nhiên để 
 
 ### <img src="icons/today-song.svg" width="32" height="32" alt="" align="top"> Today's Song — Nhạc Hôm Nay
 
-Bấm 1 nút là ra bài hát của hôm nay (đổi mỗi ngày, ai bấm cùng ngày cũng ra cùng bài), kèm nút nghe trên YouTube. Không thích thì bấm "Gen bài khác" để chọn ngẫu nhiên trong kho gần 100 bài nhiều thể loại (Vpop, Rap Việt, US-UK, Kpop, Latin, Afrobeats, J-pop...); link YouTube chính thức đã được kiểm tra.
+Bấm 1 nút là ra bài hát của hôm nay (đổi mỗi ngày, ai bấm cùng ngày cũng ra cùng bài), kèm nút tìm trên YouTube. Kho 120 bài lấy từ bảng xếp hạng Spotify (27/12/2026), chia 4 nhóm: Mỹ, Anh, Việt Nam, Trung (mỗi nhóm 30 bài). Không thích thì bấm "Gen bài khác" để chọn ngẫu nhiên.
 
 ▶️ **[Nghe Today's Song](https://minhtuyet22498.github.io/joella-gera/today-song.html)**
 
