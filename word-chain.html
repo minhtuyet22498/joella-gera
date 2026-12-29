@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Word Chain - Nối Từ Tiếng Anh By Joella Gera</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#EAFBF6;
@@ -28,14 +28,11 @@
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:
-      radial-gradient(circle at 8% 8%, rgba(255,92,122,0.16), transparent 38%),
-      radial-gradient(circle at 92% 12%, rgba(23,195,178,0.20), transparent 40%),
-      radial-gradient(circle at 85% 90%, rgba(139,92,246,0.14), transparent 40%),
-      linear-gradient(160deg, var(--bg1), var(--bg2));
+    background:#F4F3F0 url("icons/deco.svg") repeat;
+    background-size:240px 240px;
     background-attachment:fixed;
     color:var(--ink);
-    font-family:'Inter',sans-serif;
+    font-family:'Nunito',sans-serif;
     font-size:16px;
     min-height:100vh;
     padding:32px 16px 64px;
@@ -45,7 +42,7 @@
   /* HEADER */
   header{margin-bottom:24px;}
   .eyebrow{
-    font-family:'Poppins',sans-serif;
+    font-family:'Nunito',sans-serif;
     font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--primary-dark); font-weight:700; margin-bottom:8px;
     display:inline-flex; align-items:center; gap:6px;
@@ -53,7 +50,7 @@
     box-shadow:0 2px 0 rgba(30,37,52,0.12);
   }
   h1{
-    font-family:'Poppins',sans-serif;
+    font-family:'Nunito',sans-serif;
     font-weight:800;
     font-size:clamp(30px,5vw,42px);
     margin:10px 0 8px; line-height:1.08;
@@ -73,7 +70,7 @@
   .start-row{display:flex; gap:10px; flex-wrap:wrap;}
   input#startWord{
     flex:1; min-width:200px;
-    font-family:'Poppins',sans-serif;
+    font-family:'Nunito',sans-serif;
     font-size:19px; font-weight:600;
     padding:14px 16px;
     border:2px solid #E1E4EA;
@@ -85,7 +82,7 @@
   }
   input#startWord:focus{border-color:var(--primary);}
   button{
-    font-family:'Poppins',sans-serif; font-weight:700; font-size:15px;
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:15px;
     cursor:pointer; border:none; border-radius:14px;
     padding:14px 22px; background:var(--primary); color:#fff;
     box-shadow:var(--card-shadow);
@@ -102,7 +99,7 @@
   #game{display:none;}
 
   .progress-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:10px; flex-wrap:wrap;}
-  .progress-label{font-family:'Poppins',sans-serif; font-weight:700; font-size:13.5px; color:var(--ink);}
+  .progress-label{font-family:'Nunito',sans-serif; font-weight:700; font-size:13.5px; color:var(--ink);}
   .progress-bar{flex:1; min-width:120px; height:10px; background:#fff; border-radius:6px; overflow:hidden; box-shadow:inset 0 0 0 2px #E1E4EA;}
   .progress-fill{height:100%; background:linear-gradient(90deg, var(--accent-teal), var(--primary)); width:0%; transition:width .3s ease; border-radius:6px;}
 
@@ -110,7 +107,7 @@
   .trail-wrap{overflow-x:auto; padding-bottom:8px; margin-bottom:18px;}
   .trail{display:flex; align-items:center; gap:6px; min-width:max-content; padding:4px 2px;}
   .chip{
-    font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px;
+    font-family:'Nunito',sans-serif; font-weight:600; font-size:13.5px;
     padding:8px 14px; border-radius:20px;
     background:#fff; white-space:nowrap; color:var(--ink);
     box-shadow:0 2px 0 rgba(30,37,52,0.10);
@@ -132,13 +129,13 @@
     background:#fff;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
   }
-  .stamp .cap{font-family:'Poppins',sans-serif; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:700;}
-  .stamp .letter{font-family:'Poppins',sans-serif; font-weight:800; font-size:36px; line-height:1; color:var(--ink);}
+  .stamp .cap{font-family:'Nunito',sans-serif; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:700;}
+  .stamp .letter{font-family:'Nunito',sans-serif; font-weight:800; font-size:36px; line-height:1; color:var(--ink);}
 
   /* FILTER PILLS */
   .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; justify-content:center;}
   .pill{
-    font-family:'Poppins',sans-serif; font-size:13px; font-weight:600;
+    font-family:'Nunito',sans-serif; font-size:13px; font-weight:600;
     padding:8px 16px; border-radius:20px; border:2px solid transparent;
     background:#fff; color:var(--ink-soft); cursor:pointer;
     box-shadow:0 2px 0 rgba(30,37,52,0.08);
@@ -168,12 +165,12 @@
   }
   .card:hover{transform:translateY(-3px); box-shadow:var(--card-shadow-hover);}
   .card .word{
-    font-family:'Poppins',sans-serif; font-weight:700; font-size:20px;
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:20px;
   }
   .card .word .lead{color:var(--primary);}
   .tag{
     align-self:flex-start;
-    font-family:'Poppins',sans-serif; font-size:10.5px; font-weight:700;
+    font-family:'Nunito',sans-serif; font-size:10.5px; font-weight:700;
     text-transform:uppercase; letter-spacing:.05em;
     padding:3px 10px; border-radius:20px; color:#fff;
   }
@@ -186,22 +183,22 @@
   /* END SCREEN */
   #end{display:none;}
   .end-head{text-align:center; margin-bottom:20px;}
-  .end-head h2{font-family:'Poppins',sans-serif; font-weight:800; font-size:30px; margin:0 0 8px; color:var(--ink);}
+  .end-head h2{font-family:'Nunito',sans-serif; font-weight:800; font-size:30px; margin:0 0 8px; color:var(--ink);}
   .end-head p{color:var(--ink-soft); font-size:14.5px;}
 
   #mapCard{background:var(--surface); border-radius:20px; padding:16px; box-shadow:0 8px 24px rgba(30,37,52,0.10);}
   svg#mindmap{width:100%; height:auto; display:block;}
-  .node-word{font-family:'Poppins',sans-serif; font-weight:700;}
-  .node-idx{font-family:'Poppins',sans-serif; font-weight:700;}
+  .node-word{font-family:'Nunito',sans-serif; font-weight:700;}
+  .node-idx{font-family:'Nunito',sans-serif; font-weight:700;}
 
   table.summary{width:100%; border-collapse:collapse; margin-top:24px; font-size:13.5px; background:var(--surface); border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(30,37,52,0.08);}
   table.summary th{
-    font-family:'Poppins',sans-serif; text-align:left; font-size:11px;
+    font-family:'Nunito',sans-serif; text-align:left; font-size:11px;
     text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);
     background:#F7F8FB; padding:10px 12px;
   }
   table.summary td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
-  table.summary td.w{font-family:'Poppins',sans-serif; font-weight:700; white-space:nowrap;}
+  table.summary td.w{font-family:'Nunito',sans-serif; font-weight:700; white-space:nowrap;}
   table.summary tr:last-child td{border-bottom:none;}
 
   .end-actions{display:flex; gap:10px; justify-content:center; margin-top:24px;}
@@ -216,6 +213,7 @@
 <div class="wrap">
 
   <header>
+    <img src="icons/mascot.svg" alt="" width="88" height="88" style="display:block;margin:0 auto 6px">
     <div class="eyebrow">✦ Trò chơi mở rộng từ vựng</div>
     <h1>Word <span class="hl">Chain</span></h1>
     <p class="sub">Gõ một từ tiếng Anh bất kỳ. App sẽ gợi ý 10 từ có nghĩa, mỗi từ bắt đầu bằng chữ cái cuối của từ trước đó. Chọn một từ để nối tiếp chuỗi — đi hết 20 từ để xem toàn bộ hành trình từ vựng của bạn.</p>

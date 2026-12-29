@@ -6,16 +6,16 @@
 <title>WorkTalk – Tiếng Anh đi làm B1–B2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F6;--card:#fff;--ink:#1C2B4A;--sub:#59647A;--line:#D7DEEA;--hv:#F6C343;--hv2:#D9A400;--onhv:#1C2B4A;--sky:#2F6FDE;--ok:#1E7650;--okbg:#E2F3E9;--bad:#B5371F;--badbg:#FBE6E1;--soft:#E4EAF5;
---fh:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+:root{--deco:url("icons/deco.svg");--bg:#F4F3F0;--card:#fff;--ink:#1C2B4A;--sub:#59647A;--line:#D7DEEA;--hv:#F6C343;--hv2:#D9A400;--onhv:#1C2B4A;--sky:#2F6FDE;--ok:#1E7650;--okbg:#E2F3E9;--bad:#B5371F;--badbg:#FBE6E1;--soft:#E4EAF5;
+--fh:"Nunito",system-ui,sans-serif;--fb:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10172A;--card:#19223A;--ink:#E8EDF6;--sub:#A0ABC2;--line:#2C3754;--sky:#86ACFF;--ok:#5FD49E;--okbg:#14322A;--bad:#FF8C75;--badbg:#3B1F1A;--soft:#222D48}}
-:root[data-theme="dark"]{--bg:#10172A;--card:#19223A;--ink:#E8EDF6;--sub:#A0ABC2;--line:#2C3754;--sky:#86ACFF;--ok:#5FD49E;--okbg:#14322A;--bad:#FF8C75;--badbg:#3B1F1A;--soft:#222D48}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10172A;--deco:none;--card:#19223A;--ink:#E8EDF6;--sub:#A0ABC2;--line:#2C3754;--sky:#86ACFF;--ok:#5FD49E;--okbg:#14322A;--bad:#FF8C75;--badbg:#3B1F1A;--soft:#222D48}}
+:root[data-theme="dark"]{--bg:#10172A;--deco:none;--card:#19223A;--ink:#E8EDF6;--sub:#A0ABC2;--line:#2C3754;--sky:#86ACFF;--ok:#5FD49E;--okbg:#14322A;--bad:#FF8C75;--badbg:#3B1F1A;--soft:#222D48}
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb)}
+body{margin:0;min-height:100%;background:var(--bg) var(--deco,none);background-size:240px 240px;color:var(--ink);font:17px/1.55 var(--fb)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 h1,h2,h3{font-family:var(--fh);line-height:1.15;margin:0}
@@ -175,7 +175,7 @@ summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><div class="logo"><i></i>WorkTalk</div><div class="chips"><span class="chip" id="cStreak">🔥 0</span><span class="chip" id="cXp">0 XP</span></div></div></header>
+<header class="top"><div class="in"><div class="logo"><img src="icons/mascot.svg" alt="" width="34" height="34" style="flex:none"><i></i>WorkTalk</div><div class="chips"><span class="chip" id="cStreak">🔥 0</span><span class="chip" id="cXp">0 XP</span></div></div></header>
 <main class="wrap" id="view"></main>
 <nav class="tabs" aria-label="Điều hướng"><div class="in">
 <button data-t="home" onclick="go('home')"><span>🏠</span>Hôm nay</button>

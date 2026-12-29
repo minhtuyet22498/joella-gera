@@ -7,25 +7,26 @@
 <title>HSK AI Tutor · HSK1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#E9EFE9;--paper:#FBFCF9;--ink:#1C2826;--muted:#5B6B67;--line:#CAD7CF;
   --jade:#16705A;--jade-2:#0E5242;--jade-soft:#D3E7DE;
   --seal:#BC3A2C;--seal-soft:#F5DDD8;--gold:#C98A12;--gold-soft:#F7E9C6;
   --han:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
-  --ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ui:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);-webkit-tap-highlight-color:transparent;min-height:100vh}
+body{background:#F4F3F0 url("icons/deco.svg") repeat;background-size:240px 240px;color:var(--ink);font:16px/1.55 var(--ui);-webkit-tap-highlight-color:transparent;min-height:100vh}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .han{font-family:var(--han)}
 
 /* header */
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top{position:sticky;top:0;z-index:5;background:#F4F3F0;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .top-in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
 .brand{font-weight:700;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .seal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--seal);color:#fff;font-family:var(--han);font-size:17px;font-weight:700}
@@ -253,7 +254,7 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(-
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <div class="brand"><span class="seal">汉</span>HSK AI Tutor</div>
+  <div class="brand"><img src="icons/mascot.svg" alt="" width="36" height="36" style="flex:none"><span class="seal">汉</span>HSK AI Tutor</div>
   <div class="meters"><span class="pill" id="m-streak" title="Chuỗi ngày học">🔥 0</span><span class="pill" id="m-xp" title="Điểm kinh nghiệm">⭐ 0</span></div>
 </div></header>
 <main id="view"></main>

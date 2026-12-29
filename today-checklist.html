@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <title>Today Checklist</title>
 <style>
 :root{
-  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#1B2A3A; --muted:#5E6B7A; --line:#D6DCE3;
+  --bg:#F4F3F0; --deco:url("icons/deco.svg"); --surface:#FFFFFF; --ink:#1B2A3A; --muted:#5E6B7A; --line:#D6DCE3;
   --accent:#B4530F; --accent-soft:#FBE6D6;
   --red:#B8322A; --red-soft:#F7E1DF; --amber:#9A6412; --amber-soft:#F8EBD3;
   --chip:#E6EAEF; --done:#6A7480;
@@ -19,24 +21,28 @@
     --bg:#121821; --surface:#1A222D; --ink:#E4E9EF; --muted:#9AA6B4; --line:#2C3644;
     --accent:#FFA863; --accent-soft:#3A2517;
     --red:#F07C72; --red-soft:#3A2120; --amber:#E2B157; --amber-soft:#3A2D16;
-    --chip:#25303D; --done:#8793A1; color-scheme:dark;
+    --chip:#25303D; --done:#8793A1; color-scheme:dark; --deco:none;
   }
 }
 :root[data-theme="dark"]{
   --bg:#121821; --surface:#1A222D; --ink:#E4E9EF; --muted:#9AA6B4; --line:#2C3644;
   --accent:#FFA863; --accent-soft:#3A2517;
   --red:#F07C72; --red-soft:#3A2120; --amber:#E2B157; --amber-soft:#3A2D16;
-  --chip:#25303D; --done:#8793A1; color-scheme:dark;
+  --chip:#25303D; --done:#8793A1; color-scheme:dark; --deco:none;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg) var(--deco,none);background-size:240px 240px;color:var(--ink);
+  font:15px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .wrap{max-width:720px;margin:0 auto;padding:28px 18px 64px}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Header */
+.hdr{position:relative;padding-right:84px}
+.mascot-sm{position:absolute;right:0;top:-4px;width:72px;height:72px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.mascot-sm{animation:none}}
 header{margin-bottom:22px}
 .dayname{font-size:15px;color:var(--muted);margin:0}
 .date{font-size:44px;line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:2px 0 14px;font-variant-numeric:tabular-nums}
@@ -153,7 +159,8 @@ details.sync p{color:var(--muted);font-size:14px;margin:8px 0 12px}
   </nav>
 
   <div id="tasksView">
-  <header>
+  <header class="hdr">
+    <img class="mascot-sm" src="icons/mascot.svg" alt="" width="72" height="72">
     <p class="dayname" id="dayname"></p>
     <h1 class="date" id="date"></h1>
     <div class="progress">

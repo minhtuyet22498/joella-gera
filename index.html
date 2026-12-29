@@ -27,6 +27,9 @@
   footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--accent)}
   .hero{text-align:center}
+  .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .links a{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px 14px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
   .mascot{width:132px;height:132px;display:block;margin:0 auto 10px;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
   .card{transition:transform .15s ease,border-color .15s ease}
@@ -38,10 +41,17 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <img class="mascot" src="icons/mascot.svg" alt="Mèo cam ôm bó hoa, linh vật của Joella Insight">
+    <img class="mascot" src="icons/mascot.svg" alt="Mèo Pusheen, linh vật của Joella Insight">
     <h1>Joella Insight</h1>
     <p>Bộ web app nhỏ do mình nhờ AI (Claude) làm. Mỗi app là một file HTML: mở trên điện thoại hoặc máy tính là dùng được, không cần cài đặt, không cần tài khoản.</p>
   </header>
+  <nav class="links" aria-label="Kênh của Joella">
+    <a href="https://www.facebook.com/joella.insights/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://snowfeng.wixsite.com/snowfeng" target="_blank" rel="noopener">Blog</a>
+    <a href="https://shopee.vn/snowfeng.official" target="_blank" rel="noopener">Shopee</a>
+    <a href="https://www.tiktok.com/@snowfeng.official" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.linkedin.com/in/tuyetmphan/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
 
   <div id="list">
     <div class="grid">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Today's Song — Nhạc Hôm Nay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --lavender-1:#E8E4F7;
@@ -32,13 +32,10 @@
   html,body{margin:0;padding:0;}
   body{
     min-height:100vh;
-    background:
-      radial-gradient(circle at 15% 8%, rgba(180,167,224,0.28), transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(159,198,166,0.22), transparent 45%),
-      radial-gradient(circle at 50% 100%, rgba(220,235,242,0.55), transparent 50%),
-      linear-gradient(160deg, var(--lavender-1), var(--lavender-2));
+    background:#F4F3F0 url("icons/deco.svg") repeat;
+    background-size:240px 240px;
     color:var(--ink);
-    font-family:'Inter',sans-serif;
+    font-family:'Nunito',sans-serif;
     font-size:16px;
     padding:32px 16px 64px;
     display:flex; justify-content:center;
@@ -48,13 +45,13 @@
   header{text-align:center; margin-bottom:26px;}
   .eyebrow{
     display:inline-flex; align-items:center; gap:6px;
-    font-family:'Inter',sans-serif; font-weight:600; font-size:12.5px;
+    font-family:'Nunito',sans-serif; font-weight:600; font-size:12.5px;
     letter-spacing:.05em; text-transform:uppercase; color:var(--lilac-deep);
     background:#fff; padding:7px 16px; border-radius:20px; margin-bottom:16px;
     box-shadow:var(--shadow-sm);
   }
   h1{
-    font-family:'Baloo 2',sans-serif; font-weight:700;
+    font-family:'Nunito',sans-serif; font-weight:700;
     font-size:clamp(28px,6.5vw,38px); margin:0 0 10px; line-height:1.1;
     color:var(--ink);
   }
@@ -69,7 +66,7 @@
   .idle-text{font-size:14px; color:var(--ink-soft); margin-bottom:24px; line-height:1.5;}
 
   button{
-    font-family:'Inter',sans-serif; font-weight:600; font-size:15px;
+    font-family:'Nunito',sans-serif; font-weight:600; font-size:15px;
     cursor:pointer; border:none; border-radius:14px; padding:15px 26px;
     background:var(--lilac); color:#fff; box-shadow:var(--shadow-sm);
     transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
@@ -95,13 +92,13 @@
     font-size:24px; margin-bottom:18px;
   }
   .date-tag{
-    font-family:'Inter',sans-serif; font-weight:600; font-size:11.5px;
+    font-family:'Nunito',sans-serif; font-weight:600; font-size:11.5px;
     letter-spacing:.06em; text-transform:uppercase; color:var(--lilac-deep);
     background:var(--surface-soft); display:inline-block; padding:5px 12px;
     border-radius:20px; margin-bottom:14px;
   }
   .song-title{
-    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:22px;
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:22px;
     color:var(--ink); line-height:1.25; margin-bottom:6px;
   }
   .song-artist{font-size:14.5px; color:var(--ink-soft); font-weight:600; margin-bottom:12px;}
@@ -128,6 +125,8 @@
 <div class="wrap">
 
   <header>
+    <img src="icons/mascot.svg" alt="Mèo Pusheen, linh vật của Joella Insight" width="96" height="96" style="display:block;margin:0 auto 6px;animation:bob 3s ease-in-out infinite">
+    <style>@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}@media (prefers-reduced-motion:reduce){img[src$="mascot.svg"]{animation:none!important}}</style>
     <div class="eyebrow">🎧 Nhạc mỗi ngày</div>
     <h1>Today's <span class="hl">Song</span></h1>
     <p class="sub">Bấm nút để xem bài hát hôm nay là gì — hoặc gen bài khác nếu muốn nghe thứ mới.</p>
