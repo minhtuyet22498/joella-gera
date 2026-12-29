@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><!-- glyph: Lucide "presentation" (ISC License) --><rect width="48" height="48" rx="12" fill="#5A43D6"/><g transform="translate(10.8 10.8) scale(1.1)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20" />
-  <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
-  <path d="m7 21 5-5 5 5" /></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="meetingtalk">
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="#E6DDF9"/>
+  <g transform="translate(10 12) scale(1)" fill="#F4A6B8">
+  <circle cx="0" cy="-4" r="3.2"/><circle cx="3.8" cy="-1.2" r="3.2"/><circle cx="2.4" cy="3.3" r="3.2"/>
+  <circle cx="-2.4" cy="3.3" r="3.2"/><circle cx="-3.8" cy="-1.2" r="3.2"/><circle cx="0" cy="0" r="1.6" fill="#F7D36B"/></g>
+  <g transform="translate(56 14) scale(0.8)" fill="#FFFFFF">
+  <circle cx="0" cy="-4" r="3.2"/><circle cx="3.8" cy="-1.2" r="3.2"/><circle cx="2.4" cy="3.3" r="3.2"/>
+  <circle cx="-2.4" cy="3.3" r="3.2"/><circle cx="-3.8" cy="-1.2" r="3.2"/><circle cx="0" cy="0" r="1.6" fill="#F7D36B"/></g>
+  
+  <path d="M15 30 L19 11 L31 23 Z" fill="#F2B84B" stroke="#3A3026" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M49 30 L45 11 L33 23 Z" fill="#F2B84B" stroke="#3A3026" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="35" rx="19" ry="16" fill="#F2B84B" stroke="#3A3026" stroke-width="2"/>
+  <circle cx="25" cy="33" r="2.4" fill="#3A3026"/><circle cx="39" cy="33" r="2.4" fill="#3A3026"/>
+  <circle cx="25.8" cy="32.2" r="0.8" fill="#fff"/><circle cx="39.8" cy="32.2" r="0.8" fill="#fff"/>
+  <path d="M30 39 L34 39 L32 41.5 Z" fill="#E77F86" stroke="#3A3026" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M32 41.5 Q30 44 28 42.5 M32 41.5 Q34 44 36 42.5" fill="none" stroke="#3A3026" stroke-width="1.2" stroke-linecap="round"/>
+  <ellipse cx="21" cy="41" rx="3" ry="2" fill="#F4A6B8" opacity="0.8"/><ellipse cx="43" cy="41" rx="3" ry="2" fill="#F4A6B8" opacity="0.8"/>
+  <path d="M12 38 L6 37 M12 42 L6 43 M52 38 L58 37 M52 42 L58 43" stroke="#3A3026" stroke-width="1" stroke-linecap="round"/>
+  <path d="M38 44 h18 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-12 l-6 5 v-5 h0 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4 z" fill="#fff" stroke="#3A3026" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="43" cy="52" r="1.6" fill="#3A3026"/><circle cx="49" cy="52" r="1.6" fill="#3A3026"/><circle cx="55" cy="52" r="1.6" fill="#3A3026"/>
+</svg>

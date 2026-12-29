@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Joella Insight — Bộ web app nhỏ</title>
+<style>
+  :root{--bg:#F4F3F0;--surface:#FFFFFF;--ink:#1F1D1A;--muted:#6B665D;--line:#E3DFD6;--accent:#B4530F;--accent-soft:#FBE6D6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg) url("icons/deco.svg") repeat;background-size:240px 240px;color:var(--ink);font:16px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  header h1{font-size:30px;font-weight:800;margin:0 0 6px}
+  header p{margin:0;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .card{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;min-height:44px}
+  .card:hover{border-color:var(--accent)}
+  .card img{width:44px;height:44px;flex:0 0 44px}
+  .card b{display:block;font-size:17px;margin-bottom:2px}
+  .card span{color:var(--muted);font-size:14px}
+  .empty{color:var(--muted);text-align:center;padding:30px 10px;display:none}
+  .tips{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .tips h3{margin:0 0 8px;font-size:16px}
+  .tips ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .tips li{margin:4px 0}
+  footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--accent)}
+  .hero{text-align:center}
+  .mascot{width:132px;height:132px;display:block;margin:0 auto 10px;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  .card{transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-3px)}
+  @media (prefers-reduced-motion:reduce){.mascot,.card{animation:none;transition:none}}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img class="mascot" src="icons/mascot.svg" alt="Mèo cam ôm bó hoa, linh vật của Joella Insight">
+    <h1>Joella Insight</h1>
+    <p>Bộ web app nhỏ do mình nhờ AI (Claude) làm. Mỗi app là một file HTML: mở trên điện thoại hoặc máy tính là dùng được, không cần cài đặt, không cần tài khoản.</p>
+  </header>
+
+  <div id="list">
+    <div class="grid">
+      <a class="card" href="today-checklist.html" data-k="việc cần làm checklist ghi chú nhanh">
+        <img src="icons/today-checklist.svg" alt="">
+        <div><b>Today Checklist</b><span>Việc cần làm theo hạn, và ghi chú nhanh có nhãn và tìm kiếm.</span></div>
+      </a>
+      <a class="card" href="today-song.html" data-k="bài hát nhạc today song">
+        <img src="icons/today-song.svg" alt="">
+        <div><b>Today's Song</b><span>Mỗi ngày một bài hát, 4 nhóm: Mỹ, Anh, Việt Nam, Trung.</span></div>
+      </a>
+      <a class="card" href="meetingtalk.html" data-k="meetingtalk tiếng anh họp erp biên bản">
+        <img src="icons/meetingtalk.svg" alt="">
+        <div><b>MeetingTalk</b><span>Luyện nghe, gõ lại, nói theo và ghi biên bản họp bằng tiếng Anh.</span></div>
+      </a>
+      <a class="card" href="worktalk-b1b2.html" data-k="worktalk tiếng anh đi làm b1 c1 c2">
+        <img src="icons/worktalk.svg" alt="">
+        <div><b>WorkTalk</b><span>Lộ trình tiếng Anh đi làm từ B1 lên C1–C2.</span></div>
+      </a>
+      <a class="card" href="hsk-ai-tutor.html" data-k="hsk tiếng trung hán tự trung quốc">
+        <img src="icons/hsk.svg" alt="">
+        <div><b>HSK AI Tutor</b><span>Học tiếng Trung HSK1 cho người Việt, mục tiêu 30 ngày.</span></div>
+      </a>
+      <a class="card" href="ai-la-gian-diep.html" data-k="gián điệp từ lạc game nhóm">
+        <img src="icons/ai-la-gian-diep.svg" alt="">
+        <div><b>Ai Là Gián Điệp?</b><span>Game nhóm đoán gián điệp, có chế độ Từ Lạc (bản khó).</span></div>
+      </a>
+      <a class="card" href="word-chain.html" data-k="nối từ word chain tiếng anh">
+        <img src="icons/word-chain.svg" alt="">
+        <div><b>Word Chain</b><span>Nối từ tiếng Anh, vừa học vừa chơi.</span></div>
+      </a>
+    </div>
+  </div>
+  </div>
+
+  <section class="tips">
+    <h3>Lưu ý khi dùng</h3>
+    <ul>
+      <li>iPhone: mở bằng Safari rồi chọn "Thêm vào Màn hình chính" để không mất tiến độ.</li>
+      <li>Chấm phát âm và giọng đọc tự nhiên: nên dùng Microsoft Edge, Chrome hoặc Safari, và cho phép micro.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Icon dựng từ bộ <a href="https://lucide.dev">Lucide</a> (giấy phép ISC).</p>
+  </footer>
+</div>
+
+<script></script>
+</body>
+</html>

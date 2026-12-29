@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mèo cam ôm bó hoa, linh vật của Joella Insight">
+  <!-- thân -->
+  <ellipse cx="100" cy="150" rx="46" ry="38" fill="#F2B84B" stroke="#3A3026" stroke-width="3.5"/>
+  <!-- tai -->
+  <path d="M46 74 L52 30 L88 58 Z" fill="#F2B84B" stroke="#3A3026" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M154 74 L148 30 L112 58 Z" fill="#F2B84B" stroke="#3A3026" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M56 66 L59 44 L76 58 Z" fill="#F7C4B8"/>
+  <path d="M144 66 L141 44 L124 58 Z" fill="#F7C4B8"/>
+  <!-- đầu -->
+  <ellipse cx="100" cy="98" rx="60" ry="52" fill="#F2B84B" stroke="#3A3026" stroke-width="3.5"/>
+  <!-- vằn -->
+  <path d="M92 50 Q100 58 108 50" fill="none" stroke="#C97F1E" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M74 56 Q78 64 82 57" fill="none" stroke="#C97F1E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M126 56 Q122 64 118 57" fill="none" stroke="#C97F1E" stroke-width="3" stroke-linecap="round"/>
+  <!-- mắt to, có ánh sáng -->
+  <ellipse cx="74" cy="96" rx="12" ry="14" fill="#FFFFFF" stroke="#3A3026" stroke-width="3"/>
+  <ellipse cx="126" cy="96" rx="12" ry="14" fill="#FFFFFF" stroke="#3A3026" stroke-width="3"/>
+  <circle cx="76" cy="98" r="7" fill="#3A3026"/>
+  <circle cx="128" cy="98" r="7" fill="#3A3026"/>
+  <circle cx="78.5" cy="94.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="130.5" cy="94.5" r="2.6" fill="#FFFFFF"/>
+  <!-- má hồng -->
+  <ellipse cx="56" cy="116" rx="9" ry="6" fill="#F4A6B8" opacity="0.85"/>
+  <ellipse cx="144" cy="116" rx="9" ry="6" fill="#F4A6B8" opacity="0.85"/>
+  <!-- mũi và miệng cười -->
+  <path d="M94 110 L106 110 L100 117 Z" fill="#E77F86" stroke="#3A3026" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 117 Q96 124 90 120" fill="none" stroke="#3A3026" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M100 117 Q104 124 110 120" fill="none" stroke="#3A3026" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- râu -->
+  <path d="M40 108 L18 104 M40 116 L18 120 M160 108 L182 104 M160 116 L182 120" stroke="#3A3026" stroke-width="2" stroke-linecap="round"/>
+  <!-- bó hoa -->
+  <path d="M100 150 L100 184" stroke="#5E8C4A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 168 Q88 160 84 170 Q94 176 100 168 Z" fill="#7FB069" stroke="#3A3026" stroke-width="1.8"/>
+  <path d="M100 172 Q112 164 116 174 Q106 180 100 172 Z" fill="#7FB069" stroke="#3A3026" stroke-width="1.8"/>
+  <g fill="#F4A6B8" stroke="#3A3026" stroke-width="1.8">
+    <circle cx="90" cy="146" r="6"/><circle cx="96" cy="140" r="6"/><circle cx="104" cy="140" r="6"/><circle cx="110" cy="146" r="6"/><circle cx="100" cy="146" r="6"/>
+  </g>
+  <circle cx="100" cy="144" r="3.5" fill="#F7D36B" stroke="#3A3026" stroke-width="1.5"/>
+  <g fill="#FFFFFF" stroke="#3A3026" stroke-width="1.8">
+    <circle cx="74" cy="158" r="5.5"/><circle cx="79" cy="152" r="5.5"/><circle cx="83" cy="160" r="5.5"/><circle cx="78" cy="166" r="5.5"/>
+  </g>
+  <circle cx="79" cy="159" r="3" fill="#F7D36B" stroke="#3A3026" stroke-width="1.5"/>
+  <g fill="#F7D36B" stroke="#3A3026" stroke-width="1.8">
+    <circle cx="126" cy="158" r="5.5"/><circle cx="121" cy="152" r="5.5"/><circle cx="117" cy="160" r="5.5"/><circle cx="122" cy="166" r="5.5"/>
+  </g>
+  <circle cx="121" cy="159" r="3" fill="#F4A6B8" stroke="#3A3026" stroke-width="1.5"/>
+  <!-- tay ôm bó hoa -->
+  <path d="M60 142 Q70 150 84 156" fill="none" stroke="#3A3026" stroke-width="10" stroke-linecap="round"/>
+  <path d="M60 142 Q70 150 84 156" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M140 142 Q130 150 116 156" fill="none" stroke="#3A3026" stroke-width="10" stroke-linecap="round"/>
+  <path d="M140 142 Q130 150 116 156" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round"/>
+  <!-- chân -->
+  <ellipse cx="78" cy="186" rx="14" ry="8" fill="#F2B84B" stroke="#3A3026" stroke-width="3"/>
+  <ellipse cx="122" cy="186" rx="14" ry="8" fill="#F2B84B" stroke="#3A3026" stroke-width="3"/>
+</svg>
