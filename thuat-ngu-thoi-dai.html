@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thuật Ngữ Thời Đại - Joella Gera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F3F0; --surface:#FFFFFF; --ink:#2B2724; --ink-soft:#6B665D;
+    --line:#E3DFD6; --primary:#B4530F; --primary-soft:#FBE6D6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg) url("icons/deco.svg") repeat;
+    background-size:240px 240px; background-attachment:fixed;
+    color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:16px;
+    min-height:100vh; padding:28px 16px 72px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+  header{text-align:center;margin-bottom:18px}
+  header img{width:84px;height:84px;display:block;margin:0 auto 4px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:#fff;padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
+  h1{font-weight:800;font-size:clamp(28px,5vw,38px);margin:10px 0 6px;line-height:1.1}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:60ch;margin:0 auto;line-height:1.5}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  button{font:inherit}
+  .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+  .chip:focus-visible,.pg:focus-visible,.fc:focus-visible{outline:3px solid #F5B27A;outline-offset:2px}
+  .stats{font-size:14px;color:var(--ink-soft)}
+  .stats b{color:var(--ink)}
+
+  /* Lưới thẻ */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .fc{perspective:1200px;cursor:pointer;border-radius:14px;outline:none;display:flex;min-height:150px}
+  .fc-inner{display:grid;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s ease}
+  .fc.flipped .fc-inner{transform:rotateY(180deg)}
+  .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .face.back{transform:rotateY(180deg);background:var(--primary-soft);border-color:#F0C9A8}
+  .main{min-width:0}
+  .main .top{margin-bottom:6px}
+  .meaning{margin:0;font-size:14px;line-height:1.5}
+  .why{min-width:0}
+  .why .lbl{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+  .why p{margin:0;font-size:14.5px;line-height:1.5}
+  .face.back .main h3{margin:0;font-size:16px;font-weight:800;color:var(--primary)}
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+  .top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+  .rank{font-size:12px;font-weight:800;color:var(--primary)}
+  .tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+  .en{font-size:18px;font-weight:800;line-height:1.2;margin:0}
+  .vi{font-size:14px;color:var(--ink-soft);font-weight:600;margin-top:2px}
+  .meaning{font-size:14.5px;line-height:1.5;margin:8px 0 0}
+  .hint{margin-top:auto;padding-top:8px;font-size:12px;color:var(--ink-soft)}
+  .back h3{margin:0 0 2px;font-size:16px;font-weight:800;color:var(--primary)}
+  .back .lbl{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+  .back p{margin:4px 0 0;font-size:14.5px;line-height:1.5}
+
+  /* Phân trang */
+  .pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:18px 0 0}
+  .pg{min-width:40px;min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+  .pg[aria-current="page"]{background:var(--primary);border-color:var(--primary);color:#fff}
+  .pg:disabled{opacity:.45;cursor:default}
+  .pginfo{font-size:13px;color:var(--ink-soft);width:100%;text-align:center}
+  .empty{text-align:center;color:var(--ink-soft);padding:24px}
+
+  @media (prefers-reduced-motion:reduce){.fc-inner{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/mascot.svg" alt="" width="84" height="84">
+    <span class="eyebrow">Joella · Thuật ngữ</span>
+    <h1>Thuật ngữ thời đại</h1>
+    <p class="sub">500 từ khóa giúp bạn hiểu thế giới hôm nay, từ công nghệ, kinh tế đến sức khỏe và xã hội. Chạm vào thẻ để lật xem vì sao từ đó quan trọng.</p>
+  </header>
+
+  <section class="panel" aria-label="Phạm vi">
+    <div class="chips" role="group" aria-label="Phạm vi xếp hạng">
+      <span class="label">Phạm vi</span>
+      <button class="chip" data-top="10" aria-pressed="false">Top 10</button>
+      <button class="chip" data-top="30" aria-pressed="false">Top 30</button>
+      <button class="chip" data-top="50" aria-pressed="false">Top 50</button>
+      <button class="chip" data-top="100" aria-pressed="false">Top 100</button>
+      <button class="chip" data-top="500" aria-pressed="true">Top 500</button>
+    </div>
+    <div class="chips" role="group" aria-label="Sắp xếp">
+      <span class="label">Sắp xếp</span>
+      <button class="chip" data-sort="rank" aria-pressed="true">Ưu tiên</button>
+      <button class="chip" data-sort="az" aria-pressed="false">A–Z</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section aria-label="Danh sách thuật ngữ">
+    <div class="grid" id="grid"></div>
+    <nav class="pager" id="pager" aria-label="Phân trang"></nav>
+  </section>
+</div>
+
+<a class="jl-back" href="index.html" hidden>‹ Trang chính</a>
+<style>.jl-back{position:fixed;right:14px;bottom:14px;z-index:1000;background:#FFFFFF;border:1px solid #E3DFD6;border-radius:999px;padding:4px 10px;font:700 12px/1.4 "Nunito",system-ui,sans-serif;color:#B4530F;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}.jl-back[hidden]{display:none}</style>
+<script>if(sessionStorage.getItem("jl-from")==="index"){document.querySelector(".jl-back").hidden=false}</script>
+
+<script>
+(function(){
+  var FIELDS = {
+    tech:"Công nghệ", econ:"Kinh tế – Tài chính", sci:"Khoa học – Môi trường",
+    soc:"Xã hội – Chính trị", health:"Sức khỏe", cult:"Văn hóa – Truyền thông", life:"Đời sống – Tư duy"
+  };
+  var PAGE = 24;
+
+  // Dữ liệu: en | vi | lĩnh vực | nghĩa ngắn | vì sao quan trọng. Thứ tự = thứ hạng.
+  var RAW = [
+"Artificial Intelligence (AI)|Trí tuệ nhân tạo|tech|Hệ thống máy tính làm các việc cần trí thông minh như nhận diện, dự đoán, hiểu và tạo nội dung.|Đang thay đổi cách làm việc, học tập và ra quyết định ở hầu hết các ngành.",
+"Inflation|Lạm phát|econ|Giá hàng hóa và dịch vụ tăng chung, kéo dài, làm đồng tiền mua được ít hơn.|Ảnh hưởng trực tiếp đến chi tiêu hằng ngày, tiền thuê nhà và giá nhà.",
+"Interest rate|Lãi suất|econ|Giá của tiền: phần phải trả khi vay, hoặc phần nhận thêm khi gửi tiền.|Ngân hàng trung ương dùng để điều tiết lạm phát; ảnh hưởng đến vay mua nhà và tiết kiệm.",
+"Climate change|Biến đổi khí hậu|sci|Nhiệt độ Trái Đất và kiểu thời tiết thay đổi lâu dài, chủ yếu do khí nhà kính từ hoạt động của con người.|Tác động đến nông nghiệp, nguồn nước, đô thị và chính sách của mọi quốc gia.",
+"Digital transformation|Chuyển đổi số|tech|Đưa quy trình, dữ liệu và dịch vụ lên nền tảng số để vận hành và phục vụ tốt hơn.|Quyết định năng lực cạnh tranh của doanh nghiệp và cách người dân dùng dịch vụ công.",
+"Globalization|Toàn cầu hóa|soc|Các quốc gia liên kết chặt hơn về thương mại, vốn, thông tin và con người.|Giải thích vì sao hàng hóa, việc làm và tin tức đi xa nhanh đến vậy.",
+"Data privacy|Quyền riêng tư dữ liệu|tech|Quyền kiểm soát việc thu thập, sử dụng và chia sẻ thông tin cá nhân.|Quy định như GDPR ở châu Âu đặt chuẩn; ảnh hưởng đến mọi ứng dụng bạn dùng.",
+"Digital economy|Kinh tế số|econ|Phần kinh tế dựa trên dữ liệu, nền tảng số và thương mại điện tử.|Tạo việc làm và cơ hội mới, đồng thời đặt ra câu hỏi về cạnh tranh và thuế.",
+"Sustainable development|Phát triển bền vững|sci|Phát triển đáp ứng nhu cầu hiện tại mà không làm tổn hại khả năng của thế hệ sau.|Là khung chung của 17 Mục tiêu Phát triển Bền vững (SDGs) của Liên Hợp Quốc.",
+"Misinformation|Thông tin sai lệch|cult|Thông tin sai không cố ý; khác với tin giả cố ý lừa dối (disinformation).|Ảnh hưởng đến bầu cử, sức khỏe và niềm tin xã hội; cần kỹ năng kiểm chứng.",
+"Blockchain|Chuỗi khối|tech|Sổ ghi chép phân tán: các bản ghi nối thành chuỗi và nhiều bên cùng giữ một bản.|Nền tảng của tiền mã hóa; dùng để truy xuất nguồn gốc và ghi nhận giao dịch.",
+"Cloud computing|Điện toán đám mây|tech|Thuê máy chủ, lưu trữ và phần mềm qua internet thay vì tự sở hữu hạ tầng.|Nền của hầu hết ứng dụng và dịch vụ trực tuyến hiện nay.",
+"Machine learning|Học máy|tech|Nhánh của AI: máy tự học quy luật từ dữ liệu thay vì được lập trình từng bước.|Đứng sau gợi ý sản phẩm, nhận diện khuôn mặt và dịch máy.",
+"Large language model (LLM)|Mô hình ngôn ngữ lớn|tech|AI được huấn luyện trên khối lượng văn bản khổng lồ để hiểu và sinh ngôn ngữ.|Nền của các trợ lý AI viết và trò chuyện; kết quả cần được kiểm chứng.",
+"Cybersecurity|An ninh mạng|tech|Bảo vệ hệ thống và dữ liệu khỏi truy cập và phá hoại trái phép.|Thiệt hại từ tấn công mạng và lừa đảo trực tuyến ngày càng lớn.",
+"Automation|Tự động hóa|econ|Máy móc và phần mềm làm các việc trước đây do con người thực hiện.|Thay đổi cơ cấu việc làm và các kỹ năng cần có.",
+"Platform economy|Kinh tế nền tảng|econ|Mô hình kết nối người bán, người mua hoặc người cung cấp dịch vụ qua một nền tảng, như gọi xe, giao hàng.|Tạo việc làm linh hoạt nhưng đặt ra câu hỏi về quyền lợi người lao động.",
+"Exchange rate|Tỷ giá hối đoái|econ|Giá của một đồng tiền tính bằng đồng tiền khác.|Ảnh hưởng đến xuất nhập khẩu, giá xăng dầu và chi phí du học.",
+"Recession|Suy thoái kinh tế|econ|Kinh tế co lại trong nhiều quý liên tiếp; việc làm và thu nhập thường giảm.|Giúp hiểu vì sao doanh nghiệp cắt giảm nhân sự và chính phủ kích cầu.",
+"Gross Domestic Product (GDP)|Tổng sản phẩm quốc nội|econ|Tổng giá trị hàng hóa và dịch vụ được tạo ra trong một nước, trong một thời kỳ.|Thước đo chính của quy mô kinh tế, nhưng không phản ánh đầy đủ phúc lợi con người.",
+"Compound interest|Lãi kép|econ|Tiền lãi sinh thêm lãi theo thời gian.|Lý do khoản tiết kiệm nhỏ bắt đầu sớm có thể lớn đáng kể.",
+"Greenhouse gases|Khí nhà kính|sci|Các khí như CO₂, metan giữ nhiệt trong khí quyển.|Hiểu nguồn gốc biến đổi khí hậu và các cam kết giảm phát thải.",
+"Net Zero|Phát thải ròng bằng 0|sci|Lượng khí thải phát ra được cân bằng bằng lượng hấp thụ hoặc loại bỏ.|Mục tiêu nhiều quốc gia và doanh nghiệp đặt cho các thập niên tới.",
+"Renewable energy|Năng lượng tái tạo|sci|Năng lượng từ nguồn tự nhiên tái sinh như mặt trời, gió, nước.|Thay dần nhiên liệu hóa thạch và giảm phát thải.",
+"Biodiversity|Đa dạng sinh học|sci|Sự phong phú của các loài và hệ sinh thái.|Mất đa dạng sinh học đe dọa an ninh lương thực và nguồn nước.",
+"Emotional intelligence (EQ)|Trí tuệ cảm xúc|life|Khả năng nhận biết, hiểu và điều chỉnh cảm xúc của mình và của người khác.|Quan trọng trong công việc, quan hệ và lãnh đạo.",
+"Critical thinking|Tư duy phản biện|life|Đặt câu hỏi và đánh giá bằng chứng trước khi tin hoặc quyết định.|Là nền tảng để không bị dẫn dắt bởi tin giả và thiên kiến.",
+"Confirmation bias|Thiên kiến xác nhận|life|Xu hướng chỉ tìm và tin thông tin củng cố quan điểm sẵn có.|Gây sai lầm trong quyết định, tranh luận và đọc tin.",
+"Mental health|Sức khỏe tinh thần|health|Trạng thái tâm lý và cảm xúc ổn định, không chỉ là không có bệnh.|Ngày càng được quan tâm ở nơi làm việc và trường học.",
+"Antimicrobial resistance|Kháng thuốc kháng sinh|health|Vi khuẩn không còn bị kháng sinh tiêu diệt, thường do dùng sai hoặc quá mức.|Là mối đe dọa y tế toàn cầu; lý do không tự ý uống kháng sinh.",
+"mRNA vaccine|Vắc-xin mRNA|health|Vắc-xin đưa mã di truyền để tế bào tạo protein kích hoạt miễn dịch.|Được dùng rộng rãi từ đại dịch COVID-19 và mở ra hướng điều trị mới.",
+"Noncommunicable diseases (NCDs)|Bệnh không lây nhiễm|health|Tim mạch, tiểu đường, ung thư, bệnh hô hấp mạn tính; không lây từ người sang người.|Chiếm phần lớn gánh nặng bệnh tật và gắn nhiều với lối sống.",
+"Pandemic|Đại dịch|health|Dịch bệnh lan rộng trên nhiều châu lục hoặc toàn thế giới.|Cho thấy vai trò của chuẩn bị y tế và hợp tác quốc tế.",
+"e-Government|Chính phủ điện tử|soc|Thực hiện thủ tục hành chính và dịch vụ công qua mạng.|Giảm đi lại, tăng minh bạch; cần hạ tầng và kỹ năng số.",
+"Governance|Quản trị|soc|Cách tổ chức ra quyết định và phân định trách nhiệm trong tổ chức hoặc nhà nước.|Quyết định hiệu quả của chính sách và năng lực của doanh nghiệp.",
+"Democracy|Dân chủ|soc|Hệ thống mà quyền lực xuất phát từ người dân, qua bầu cử và luật pháp.|Nền tảng để hiểu tranh luận chính trị và quyền công dân.",
+"Income inequality|Bất bình đẳng thu nhập|soc|Khoảng cách thu nhập giữa các nhóm người trong xã hội.|Ảnh hưởng đến cơ hội giáo dục, y tế và sự ổn định xã hội.",
+"Protectionism|Bảo hộ mậu dịch|econ|Chính sách hạn chế hàng nhập khẩu để bảo vệ sản xuất trong nước, như thuế quan.|Ảnh hưởng đến chuỗi cung ứng và giá cả.",
+"Supply chain|Chuỗi cung ứng|econ|Mạng lưới từ nguyên liệu, sản xuất đến phân phối sản phẩm.|Gián đoạn chuỗi cung ứng làm giá tăng và hàng khan hiếm.",
+"Labor migration|Di cư lao động|soc|Người rời quê hương để làm việc ở nước khác.|Ảnh hưởng đến kiều hối, thị trường lao động và cộng đồng ở cả hai nơi.",
+"Gig economy|Kinh tế công việc tự do|econ|Làm việc theo dự án hoặc ca ngắn, không có hợp đồng dài hạn.|Linh hoạt nhưng thường thiếu bảo hiểm và sự ổn định.",
+"Digital literacy|Kỹ năng số|life|Dùng công nghệ số an toàn, hiệu quả và đánh giá được thông tin trên mạng.|Là năng lực nền để làm việc và tham gia xã hội hiện nay.",
+"Algorithmic feed|Luồng nội dung theo thuật toán|cult|Hệ thống chọn nội dung hiển thị cho từng người dựa trên hành vi của họ.|Ảnh hưởng đến điều người ta thấy, tin và chú ý.",
+"Creative economy|Kinh tế sáng tạo|cult|Nền kinh tế dựa trên ý tưởng, nội dung, thiết kế và văn hóa.|Tạo nhiều việc làm và sản phẩm xuất khẩu mới.",
+"Soft power|Quyền lực mềm|soc|Ảnh hưởng qua văn hóa, giá trị và hình ảnh, không dùng ép buộc.|Giải thích vì sao phim, âm nhạc và ngôn ngữ có ý nghĩa chính trị.",
+"ESG|Môi trường – Xã hội – Quản trị|econ|Bộ tiêu chí đánh giá doanh nghiệp về môi trường, xã hội và quản trị.|Ảnh hưởng đến vốn đầu tư và báo cáo của doanh nghiệp.",
+"Circular economy|Kinh tế tuần hoàn|sci|Tái sử dụng, tái chế và kéo dài vòng đời sản phẩm thay vì bỏ đi.|Giảm rác thải và phụ thuộc vào tài nguyên mới.",
+"Plastic pollution|Ô nhiễm nhựa|sci|Rác nhựa tích tụ trong môi trường, nhất là ở đại dương.|Ảnh hưởng đến sinh vật biển và cả chuỗi thực phẩm của con người.",
+"Internet of Things (IoT)|Internet vạn vật|tech|Thiết bị kết nối internet và trao đổi dữ liệu, như cảm biến và đồng hồ thông minh.|Là nền của nhà thông minh và nhà máy thông minh.",
+"AR / VR|Thực tế tăng cường / thực tế ảo|tech|Môi trường số phủ thông tin lên thế giới thật (AR) hoặc mô phỏng hoàn toàn (VR).|Dùng trong đào tạo, y tế, giải trí và mua sắm.",
+"Quantum computing|Điện toán lượng tử|tech|Máy tính dùng hiệu ứng lượng tử để xử lý một số bài toán theo cách khác máy tính thông thường.|Hứa hẹn thay đổi mật mã, vật liệu và dược phẩm; vẫn còn ở giai đoạn đầu.",
+"5G|Mạng 5G|tech|Thế hệ mạng di động thứ năm, tốc độ cao và độ trễ thấp.|Là nền cho xe tự lái, nhà máy thông minh và IoT quy mô lớn.",
+"Electric vehicle (EV)|Xe điện|sci|Ô tô chạy bằng pin điện thay cho động cơ đốt trong.|Là phần chính của việc giảm phát thải trong giao thông.",
+"Lithium-ion battery|Pin lithium-ion|tech|Loại pin sạc phổ biến trong điện thoại, laptop và xe điện.|Quyết định chi phí và hiệu quả của xe điện và lưu trữ năng lượng.",
+"Cryptocurrency|Tiền mã hóa|econ|Tài sản số dùng mật mã và blockchain để giao dịch.|Giá biến động mạnh; cần hiểu rủi ro trước khi tham gia.",
+"Cashless payment|Thanh toán không tiền mặt|econ|Thanh toán bằng thẻ, ví điện tử hoặc chuyển khoản thay vì tiền mặt.|Thay đổi thói quen chi tiêu và cách doanh nghiệp thu tiền.",
+"Fintech|Công nghệ tài chính|econ|Ứng dụng công nghệ trong dịch vụ tài chính như cho vay, thanh toán và đầu tư.|Đưa dịch vụ tài chính đến nhiều người hơn, nhanh hơn.",
+"E-commerce|Thương mại điện tử|econ|Mua bán hàng hóa và dịch vụ qua internet.|Thay đổi bán lẻ và logistics.",
+"Venture capital|Vốn đầu tư mạo hiểm|econ|Quỹ đầu tư vào công ty khởi nghiệp có tiềm năng tăng trưởng cao, đổi lại cổ phần.|Thúc đẩy đổi mới, nhưng nhiều công ty khởi nghiệp thất bại.",
+"Carbon tax|Thuế carbon|sci|Thuế đánh vào lượng khí thải carbon, khuyến khích giảm phát thải.|Là công cụ chính sách giá carbon của nhiều quốc gia.",
+"Stock market|Thị trường chứng khoán|econ|Nơi mua bán cổ phiếu, phản ánh kỳ vọng về doanh nghiệp và kinh tế.|Giá có thể lên xuống mạnh trong ngắn hạn; không phải là thước đo hoàn chỉnh của kinh tế.",
+"Bond|Trái phiếu|econ|Giấy nợ: người phát hành hứa trả gốc và lãi cho người mua.|Là kênh vay vốn của chính phủ và doanh nghiệp, cũng là kênh đầu tư thường ổn định hơn cổ phiếu.",
+"Asset bubble|Bong bóng tài sản|econ|Giá tài sản tăng vượt xa giá trị thực, rồi có thể sụp mạnh.|Giúp nhận ra rủi ro khi giá tăng quá nhanh vì kỳ vọng.",
+"Public debt|Nợ công|econ|Khoản nợ của chính phủ và các cơ quan công quyền.|Ảnh hưởng đến chi tiêu công, thuế và lãi suất.",
+"Trade deficit|Thâm hụt thương mại|econ|Giá trị nhập khẩu lớn hơn xuất khẩu trong một thời kỳ.|Là chủ đề thường xuyên trong đàm phán thương mại.",
+"Intellectual property|Sở hữu trí tuệ|soc|Quyền đối với sáng chế, thương hiệu, tác phẩm và phát minh.|Quyết định giá trị của công nghệ và nội dung sáng tạo.",
+"Smart contract|Hợp đồng thông minh|tech|Đoạn mã tự thực hiện điều khoản khi điều kiện được đáp ứng trên blockchain.|Mở ra cách giao dịch tự động, không cần trung gian.",
+"Metaverse|Vũ trụ ảo|cult|Không gian 3D trực tuyến nơi người dùng làm việc, học tập và giao lưu qua avatar.|Là hướng phát triển còn nhiều tranh luận về ứng dụng thực tế.",
+"Deepfake|Video giả mạo bằng AI|cult|Hình ảnh hoặc giọng nói giả do AI tạo ra, rất giống thật.|Gây lừa đảo và tin giả; cần kỹ năng nhận diện.",
+"Algorithmic bias|Thiên lệch thuật toán|tech|Kết quả của hệ thống AI nghiêng về một nhóm do dữ liệu hoặc thiết kế thiên lệch.|Ảnh hưởng đến tuyển dụng, tín dụng và các quyết định công bằng.",
+"AI ethics|Đạo đức AI|soc|Các nguyên tắc về công bằng, minh bạch và trách nhiệm khi dùng AI.|Là nền cho luật và chuẩn mực mới về AI.",
+"Knowledge economy|Kinh tế tri thức|econ|Kinh tế dựa chủ yếu vào tri thức, giáo dục và đổi mới.|Đặt giá trị lên người lao động có kỹ năng và sự sáng tạo.",
+"STEM|Khoa học, Công nghệ, Kỹ thuật, Toán|sci|Nhóm ngành khoa học, công nghệ, kỹ thuật và toán học.|Định hướng giáo dục và nhu cầu nhân lực.",
+"Lifelong learning|Học tập suốt đời|life|Học liên tục trong suốt cuộc đời, không chỉ ở trường.|Cần thiết khi kỹ năng thay đổi nhanh.",
+"Microlearning|Học theo phần nhỏ|life|Học nội dung ngắn, từng phần, thường trên điện thoại.|Phù hợp lịch bận và giúp duy trì thói quen học đều.",
+"Work-life balance|Cân bằng công việc – cuộc sống|life|Phân bổ thời gian và năng lượng giữa công việc và đời sống cá nhân.|Là vấn đề lớn khi làm việc từ xa và đa nhiệm.",
+"Burnout|Kiệt sức nghề nghiệp|health|Trạng thái kiệt quệ kéo dài do căng thẳng công việc và mất động lực.|WHO xếp đây là hiện tượng liên quan đến nơi làm việc, không phải một bệnh.",
+"Mindfulness|Chánh niệm|health|Tập chú ý vào hiện tại, quan sát cảm xúc mà không phán xét.|Hỗ trợ giảm căng thẳng và cải thiện khả năng tập trung.",
+"Body mass index (BMI)|Chỉ số khối cơ thể|health|Chỉ số tính từ cân nặng và chiều cao để sàng lọc nguy cơ.|Chỉ là chỉ số sàng lọc; không phản ánh đầy đủ thành phần cơ thể.",
+"Precision medicine|Y học chính xác|health|Điều trị dựa trên đặc điểm gen, môi trường và lối sống của từng người.|Cải thiện hiệu quả điều trị, đặc biệt trong ung thư.",
+"AI in diagnosis|Chẩn đoán hỗ trợ bằng AI|health|Dùng AI phân tích hình ảnh và xét nghiệm để hỗ trợ bác sĩ.|Tăng tốc chẩn đoán; quyết định cuối cùng vẫn thuộc về bác sĩ.",
+"CRISPR gene editing|Chỉnh sửa gen CRISPR|sci|Công cụ chỉnh sửa DNA chính xác và dễ sử dụng hơn trước.|Mở ra điều trị bệnh di truyền, đồng thời đặt ra câu hỏi đạo đức.",
+"Aging population|Dân số già hóa|soc|Tỷ lệ người cao tuổi tăng trong cơ cấu dân số.|Ảnh hưởng đến lực lượng lao động, lương hưu và chăm sóc sức khỏe.",
+"Urbanization|Đô thị hóa|soc|Dân cư chuyển từ nông thôn lên thành thị.|Tạo cơ hội việc làm nhưng gây áp lực lên nhà ở và giao thông.",
+"Smart city|Thành phố thông minh|tech|Đô thị dùng dữ liệu và cảm biến để quản lý giao thông, năng lượng và dịch vụ.|Giúp đô thị hiệu quả hơn nếu có quản trị và bảo vệ dữ liệu tốt.",
+"Rare earths|Đất hiếm|sci|Nhóm nguyên tố dùng trong nam châm, pin và thiết bị điện tử.|Nguồn cung tập trung ở ít nơi nên ảnh hưởng lớn đến chuỗi công nghiệp.",
+"Semiconductor|Bán dẫn|tech|Vật liệu điều khiển dòng điện, nền của chip máy tính và điện thoại.|Thiếu chip từng làm đình trệ nhiều ngành công nghiệp.",
+"Geopolitics|Địa chính trị|soc|Ảnh hưởng của địa lý và quyền lực giữa các quốc gia lên quan hệ quốc tế.|Giải thích nhiều xung đột, thương mại và liên minh.",
+"Multilateralism|Chủ nghĩa đa phương|soc|Hợp tác giữa nhiều quốc gia qua các thể chế và quy tắc chung.|Là cách giải quyết các vấn đề toàn cầu như khí hậu và y tế.",
+"Human rights|Quyền con người|soc|Quyền cơ bản của mọi người như sống, tự do và bình đẳng.|Là chuẩn mực chung của cộng đồng quốc tế.",
+"Freedom of expression|Tự do ngôn luận|soc|Quyền bày tỏ ý kiến, tiếp nhận và chia sẻ thông tin.|Đi kèm trách nhiệm và giới hạn để không gây hại cho người khác.",
+"Gender equality|Bình đẳng giới|soc|Nam và nữ có cơ hội, quyền và trách nhiệm ngang nhau.|Là mục tiêu của nhiều chính sách về giáo dục và lao động.",
+"Behavioral economics|Kinh tế học hành vi|life|Nghiên cứu cách con người thực sự ra quyết định, thường không hoàn toàn hợp lý.|Giải thích vì sao ta mua nhiều hơn khi giảm giá, hoặc trì hoãn việc tiết kiệm.",
+"Opportunity cost|Chi phí cơ hội|life|Giá trị của lựa chọn tốt nhất bị bỏ qua khi chọn một phương án.|Giúp ra quyết định về thời gian và tiền bạc.",
+"Consumerism|Chủ nghĩa tiêu dùng|cult|Xu hướng coi việc mua sắm là trung tâm của hạnh phúc và bản sắc.|Liên quan đến tiêu dùng quá mức và rác thải.",
+"Pop culture|Văn hóa đại chúng|cult|Văn hóa lan rộng qua truyền thông, giải trí và mạng xã hội.|Định hình ngôn ngữ, thời trang và giá trị của từng thế hệ.",
+"Influencer (KOL)|Người có ảnh hưởng|cult|Người có nhiều người theo dõi và tác động đến quyết định mua sắm và quan điểm.|Là kênh marketing và truyền thông quan trọng.",
+"User-generated content (UGC)|Nội dung do người dùng tạo|cult|Nội dung do người dùng làm ra thay vì thương hiệu hoặc báo chí.|Tạo ra cộng đồng, nhưng cũng là nguồn tin khó kiểm chứng.",
+"Meme|Meme|cult|Nội dung (hình, câu, video) lan truyền nhanh, thường hài hước, có biến tấu.|Là ngôn ngữ chung của mạng xã hội; đôi khi mang thông điệp chính trị.",
+"Attention economy|Kinh tế chú ý|cult|Giá trị kinh tế đến từ việc giữ sự chú ý của người dùng.|Giải thích vì sao ứng dụng được thiết kế để bạn ở lại màn hình lâu hơn.",
+"Algorithm|Thuật toán|tech|Chuỗi bước được định nghĩa rõ để giải một bài toán hoặc ra quyết định.|Nền của mọi phần mềm, từ tìm kiếm đến gợi ý.",
+"Big data|Dữ liệu lớn|tech|Lượng dữ liệu khổng lồ, đa dạng, tạo tốc độ nhanh, cần công cụ đặc biệt để xử lý.|Cơ sở cho phân tích khách hàng và dự báo.",
+"Data science|Khoa học dữ liệu|tech|Kết hợp thống kê, lập trình và hiểu biết lĩnh vực để rút ra tri thức từ dữ liệu.|Là nghề và năng lực được nhiều ngành cần.",
+"Open source|Mã nguồn mở|tech|Phần mềm có mã công khai, ai cũng xem, sửa và phân phối theo giấy phép.|Nhiều hệ thống internet chạy trên mã nguồn mở.",
+"API|Giao diện lập trình ứng dụng|tech|Cách để hai phần mềm trao đổi dữ liệu và chức năng với nhau.|Là mối nối giữa các dịch vụ, ví dụ thanh toán trong ứng dụng.",
+"Cookie|Cookie (tệp theo dõi trình duyệt)|tech|Tệp nhỏ trình duyệt lưu để ghi nhớ phiên đăng nhập hoặc hành vi.|Liên quan đến quyền riêng tư và lựa chọn đồng ý theo dõi.",
+"Phishing|Lừa đảo giả mạo|tech|Kẻ xấu giả làm tổ chức tin cậy để lấy mật khẩu hoặc tiền.|Một trong những hình thức tấn công phổ biến nhất.",
+"Two-factor authentication (2FA)|Xác thực hai yếu tố|tech|Đăng nhập cần thêm một yếu tố thứ hai, như mã gửi điện thoại.|Giảm đáng kể nguy cơ bị chiếm tài khoản.",
+"Ransomware|Mã đòi tiền chuộc|tech|Phần mềm mã hóa dữ liệu của nạn nhân rồi đòi tiền để mở khóa.|Gây gián đoạn cho bệnh viện, doanh nghiệp và chính quyền.",
+"Edge computing|Điện toán biên|tech|Xử lý dữ liệu gần nơi tạo ra thay vì gửi hết về trung tâm dữ liệu.|Giảm độ trễ cho xe tự lái, camera và thiết bị y tế.",
+"Chatbot|Chatbot|tech|Chương trình trò chuyện tự động với người dùng bằng văn bản hoặc giọng nói.|Thay đổi cách doanh nghiệp chăm sóc khách hàng.",
+"Computer vision|Thị giác máy tính|tech|AI giúp máy hiểu hình ảnh và video như nhận diện vật thể, khuôn mặt.|Dùng trong xe tự lái, kiểm tra chất lượng và y tế.",
+"Natural language processing (NLP)|Xử lý ngôn ngữ tự nhiên|tech|Lĩnh vực giúp máy hiểu và tạo ngôn ngữ con người.|Nền của dịch máy, tìm kiếm và trợ lý giọng nói.",
+"Autonomous vehicle|Xe tự lái|tech|Phương tiện tự điều khiển một phần hoặc hoàn toàn dựa vào cảm biến và AI.|Đặt ra câu hỏi về an toàn, luật và trách nhiệm.",
+"Robotics|Robot học|tech|Thiết kế và điều khiển robot để làm việc vật lý.|Thay đổi sản xuất, y tế và hậu cần.",
+"Drone|Thiết bị bay không người lái|tech|Máy bay điều khiển từ xa hoặc tự động.|Dùng trong nông nghiệp, giao hàng, quan sát và quân sự.",
+"Semiconductor supply chain|Chuỗi cung ứng bán dẫn|tech|Mạng lưới thiết kế, sản xuất và đóng gói chip trải nhiều quốc gia.|Một điểm nghẽn chiến lược của công nghiệp toàn cầu.",
+"Cloud native|Ứng dụng gốc đám mây|tech|Thiết kế phần mềm chạy linh hoạt trên hạ tầng đám mây, dễ mở rộng.|Giúp dịch vụ lớn cập nhật nhanh và ổn định.",
+"SaaS|Phần mềm dịch vụ|tech|Phần mềm được thuê theo đăng ký, dùng qua trình duyệt.|Mô hình kinh doanh phổ biến của phần mềm doanh nghiệp.",
+"Super app|Siêu ứng dụng|tech|Một ứng dụng gom nhiều dịch vụ như thanh toán, giao đồ, đặt xe.|Thể hiện xu hướng hệ sinh thái khép kín.",
+"Digital identity|Danh tính số|tech|Thông tin xác định một người trên môi trường số, như tài khoản, chữ ký số.|Nền tảng của dịch vụ trực tuyến an toàn.",
+"Digital signature|Chữ ký số|tech|Chữ ký mã hóa xác nhận người ký và tính toàn vẹn của tài liệu.|Có giá trị pháp lý trong nhiều giao dịch.",
+"Data breach|Rò rỉ dữ liệu|tech|Dữ liệu cá nhân bị truy cập hoặc công bố trái phép.|Gây hại cho người dùng và làm mất niềm tin.",
+"Encryption|Mã hóa|tech|Biến dữ liệu thành dạng không đọc được nếu không có khóa.|Bảo vệ tin nhắn, giao dịch và dữ liệu nhạy cảm.",
+"Zero trust|Không tin cậy mặc định|tech|Mô hình bảo mật luôn xác minh mọi truy cập, kể cả từ bên trong mạng.|Phổ biến khi nhân viên làm việc từ xa.",
+"Open data|Dữ liệu mở|tech|Dữ liệu công được công bố để mọi người dùng và chia sẻ.|Tăng minh bạch và tạo ra ứng dụng mới.",
+"Digital divide|Khoảng cách số|soc|Chênh lệch về khả năng tiếp cận internet và thiết bị giữa các nhóm người.|Làm trầm trọng thêm bất bình đẳng về giáo dục và việc làm.",
+"Net neutrality|Trung lập mạng|tech|Nguyên tắc nhà mạng đối xử bình đẳng với mọi nội dung trên internet.|Là tranh luận lớn về quyền lực của nhà cung cấp mạng.",
+"Gross National Income (GNI)|Tổng thu nhập quốc gia|econ|Tổng thu nhập của cư dân một nước, gồm cả thu nhập từ nước ngoài.|Dùng để so sánh mức sống giữa các quốc gia.",
+"Purchasing power parity (PPP)|Sức mua tương đương|econ|Cách so sánh thu nhập giữa các nước dựa trên giá trị hàng hóa thực tế.|Cho bức tranh khác khi so sánh giàu nghèo.",
+"Unemployment rate|Tỷ lệ thất nghiệp|econ|Tỷ lệ người muốn làm việc nhưng chưa có việc.|Chỉ số sức khỏe thị trường lao động.",
+"Minimum wage|Lương tối thiểu|econ|Mức lương thấp nhất mà luật cho phép trả cho người lao động.|Ảnh hưởng đến thu nhập thấp và việc làm.",
+"Fiscal policy|Chính sách tài khóa|econ|Chính phủ điều chỉnh thuế và chi tiêu để tác động nền kinh tế.|Dùng để kích cầu hoặc hạ nhiệt kinh tế.",
+"Monetary policy|Chính sách tiền tệ|econ|Ngân hàng trung ương điều chỉnh tiền và lãi suất.|Ảnh hưởng đến lạm phát, tín dụng và tỷ giá.",
+"Quantitative easing|Nới lỏng định lượng|econ|Ngân hàng trung ương mua tài sản để bơm tiền vào hệ thống.|Đã được dùng nhiều sau khủng hoảng tài chính.",
+"Central bank|Ngân hàng trung ương|econ|Cơ quan điều hành tiền tệ và ổn định hệ thống tài chính của một nước.|Quyết định lãi suất và điều tiết lạm phát.",
+"Tax|Thuế|econ|Khoản đóng góp bắt buộc cho ngân sách nhà nước.|Tài trợ dịch vụ công và điều tiết thu nhập.",
+"Value-added tax (VAT)|Thuế giá trị gia tăng|econ|Thuế đánh vào phần giá trị tăng thêm ở mỗi khâu sản xuất và phân phối.|Là nguồn thu chính của nhiều nước, người tiêu dùng chịu cuối cùng.",
+"Budget deficit|Thâm hụt ngân sách|econ|Chi tiêu chính phủ lớn hơn thu nhập trong một năm.|Dẫn đến vay nợ và ảnh hưởng đến nợ công.",
+"Currency|Tiền tệ|econ|Phương tiện thanh toán và đơn vị đo giá trị được nhà nước công nhận.|Ổn định của đồng tiền ảnh hưởng đến niềm tin kinh tế.",
+"Capital flow|Dòng vốn|econ|Tiền đi và đến một nước qua đầu tư, vay mượn.|Ảnh hưởng đến tỷ giá và tăng trưởng.",
+"Foreign direct investment (FDI)|Đầu tư trực tiếp nước ngoài|econ|Đầu tư dài hạn vào doanh nghiệp hoặc nhà máy ở nước khác.|Mang vốn, công nghệ và việc làm.",
+"Remittance|Kiều hối|econ|Tiền người lao động ở nước ngoài gửi về nước.|Nguồn thu quan trọng cho nhiều gia đình và quốc gia.",
+"Free trade agreement (FTA)|Hiệp định thương mại tự do|econ|Thỏa thuận giảm hoặc bỏ thuế quan giữa các nước.|Mở rộng thị trường xuất khẩu và thay đổi cạnh tranh.",
+"Tariff|Thuế quan|econ|Thuế đánh vào hàng nhập khẩu.|Là công cụ chính của bảo hộ mậu dịch.",
+"Trade war|Chiến tranh thương mại|econ|Các nước đánh thuế qua lại để gây sức ép kinh tế.|Gây biến động chuỗi cung ứng và giá hàng hóa.",
+"Startup|Công ty khởi nghiệp|econ|Doanh nghiệp mới, thường ở giai đoạn tìm mô hình kinh doanh tăng trưởng nhanh.|Nguồn đổi mới và việc làm mới.",
+"Unicorn|Kỳ lân công nghệ|econ|Startup được định giá trên 1 tỷ USD.|Thuật ngữ đo mức thành công của công ty khởi nghiệp.",
+"Business model|Mô hình kinh doanh|econ|Cách doanh nghiệp tạo, chuyển giao và thu lại giá trị.|Quyết định doanh nghiệp có bền vững không.",
+"Monopoly|Độc quyền|econ|Một doanh nghiệp chi phối thị trường, ít hoặc không có đối thủ.|Ảnh hưởng đến giá và đổi mới; cần luật chống độc quyền.",
+"Carbon footprint|Dấu chân carbon|sci|Tổng lượng khí nhà kính do một người, tổ chức hoặc sản phẩm tạo ra.|Giúp đo và so sánh tác động khí hậu của lựa chọn hằng ngày.",
+"Carbon neutral|Trung hòa carbon|sci|Cân bằng lượng carbon phát ra bằng cách giảm hoặc bù đắp.|Thường được doanh nghiệp quảng bá; cần kiểm chứng.",
+"Greenwashing|Tẩy xanh|sci|Quảng cáo gây hiểu nhầm rằng sản phẩm hoặc doanh nghiệp thân thiện môi trường.|Khiến người tiêu dùng khó phân biệt cam kết thật.",
+"Fossil fuels|Nhiên liệu hóa thạch|sci|Than, dầu, khí đốt hình thành từ sinh vật cổ đại.|Nguồn chính gây phát thải khí nhà kính.",
+"Energy transition|Chuyển đổi năng lượng|sci|Chuyển từ nhiên liệu hóa thạch sang nguồn năng lượng sạch hơn.|Là trục chính của chính sách khí hậu.",
+"Solar power|Điện mặt trời|sci|Biến ánh sáng mặt trời thành điện bằng tấm pin quang điện.|Chi phí giảm mạnh, trở thành nguồn điện rẻ ở nhiều nơi.",
+"Wind power|Điện gió|sci|Dùng turbine để chuyển động gió thành điện.|Nguồn năng lượng tái tạo quy mô lớn.",
+"Hydrogen|Hydro xanh|sci|Hydro sản xuất bằng điện tái tạo, không phát thải carbon.|Kỳ vọng dùng trong công nghiệp nặng và vận tải.",
+"Nuclear power|Điện hạt nhân|sci|Điện tạo ra từ phản ứng phân hạch hạt nhân.|Phát thải thấp nhưng có tranh luận về an toàn và chất thải.",
+"Battery storage|Lưu trữ năng lượng bằng pin|tech|Pin lưu điện để dùng khi nguồn phát không ổn định.|Giúp điện mặt trời và điện gió hoạt động ổn định.",
+"Smart grid|Lưới điện thông minh|tech|Hệ thống điện dùng cảm biến và dữ liệu để cân bằng cung cầu.|Giúp tích hợp nguồn điện tái tạo.",
+"Energy efficiency|Hiệu quả năng lượng|sci|Dùng ít năng lượng hơn để tạo ra cùng một kết quả.|Cách rẻ và nhanh nhất để giảm phát thải.",
+"Deforestation|Phá rừng|sci|Mất diện tích rừng do khai thác, nông nghiệp hoặc đô thị hóa.|Làm mất môi trường sống và hấp thụ carbon.",
+"Desertification|Sa mạc hóa|sci|Đất khô cằn hóa thành sa mạc, thường do khí hậu và con người.|Ảnh hưởng đến nông nghiệp và di cư.",
+"Drought|Hạn hán|sci|Thời kỳ thiếu mưa kéo dài làm thiếu nước nghiêm trọng.|Ảnh hưởng đến lương thực, thủy điện và đời sống.",
+"Flood|Lũ lụt|sci|Nước dâng cao tràn vào vùng đất thường không ngập.|Thiệt hại lớn về người và kinh tế, thường tăng cùng biến đổi khí hậu.",
+"Extreme weather|Thời tiết cực đoan|sci|Hiện tượng thời tiết bất thường về cường độ hoặc tần suất.|Là biểu hiện dễ thấy của biến đổi khí hậu.",
+"Sea level rise|Nước biển dâng|sci|Mực nước biển tăng do băng tan và nước giãn nở khi ấm lên.|Đe dọa các thành phố ven biển và đảo nhỏ.",
+"Ocean acidification|Axit hóa đại dương|sci|Đại dương hấp thụ CO₂ và trở nên axit hơn.|Đe dọa san hô và các loài có vỏ.",
+"Coral reef|Rạn san hô|sci|Hệ sinh thái biển đa dạng do san hô tạo nên.|Nhạy cảm với nhiệt độ và ô nhiễm.",
+"Air pollution|Ô nhiễm không khí|health|Bụi mịn và khí độc trong không khí gây hại cho sức khỏe.|Là nguyên nhân lớn của bệnh hô hấp và tim mạch.",
+"PM2.5|Bụi mịn PM2.5|health|Hạt bụi nhỏ dưới 2,5 micromet, xâm nhập sâu vào phổi.|Chỉ số thường được theo dõi trong cảnh báo chất lượng không khí.",
+"Water scarcity|Khan hiếm nước|sci|Nguồn nước không đủ đáp ứng nhu cầu sinh hoạt và sản xuất.|Trở thành rủi ro lớn ở nhiều khu vực.",
+"Food security|An ninh lương thực|soc|Mọi người có đủ thực phẩm an toàn và dinh dưỡng bất cứ lúc nào.|Liên quan trực tiếp đến giá cả, khí hậu và xung đột.",
+"Food waste|Lãng phí thực phẩm|sci|Thực phẩm bị bỏ đi trong sản xuất, bán lẻ và gia đình.|Gây lãng phí tài nguyên và phát thải.",
+"Organic farming|Nông nghiệp hữu cơ|sci|Canh tác không dùng hóa chất tổng hợp, ưu tiên đất và đa dạng sinh học.|Lựa chọn thay thế cho nông nghiệp công nghiệp.",
+"Precision agriculture|Nông nghiệp chính xác|tech|Dùng cảm biến, dữ liệu và drone để tưới và bón phân đúng lượng.|Tiết kiệm nước, phân bón và tăng năng suất.",
+"Genetically modified organism (GMO)|Sinh vật biến đổi gen|sci|Sinh vật có gen được chỉnh sửa bằng kỹ thuật sinh học hiện đại.|Gây nhiều tranh luận về an toàn và quy định.",
+"Vertical farming|Nông nghiệp đô thị thẳng đứng|tech|Trồng rau trong nhà nhiều tầng, dùng đèn và thủy canh.|Giúp sản xuất thực phẩm gần người tiêu dùng.",
+"Biofuel|Nhiên liệu sinh học|sci|Nhiên liệu làm từ sinh khối như ngô, mía, dầu thực vật.|Thay thế một phần xăng dầu nhưng cần cân nhắc đất đai.",
+"Microplastics|Vi nhựa|sci|Hạt nhựa nhỏ hơn 5 mm, có mặt khắp đất, nước và không khí.|Được phát hiện trong cơ thể người; tác động sức khỏe đang nghiên cứu.",
+"Recycling|Tái chế|sci|Chế biến rác thải thành nguyên liệu mới.|Giảm khai thác tài nguyên, nhưng phân loại tại nguồn là then chốt.",
+"Zero waste|Sống không rác|life|Lối sống giảm tối đa rác thải bằng cách từ chối, tái dùng và tái chế.|Là cách thực hành cá nhân liên quan đến kinh tế tuần hoàn.",
+"E-waste|Rác thải điện tử|sci|Thiết bị điện tử bị bỏ đi, chứa kim loại độc và kim loại quý.|Tăng nhanh cùng việc thay thiết bị liên tục.",
+"Fast fashion|Thời trang nhanh|cult|Mô hình sản xuất quần áo giá rẻ, thay đổi mẫu liên tục.|Gây phát thải, lãng phí nước và rác dệt may.",
+"Sustainable fashion|Thời trang bền vững|cult|Thời trang tập trung vào chất lượng, vòng đời dài và nguồn gốc rõ ràng.|Đối lập với thời trang nhanh.",
+"Urban heat island|Đảo nhiệt đô thị|sci|Khu đô thị nóng hơn vùng xung quanh do bê tông và ít cây xanh.|Tăng nhu cầu điều hòa và rủi ro sức khỏe.",
+"Green building|Công trình xanh|sci|Tòa nhà thiết kế tiết kiệm năng lượng, nước và thân thiện môi trường.|Giảm chi phí vận hành lâu dài.",
+"Public transport|Giao thông công cộng|soc|Hệ thống xe buýt, tàu điện chở nhiều người cùng lúc.|Giảm kẹt xe và phát thải đô thị.",
+"Micromobility|Phương tiện vi mô|tech|Xe đạp, xe điện nhỏ, xe scooter dùng cho quãng đường ngắn.|Giải quyết chặng cuối của đi lại đô thị.",
+"Sharing economy|Kinh tế chia sẻ|econ|Chia sẻ tài sản hoặc dịch vụ giữa người với người qua nền tảng.|Tận dụng tài nguyên sẵn có; có tranh luận về lao động.",
+"Antibiotics|Kháng sinh|health|Thuốc diệt hoặc ức chế vi khuẩn.|Chỉ hiệu quả với nhiễm khuẩn, không chữa virus.",
+"Vaccination|Tiêm chủng|health|Đưa kháng nguyên để cơ thể tạo miễn dịch với một bệnh.|Là biện pháp hiệu quả nhất để kiểm soát nhiều bệnh truyền nhiễm.",
+"Herd immunity|Miễn dịch cộng đồng|health|Khi đủ tỷ lệ người có miễn dịch, bệnh khó lan trong cộng đồng.|Bảo vệ người không thể tiêm vắc-xin.",
+"Epidemic|Dịch bệnh|health|Bệnh lan nhanh vượt mức bình thường trong một vùng.|Cần giám sát và phản ứng sớm.",
+"Zoonosis|Bệnh truyền từ động vật|health|Bệnh lây từ động vật sang người, như cúm gia cầm.|Liên quan đến chăn nuôi, hoang dã và đô thị hóa.",
+"Telemedicine|Khám chữa bệnh từ xa|health|Khám và tư vấn y tế qua video hoặc điện thoại.|Giúp người ở xa tiếp cận bác sĩ.",
+"Electronic health record|Hồ sơ sức khỏe điện tử|health|Hồ sơ bệnh án lưu dạng số, chia sẻ giữa các cơ sở y tế.|Giảm trùng lặp xét nghiệm và sai sót.",
+"Health insurance|Bảo hiểm y tế|econ|Chia sẻ chi phí khám chữa bệnh giữa nhiều người đóng phí.|Giúp không bị phá sản khi ốm nặng.",
+"Obesity|Béo phì|health|Tích mỡ cơ thể quá mức, liên quan nhiều bệnh mạn tính.|Là vấn đề sức khỏe toàn cầu đang gia tăng.",
+"Diabetes|Tiểu đường|health|Rối loạn chuyển hóa đường huyết kéo dài.|Phổ biến và gắn nhiều với lối sống và cân nặng.",
+"Hypertension|Tăng huyết áp|health|Huyết áp thường xuyên cao, tăng nguy cơ tim mạch và đột quỵ.|Thường không có triệu chứng, cần đo định kỳ.",
+"Cancer screening|Tầm soát ung thư|health|Kiểm tra sớm để phát hiện ung thư khi chưa có triệu chứng.|Phát hiện sớm tăng cơ hội điều trị thành công.",
+"Immunotherapy|Liệu pháp miễn dịch|health|Điều trị giúp hệ miễn dịch nhận diện và tấn công tế bào ung thư.|Mở ra hướng điều trị ung thư mới.",
+"Gene therapy|Liệu pháp gen|health|Đưa gen vào cơ thể để điều trị bệnh di truyền.|Đã có một số phương pháp được cấp phép.",
+"Biotechnology|Công nghệ sinh học|sci|Ứng dụng sinh học và kỹ thuật để tạo sản phẩm và giải pháp.|Nền của thuốc, nông nghiệp và môi trường.",
+"Stem cell|Tế bào gốc|health|Tế bào chưa biệt hóa, có thể phát triển thành nhiều loại tế bào.|Hy vọng điều trị nhiều bệnh, nhưng cần kiểm soát chặt.",
+"Clinical trial|Thử nghiệm lâm sàng|health|Nghiên cứu trên người để đánh giá an toàn và hiệu quả thuốc.|Là bước bắt buộc trước khi thuốc được cấp phép.",
+"Placebo|Giả dược|health|Viên hoặc liệu pháp không có hoạt chất, dùng làm đối chứng.|Cho thấy hiệu ứng tâm lý trong điều trị.",
+"Evidence-based medicine|Y học dựa trên bằng chứng|health|Quyết định điều trị dựa trên nghiên cứu chất lượng tốt.|Tránh tin theo kinh nghiệm không kiểm chứng.",
+"Wearable device|Thiết bị đeo thông minh|tech|Đồng hồ, vòng đeo theo dõi nhịp tim, bước đi, giấc ngủ.|Giúp người dùng theo dõi sức khỏe hằng ngày.",
+"Sleep hygiene|Vệ sinh giấc ngủ|health|Thói quen giúp ngủ ngon, như giờ cố định, tránh màn hình trước khi ngủ.|Giấc ngủ ảnh hưởng đến miễn dịch và trí nhớ.",
+"Stress|Căng thẳng|health|Phản ứng của cơ thể khi đối mặt với áp lực hoặc đe dọa.|Kéo dài sẽ ảnh hưởng sức khỏe thể chất và tinh thần.",
+"Depression|Trầm cảm|health|Rối loạn tâm trạng kéo dài, ảnh hưởng sinh hoạt.|Là bệnh có thể điều trị; cần nhận diện và tìm hỗ trợ.",
+"Anxiety|Lo âu|health|Cảm giác lo sợ dai dẳng, có thể thành rối loạn.|Phổ biến; có phương pháp điều trị hiệu quả.",
+"Psychological safety|An toàn tâm lý|life|Cảm giác được nói ý kiến và sai sót mà không bị trừng phạt.|Là yếu tố quan trọng của đội nhóm hiệu quả.",
+"Resilience|Khả năng phục hồi|life|Năng lực vượt qua khó khăn và thích nghi sau biến cố.|Giúp đối phó với thay đổi liên tục.",
+"Growth mindset|Tư duy phát triển|life|Tin rằng năng lực có thể được rèn luyện qua nỗ lực.|Thúc đẩy học tập và chấp nhận thất bại.",
+"Cognitive bias|Thiên kiến nhận thức|life|Lối tắt tư duy làm lệch phán đoán.|Hiểu để kiểm soát sai lầm trong quyết định.",
+"Dunning-Kruger effect|Hiệu ứng Dunning–Kruger|life|Người ít kiến thức thường tự đánh giá mình quá cao.|Nhắc nhở khiêm tốn trong học hỏi.",
+"Sunk cost fallacy|Ngụy biện chi phí chìm|life|Tiếp tục đầu tư vì đã bỏ công sức, dù không còn lợi ích.|Gây quyết định kém khi đã đầu tư nhiều.",
+"Anchoring|Hiệu ứng neo giá|econ|Con người bị ảnh hưởng nhiều bởi thông tin đầu tiên gặp.|Doanh nghiệp dùng để định giá và khuyến mãi.",
+"FOMO|Sợ bỏ lỡ|life|Lo lắng bỏ lỡ điều người khác đang trải nghiệm.|Thúc đẩy dùng mạng xã hội và mua sắm vội.",
+"Dopamine loop|Vòng lặp dopamine|tech|Thiết kế tạo phần thưởng bất ngờ để giữ người dùng quay lại.|Giải thích vì sao khó dừng việc lướt điện thoại.",
+"Digital detox|Cai nghiện thiết bị số|life|Tạm rời màn hình để nghỉ ngơi và tập trung.|Giảm căng thẳng và cải thiện giấc ngủ.",
+"Doomscrolling|Lướt tin tiêu cực|life|Liên tục đọc tin xấu trên mạng dù gây lo lắng.|Ảnh hưởng đến tâm trạng và sức khỏe tinh thần.",
+"Gamification|Trò chơi hóa|tech|Dùng cơ chế trò chơi như điểm, huy hiệu cho việc không phải game.|Tăng động lực học tập và sử dụng sản phẩm.",
+"Nudge|Gợi ý nhẹ|econ|Thiết kế lựa chọn để hướng người ta đến quyết định tốt hơn mà không bắt buộc.|Được dùng trong chính sách y tế và tiết kiệm.",
+"Loss aversion|Ghét mất mát|econ|Con người sợ mất hơn là thích được cùng một lượng.|Giải thích nhiều quyết định tài chính không hợp lý.",
+"Habit loop|Vòng lặp thói quen|life|Gợi ý, hành động và phần thưởng tạo thành thói quen.|Hiểu để xây thói quen tốt và bỏ thói quen xấu.",
+"Rule of law|Pháp quyền|soc|Mọi người, kể cả chính phủ, đều chịu sự ràng buộc của luật công khai.|Là nền của công bằng và đầu tư ổn định.",
+"Separation of powers|Phân chia quyền lực|soc|Lập pháp, hành pháp, tư pháp độc lập để kiểm soát lẫn nhau.|Ngăn lạm quyền.",
+"Election|Bầu cử|soc|Người dân chọn đại diện qua bỏ phiếu.|Cơ chế cốt lõi của nhiều hệ thống chính trị.",
+"Referendum|Trưng cầu dân ý|soc|Người dân bỏ phiếu trực tiếp cho một vấn đề.|Đưa quyết định lớn về cho người dân.",
+"Populism|Chủ nghĩa dân túy|soc|Phong cách chính trị tự xưng đại diện người dân chống \"tinh hoa\".|Là chủ đề tranh luận về dân chủ hiện đại.",
+"Nationalism|Chủ nghĩa dân tộc|soc|Tình cảm và ý thức đặt lợi ích và bản sắc quốc gia lên trước.|Động lực của cả đoàn kết lẫn xung đột.",
+"Civil society|Xã hội dân sự|soc|Các tổ chức và phong trào độc lập với nhà nước và thị trường.|Đóng vai trò giám sát và phản biện chính sách.",
+"Lobbying|Vận động hành lang|soc|Tác động lên chính sách của các nhà lập pháp, quan chức.|Có thể minh bạch hoặc gây bất công tùy cách làm.",
+"Corruption|Tham nhũng|soc|Lạm dụng quyền lực công để trục lợi cá nhân.|Làm giảm niềm tin và hiệu quả của chính sách.",
+"Transparency|Minh bạch|soc|Thông tin về quyết định và tiền bạc được công khai và dễ tiếp cận.|Là công cụ chống tham nhũng.",
+"Whistleblower|Người tố giác|soc|Người báo cáo hành vi sai trái trong tổ chức.|Giúp phát hiện gian lận nhưng cần bảo vệ.",
+"Human development index (HDI)|Chỉ số phát triển con người|soc|Đo sức khỏe, giáo dục và thu nhập của một nước.|Cho cách nhìn phát triển rộng hơn GDP.",
+"Poverty line|Chuẩn nghèo|soc|Ngưỡng thu nhập tối thiểu để đáp ứng nhu cầu cơ bản.|Căn cứ cho chính sách giảm nghèo.",
+"Social security|An sinh xã hội|soc|Chế độ bảo vệ khi ốm đau, thất nghiệp, già yếu.|Giúp ổn định đời sống và giảm bất bình đẳng.",
+"Universal basic income|Thu nhập cơ bản phổ quát|soc|Khoản tiền định kỳ trả cho mọi người, không điều kiện.|Được thử nghiệm để đối phó tự động hóa.",
+"Gender pay gap|Chênh lệch lương theo giới|soc|Khoảng cách lương trung bình giữa nam và nữ.|Đo lường bất bình đẳng trong lao động.",
+"Work from home|Làm việc tại nhà|econ|Làm việc từ nhà thay vì văn phòng.|Thay đổi không gian đô thị và cách quản lý nhân sự.",
+"Hybrid work|Làm việc kết hợp|econ|Kết hợp làm việc tại văn phòng và từ xa.|Là mô hình nhiều doanh nghiệp chọn sau đại dịch.",
+"Remote work|Làm việc từ xa|econ|Làm việc không cần đến địa điểm cố định.|Mở rộng nguồn nhân lực nhưng đặt ra thách thức quản lý.",
+"Great resignation|Làn sóng nghỉ việc|econ|Nhiều người tự nguyện nghỉ việc để tìm việc phù hợp hơn sau đại dịch.|Phản ánh đổi thay về giá trị làm việc.",
+"Upskilling|Nâng cấp kỹ năng|econ|Học thêm kỹ năng cho công việc hiện tại.|Giúp thích ứng với công nghệ mới.",
+"Reskilling|Đào tạo lại kỹ năng|econ|Học nghề mới để chuyển sang công việc khác.|Cần khi công việc cũ bị thay thế.",
+"Labor union|Công đoàn|soc|Tổ chức đại diện quyền lợi người lao động.|Thương lượng lương và điều kiện làm việc.",
+"Paid leave|Nghỉ phép có lương|econ|Thời gian nghỉ người lao động vẫn được trả lương.|Ảnh hưởng đến sức khỏe và cân bằng cuộc sống.",
+"Employee engagement|Gắn kết nhân viên|life|Mức độ người lao động quan tâm và cống hiến cho tổ chức.|Liên quan đến năng suất và giữ người.",
+"Human capital|Vốn con người|econ|Kiến thức, kỹ năng và sức khỏe của người lao động như một loại tài sản.|Yếu tố quyết định tăng trưởng dài hạn.",
+"STEM education|Giáo dục STEM|soc|Dạy tích hợp khoa học, công nghệ, kỹ thuật và toán.|Chuẩn bị nguồn nhân lực cho kinh tế số.",
+"Online learning platform|Nền tảng học trực tuyến|tech|Khóa học mở trực tuyến cho nhiều người cùng lúc.|Mở rộng khả năng học tập, dù chất lượng khác nhau.",
+"Online learning|Học trực tuyến|soc|Học qua mạng, có thể đồng bộ hoặc theo tốc độ riêng.|Tăng khả năng tiếp cận nhưng cần kỷ luật tự học.",
+"Information overload|Quá tải thông tin|life|Lượng thông tin vượt khả năng xử lý của con người.|Làm giảm chất lượng quyết định và tập trung.",
+"Filter bubble|Bong bóng lọc|cult|Thuật toán chỉ cho người dùng thấy quan điểm họ đã đồng tình.|Làm hẹp góc nhìn và tăng phân cực.",
+"Echo chamber|Buồng vọng|cult|Môi trường nơi quan điểm chỉ được lặp lại, ít bị phản biện.|Khiến niềm tin cực đoan dễ lớn hơn.",
+"Fake news|Tin giả|cult|Tin được dựng có chủ đích để lừa người đọc.|Gây hại cho bầu cử, sức khỏe và kinh tế.",
+"Fact-checking|Kiểm chứng thông tin|cult|Đối chiếu thông tin với nguồn đáng tin và bằng chứng.|Kỹ năng cần thiết khi đọc tin mạng.",
+"Propaganda|Tuyên truyền|soc|Thông tin có chủ đích để định hướng nhận thức và hành vi.|Cần nhận ra để không bị thao túng.",
+"Media literacy|Năng lực đọc hiểu truyền thông|life|Khả năng phân tích, đánh giá và tạo nội dung truyền thông.|Giúp tham gia không gian số an toàn hơn.",
+"Citizen journalism|Báo chí công dân|cult|Người dân ghi lại và đưa tin sự kiện qua điện thoại, mạng xã hội.|Đưa tin nhanh nhưng cần kiểm chứng.",
+"Viral|Lan truyền|cult|Nội dung được chia sẻ nhanh và rộng qua mạng.|Có thể đem lại cơ hội hoặc rủi ro.",
+"Cancel culture|Văn hóa tẩy chay|cult|Tẩy chay hàng loạt người hoặc tổ chức vì phát ngôn hoặc hành vi.|Gây tranh luận về công bằng và tha thứ.",
+"Hate speech|Phát ngôn thù ghét|soc|Ngôn từ công kích người khác vì đặc điểm như chủng tộc, giới tính, tôn giáo.|Bị nhiều nước giới hạn bằng luật.",
+"Cyberbullying|Bắt nạt trên mạng|soc|Quấy rối, đe dọa hoặc xúc phạm người khác qua mạng.|Gây hại tâm lý nghiêm trọng, nhất là với thanh thiếu niên.",
+"Digital footprint|Dấu vết số|life|Mọi dữ liệu để lại khi dùng internet, có thể tồn tại lâu.|Ảnh hưởng đến học tập và việc làm.",
+"Right to be forgotten|Quyền được lãng quên|tech|Quyền yêu cầu xóa thông tin cá nhân không còn cần thiết.|Có trong GDPR và được tranh luận nhiều.",
+"Data localization|Lưu trữ dữ liệu trong nước|tech|Yêu cầu dữ liệu công dân được lưu trên lãnh thổ quốc gia.|Ảnh hưởng đến dịch vụ đám mây quốc tế.",
+"Cross-border data flow|Luồng dữ liệu xuyên biên giới|tech|Dữ liệu di chuyển qua biên giới giữa các nước.|Là chủ đề đàm phán thương mại số.",
+"Digital public infrastructure|Hạ tầng số công|tech|Nền tảng số dùng chung như định danh, thanh toán quốc gia.|Giúp dịch vụ công và tài chính phổ cập nhanh.",
+"Digital payment|Thanh toán số|econ|Thanh toán điện tử qua mã QR, ví hoặc chuyển khoản tức thời.|Tăng hiệu quả và giảm chi phí tiền mặt.",
+"QR code|Mã QR|tech|Mã vạch hai chiều chứa thông tin, quét bằng điện thoại.|Dùng để thanh toán, vé và thông tin sản phẩm.",
+"Biometric authentication|Xác thực sinh trắc học|tech|Đăng nhập bằng vân tay, khuôn mặt hoặc giọng nói.|Tiện lợi nhưng dữ liệu sinh trắc học khó thay đổi nếu lộ.",
+"Facial recognition|Nhận diện khuôn mặt|tech|Công nghệ nhận diện người từ hình ảnh khuôn mặt.|Gây tranh luận về giám sát và quyền riêng tư.",
+"Surveillance capitalism|Chủ nghĩa tư bản giám sát|tech|Thu thập và bán dữ liệu hành vi để dự đoán và định hướng người dùng.|Đặt câu hỏi về quyền tự chủ cá nhân.",
+"Platform regulation|Quản lý nền tảng số|soc|Quy định trách nhiệm của mạng xã hội và sàn thương mại.|Là chủ đề pháp lý nóng ở nhiều quốc gia.",
+"Antitrust|Chống độc quyền|econ|Luật ngăn doanh nghiệp lạm dụng vị thế thị trường.|Bảo vệ cạnh tranh và người tiêu dùng.",
+"Network effect|Hiệu ứng mạng lưới|tech|Sản phẩm càng có nhiều người dùng càng có giá trị với mỗi người.|Giải thích vì sao vài nền tảng lớn chi phối thị trường.",
+"Winner takes all|Người thắng lấy hết|econ|Thị trường nơi phần lớn lợi ích thuộc về một số ít người hoặc công ty.|Giải thích khoảng cách thu nhập lớn.",
+"Monopsony|Độc quyền mua|econ|Một bên mua chi phối thị trường lao động hoặc hàng hóa.|Làm giảm lương và giá thu mua.",
+"Consumer protection|Bảo vệ người tiêu dùng|econ|Quy định bảo vệ người mua khỏi gian lận và hàng kém chất lượng.|Giữ niềm tin thị trường.",
+"Subscription economy|Kinh tế đăng ký|econ|Doanh nghiệp bán quyền sử dụng định kỳ thay vì bán đứt sản phẩm.|Thay đổi cách tính doanh thu và giữ khách.",
+"Dark pattern|Thiết kế lừa dối|tech|Giao diện dẫn người dùng làm điều họ không định làm, như đăng ký khó hủy.|Bị các cơ quan quản lý chú ý.",
+"Accessibility|Khả năng tiếp cận|tech|Thiết kế để người khiếm thị, khiếm thính và người khuyết tật dùng được.|Mở rộng đối tượng và là quyền cơ bản.",
+"Inclusion|Hòa nhập|soc|Tạo điều kiện để mọi người, kể cả nhóm thiệt thòi, tham gia đầy đủ.|Là giá trị trong thiết kế chính sách và sản phẩm.",
+"Diversity|Đa dạng|soc|Sự khác biệt về giới, văn hóa, tuổi tác, khả năng trong một tập thể.|Giúp ra quyết định tốt hơn khi được hỗ trợ đúng cách.",
+"Ageism|Phân biệt tuổi tác|soc|Định kiến và đối xử bất công dựa trên tuổi.|Ảnh hưởng đến việc làm và chăm sóc người lớn tuổi.",
+"Urban planning|Quy hoạch đô thị|soc|Thiết kế không gian, nhà ở, giao thông và dịch vụ cho thành phố.|Quyết định chất lượng sống cho nhiều thế hệ.",
+"Housing affordability|Khả năng mua nhà|econ|Mức độ người dân có thể mua hoặc thuê nhà với thu nhập của mình.|Là vấn đề xã hội lớn ở nhiều đô thị.",
+"Gentrification|Phi thương mại hóa khu dân cư|soc|Khu dân cư cũ được nâng cấp khiến người thu nhập thấp phải rời đi.|Gây tranh luận về công bằng đô thị.",
+"Migration|Di cư|soc|Di chuyển của người từ nơi này sang nơi khác để sống lâu dài.|Tác động đến dân số, lao động và văn hóa.",
+"Refugee|Người tị nạn|soc|Người bị buộc rời nước vì bạo lực, bách hại hoặc xung đột.|Được bảo vệ theo luật quốc tế.",
+"Demographic dividend|Lợi tức dân số|soc|Lợi thế kinh tế khi tỷ lệ người trong độ tuổi lao động cao.|Cơ hội tăng trưởng nếu có việc làm và giáo dục tốt.",
+"Birth rate|Tỷ suất sinh|soc|Số trẻ sinh ra trên một nghìn dân trong một năm.|Ảnh hưởng đến lực lượng lao động và hệ thống an sinh.",
+"Soft skills|Kỹ năng mềm|life|Kỹ năng giao tiếp, làm việc nhóm, giải quyết vấn đề.|Được nhà tuyển dụng đánh giá ngày càng cao.",
+"Critical literacy|Đọc hiểu phê phán|life|Đọc và đánh giá văn bản dựa trên bối cảnh và mục đích của tác giả.|Bảo vệ khỏi thao túng ngôn từ.",
+"Storytelling|Kể chuyện|cult|Dùng câu chuyện để truyền đạt ý tưởng và cảm xúc.|Là công cụ quan trọng trong marketing, lãnh đạo và giảng dạy.",
+"Brand|Thương hiệu|econ|Tập hợp nhận thức và cảm xúc người ta có về một sản phẩm hoặc tổ chức.|Ảnh hưởng đến giá trị và sự lựa chọn của khách hàng.",
+"Marketing funnel|Phễu marketing|econ|Quy trình từ nhận biết đến mua hàng và trung thành.|Giúp đo lường hiệu quả bán hàng.",
+"Customer experience|Trải nghiệm khách hàng|econ|Toàn bộ cảm nhận của khách hàng qua mọi điểm chạm với thương hiệu.|Là yếu tố giữ khách hàng quan trọng.",
+"Influencer marketing|Tiếp thị qua người ảnh hưởng|cult|Thương hiệu hợp tác với người có ảnh hưởng để quảng bá.|Phổ biến trên mạng xã hội; cần minh bạch quảng cáo.",
+"Brand loyalty|Lòng trung thành thương hiệu|econ|Khách hàng tiếp tục chọn một thương hiệu dù có lựa chọn khác.|Tạo doanh thu ổn định và chi phí thấp hơn.",
+"Pricing strategy|Chiến lược định giá|econ|Cách doanh nghiệp đặt giá để đạt mục tiêu.|Quyết định lợi nhuận và vị thế cạnh tranh.",
+"Dynamic pricing|Định giá động|econ|Giá thay đổi theo nhu cầu, thời điểm và dữ liệu.|Phổ biến ở vé máy bay và thương mại điện tử.",
+"Price elasticity|Độ co giãn của giá|econ|Mức độ nhu cầu thay đổi khi giá thay đổi.|Giúp doanh nghiệp và chính sách thuế ra quyết định.",
+"Supply and demand|Cung và cầu|econ|Giá cả hình thành từ tương tác giữa lượng cung và lượng cầu.|Nguyên lý nền của mọi thị trường.",
+"Innovation|Đổi mới sáng tạo|econ|Tạo ra ý tưởng, sản phẩm hoặc quy trình mới có giá trị.|Động lực tăng trưởng dài hạn.",
+"Innovation ecosystem|Hệ sinh thái đổi mới|econ|Mạng lưới trường đại học, doanh nghiệp, quỹ đầu tư và chính phủ cùng thúc đẩy đổi mới.|Quyết định nơi các ý tưởng lớn thành hình.",
+"Intellectual capital|Vốn trí tuệ|econ|Tri thức, bằng sáng chế và mối quan hệ là tài sản của tổ chức.|Quan trọng hơn tài sản hữu hình ở nhiều ngành.",
+"Patent|Bằng sáng chế|soc|Quyền độc quyền khai thác phát minh trong thời hạn nhất định.|Khuyến khích nghiên cứu và chia sẻ kỹ thuật.",
+"Copyright|Bản quyền|soc|Quyền của tác giả đối với tác phẩm sáng tạo.|Bảo vệ người làm nội dung và là chủ đề tranh cãi trong AI.",
+"Creative Commons|Giấy phép Creative Commons|soc|Bộ giấy phép cho phép chia sẻ tác phẩm theo các điều kiện rõ ràng.|Giúp chia sẻ tri thức mà vẫn giữ quyền tác giả.",
+"Piracy|Vi phạm bản quyền|cult|Sao chép hoặc phân phối tác phẩm mà không được phép.|Ảnh hưởng đến thu nhập người sáng tạo.",
+"Streaming|Phát trực tuyến|cult|Xem hoặc nghe nội dung trực tiếp qua mạng, không tải về.|Thay đổi cách tiêu thụ phim, nhạc và kênh truyền hình.",
+"Podcast|Podcast|cult|Chương trình âm thanh nhiều tập, nghe theo yêu cầu.|Kênh học tập và giải trí phổ biến.",
+"Livestream|Phát trực tiếp|cult|Phát video theo thời gian thực đến người xem.|Dùng trong bán hàng, giáo dục và giải trí.",
+"Creator economy|Kinh tế người sáng tạo|cult|Người làm nội dung kiếm thu nhập từ khán giả và thương hiệu.|Tạo nghề nghiệp mới trên nền tảng số.",
+"Attention span|Khả năng tập trung|life|Thời gian một người có thể chú ý liên tục vào một việc.|Bị thách thức bởi thông báo và nội dung ngắn.",
+"Deep work|Làm việc sâu|life|Làm việc không bị gián đoạn để tạo giá trị khó thay thế.|Đối lập với làm nhiều việc cùng lúc.",
+"Multitasking|Đa nhiệm|life|Thực hiện nhiều việc cùng lúc hoặc xen kẽ nhanh.|Thường làm giảm chất lượng và tăng sai sót.",
+"Time management|Quản lý thời gian|life|Cách phân bổ thời gian hợp lý cho việc quan trọng.|Kỹ năng nền cho năng suất cá nhân.",
+"Prioritization|Ưu tiên|life|Xếp việc theo mức quan trọng và khẩn cấp.|Giúp tập trung vào điều tạo tác động lớn.",
+"Decision fatigue|Mệt mỏi vì quyết định|life|Chất lượng quyết định giảm sau nhiều lần phải chọn.|Giải thích vì sao nhiều người đơn giản hóa lựa chọn hằng ngày.",
+"Minimalism|Lối sống tối giản|life|Sống với ít đồ đạc và chỉ giữ thứ thực sự cần.|Giảm chi tiêu và căng thẳng.",
+"Consumer debt|Nợ tiêu dùng|econ|Khoản vay để mua hàng tiêu dùng, như thẻ tín dụng, trả góp.|Dễ gây áp lực tài chính nếu không kiểm soát.",
+"Credit score|Điểm tín dụng|econ|Chỉ số đánh giá khả năng trả nợ dựa trên lịch sử vay.|Ảnh hưởng đến khả năng vay và lãi suất.",
+"Emergency fund|Quỹ dự phòng|life|Khoản tiền để dùng khi mất việc hoặc bệnh tật.|Giúp không phải vay nặng lãi khi khủng hoảng.",
+"Insurance|Bảo hiểm|econ|Chuyển rủi ro tài chính cho công ty bảo hiểm đổi lấy phí.|Giúp chia sẻ rủi ro lớn.",
+"Pension|Lương hưu|econ|Thu nhập định kỳ sau khi nghỉ hưu, từ quỹ đóng góp.|Quyết định an sinh cho người già.",
+"Index fund|Quỹ chỉ số|econ|Quỹ đầu tư theo dõi một chỉ số thị trường, phí thấp.|Cách đầu tư đơn giản, đa dạng hóa.",
+"Diversification|Đa dạng hóa đầu tư|econ|Chia nhỏ đầu tư để giảm rủi ro khi một khoản giảm giá.|Nguyên tắc cơ bản của quản lý tài sản.",
+"Real value|Giá trị thực (đã điều chỉnh lạm phát)|econ|Số liệu được hiệu chỉnh để loại bỏ tác động của giá tăng.|Cho thấy giá trị thật sự của thu nhập và lợi nhuận.",
+"Cash flow|Dòng tiền|econ|Tiền vào và ra của một doanh nghiệp hoặc cá nhân.|Doanh nghiệp có lãi vẫn có thể thiếu tiền nếu dòng tiền âm.",
+"Balance sheet|Bảng cân đối kế toán|econ|Báo cáo tài sản, nợ và vốn chủ sở hữu tại một thời điểm.|Dùng để đánh giá sức khỏe tài chính.",
+"Financial literacy|Hiểu biết tài chính|life|Kiến thức về tiền, rủi ro, đầu tư và vay mượn.|Ảnh hưởng đến khả năng tự bảo vệ tài chính.",
+"Scam|Lừa đảo tài chính|soc|Chiêu trò lấy tiền của người khác bằng thông tin giả.|Ngày càng tinh vi trên mạng.",
+"Ponzi scheme|Mô hình Ponzi|econ|Trả lãi cho nhà đầu tư cũ bằng tiền của nhà đầu tư mới.|Sụp đổ khi không còn người mới.",
+"Crowdfunding|Gọi vốn cộng đồng|econ|Huy động tiền nhỏ từ nhiều người qua nền tảng trực tuyến.|Giúp dự án và sáng tạo có vốn ban đầu.",
+"Peer-to-peer lending|Cho vay ngang hàng|econ|Người cho vay và người vay kết nối trực tiếp qua nền tảng.|Mở thêm lựa chọn vốn nhưng có rủi ro.",
+"Stablecoin|Tiền ổn định|econ|Tiền mã hóa được neo vào tài sản như đồng USD.|Cầu nối giữa tiền mã hóa và tiền truyền thống.",
+"Central bank digital currency (CBDC)|Tiền kỹ thuật số ngân hàng trung ương|econ|Phiên bản kỹ thuật số của tiền do ngân hàng trung ương phát hành.|Nhiều nước đang nghiên cứu thí điểm.",
+"Digital wallet|Ví điện tử|econ|Ứng dụng lưu tiền và thanh toán số.|Phổ biến trong thanh toán di động.",
+"Open banking|Ngân hàng mở|econ|Cho phép bên thứ ba truy cập dữ liệu tài khoản với sự đồng ý của khách.|Tạo dịch vụ tài chính mới, cạnh tranh hơn.",
+"Robo-advisor|Cố vấn đầu tư tự động|tech|Dịch vụ đầu tư tự động theo thuật toán với phí thấp.|Đưa đầu tư đến người có ít vốn.",
+"Algorithmic trading|Giao dịch thuật toán|tech|Máy tính mua bán cổ phiếu theo quy tắc và dữ liệu tự động.|Chiếm phần lớn khối lượng giao dịch.",
+"High-frequency trading|Giao dịch tần suất cao|tech|Giao dịch hàng loạt trong mili giây.|Gây tranh luận về công bằng và biến động.",
+"Hedge fund|Quỹ đầu cơ|econ|Quỹ đầu tư linh hoạt, dùng nhiều chiến lược để tìm lợi nhuận.|Thường dành cho nhà đầu tư lớn.",
+"IPO|Phát hành cổ phiếu lần đầu|econ|Công ty lần đầu bán cổ phiếu ra công chúng.|Mốc quan trọng để huy động vốn lớn.",
+"Dividend|Cổ tức|econ|Phần lợi nhuận công ty chia cho cổ đông.|Một nguồn thu nhập từ đầu tư cổ phiếu.",
+"Market capitalization|Vốn hóa thị trường|econ|Giá trị thị trường của toàn bộ cổ phiếu công ty.|Dùng để so sánh quy mô doanh nghiệp.",
+"Earnings report|Báo cáo tài chính quý|econ|Báo cáo doanh thu và lợi nhuận định kỳ của công ty.|Thường làm giá cổ phiếu biến động.",
+"Bear market|Thị trường giảm|econ|Thị trường chứng khoán giảm kéo dài, tâm lý bi quan.|Giúp hiểu chu kỳ đầu tư.",
+"Bull market|Thị trường tăng|econ|Thị trường chứng khoán tăng kéo dài, tâm lý lạc quan.|Đối lập với thị trường giảm.",
+"Market correction|Điều chỉnh thị trường|econ|Giảm giá khoảng 10% so với đỉnh gần nhất.|Là phần bình thường của chu kỳ thị trường.",
+"Stagflation|Đình lạm|econ|Kinh tế đình trệ đồng thời lạm phát cao.|Gây khó khăn cho chính sách vì hai mục tiêu xung đột.",
+"Deflation|Giảm phát|econ|Giá chung giảm kéo dài.|Khuyến khích trì hoãn chi tiêu, làm kinh tế chậm lại.",
+"Hyperinflation|Siêu lạm phát|econ|Lạm phát cực cao, đồng tiền mất giá nhanh.|Thường phá hủy tiết kiệm và niềm tin.",
+"Debt crisis|Khủng hoảng nợ|econ|Chính phủ hoặc doanh nghiệp không thể trả nợ đúng hạn.|Có thể lan sang nhiều nước qua hệ thống tài chính.",
+"Financial crisis|Khủng hoảng tài chính|econ|Hệ thống tài chính rối loạn, tín dụng đông cứng.|Ảnh hưởng đến việc làm và sản xuất toàn cầu.",
+"Credit crunch|Thắt chặt tín dụng|econ|Ngân hàng cho vay khó hơn nhiều.|Làm doanh nghiệp khó vay vốn vận hành.",
+"Sovereign wealth fund|Quỹ đầu tư quốc gia|econ|Quỹ do chính phủ sở hữu để đầu tư tài sản dài hạn.|Quản lý nguồn thu từ tài nguyên và dự trữ.",
+"Foreign exchange reserves|Dự trữ ngoại hối|econ|Ngoại tệ và tài sản quốc tế của ngân hàng trung ương.|Giúp ổn định tỷ giá và đối phó khủng hoảng.",
+"Current account|Cán cân vãng lai|econ|Chênh lệch giữa xuất nhập khẩu hàng hóa, dịch vụ và chuyển tiền.|Phản ánh sức cạnh tranh của quốc gia.",
+"Trade surplus|Thặng dư thương mại|econ|Xuất khẩu lớn hơn nhập khẩu.|Ngược với thâm hụt thương mại.",
+"Globalization backlash|Phản ứng với toàn cầu hóa|soc|Phản đối toàn cầu hóa vì mất việc, bất bình đẳng.|Dẫn đến chính sách bảo hộ và chia tách chuỗi cung ứng.",
+"Decoupling|Tách rời kinh tế|econ|Giảm phụ thuộc kinh tế giữa hai nền kinh tế lớn.|Là chủ đề chiến lược của nhiều quốc gia.",
+"Reshoring|Đưa sản xuất về nước|econ|Chuyển nhà máy từ nước ngoài về nội địa.|Thay đổi bản đồ sản xuất toàn cầu.",
+"Nearshoring|Chuyển sản xuất đến nước gần|econ|Đặt nhà máy ở nước láng giềng để rút ngắn chuỗi cung ứng.|Giảm rủi ro hậu cần.",
+"Just-in-time|Đúng lúc (JIT)|econ|Hàng chỉ đến khi cần, giảm tồn kho.|Hiệu quả nhưng dễ tổn thương khi gián đoạn.",
+"Logistics|Hậu cần|econ|Quản lý vận chuyển, kho bãi và phân phối hàng hóa.|Quyết định tốc độ và chi phí giao hàng.",
+"Last mile delivery|Giao hàng chặng cuối|econ|Chặng cuối từ trung tâm đến tay người nhận.|Chiếm tỷ lệ chi phí lớn nhất trong giao hàng.",
+"Container shipping|Vận tải container|econ|Vận chuyển hàng trong container tiêu chuẩn bằng tàu, xe.|Nền tảng thương mại quốc tế.",
+"Port congestion|Ùn tắc cảng|econ|Tàu và hàng chờ quá lâu tại cảng.|Làm tăng chi phí và thời gian giao hàng.",
+"Freight rate|Cước vận tải|econ|Giá thuê vận chuyển hàng hóa.|Ảnh hưởng đến giá hàng tiêu dùng.",
+"Inventory|Tồn kho|econ|Hàng hóa đang lưu trong kho.|Tồn kho quá nhiều làm tăng chi phí, quá ít làm thiếu hàng.",
+"Quality control|Kiểm soát chất lượng|econ|Hệ thống kiểm tra để sản phẩm đạt tiêu chuẩn.|Giữ uy tín thương hiệu.",
+"Standard|Tiêu chuẩn|tech|Quy định kỹ thuật chung giúp sản phẩm tương thích.|Giảm rào cản thương mại và tăng an toàn.",
+"ISO|Tiêu chuẩn ISO|econ|Bộ tiêu chuẩn quốc tế về quản lý và chất lượng.|Được nhiều doanh nghiệp áp dụng để tăng uy tín.",
+"Certification|Chứng nhận|econ|Xác nhận bên thứ ba rằng sản phẩm hoặc quy trình đạt yêu cầu.|Tạo niềm tin cho khách hàng.",
+"Labeling|Ghi nhãn|econ|Thông tin trên bao bì về thành phần, nguồn gốc và cảnh báo.|Giúp người dùng ra quyết định.",
+"Food safety|An toàn thực phẩm|health|Đảm bảo thực phẩm không gây hại khi chế biến và tiêu thụ.|Ảnh hưởng trực tiếp sức khỏe cộng đồng.",
+"Nutrition label|Nhãn dinh dưỡng|health|Bảng thông tin năng lượng và dưỡng chất trên bao bì.|Giúp đọc hiểu thực phẩm mình ăn.",
+"Ultra-processed food|Thực phẩm siêu chế biến|health|Thực phẩm công nghiệp nhiều phụ gia, ít thành phần tự nhiên.|Gắn với nhiều bệnh mạn tính khi ăn nhiều.",
+"Plant-based diet|Chế độ ăn thực vật|health|Ăn chủ yếu thực vật, hạn chế thịt và sản phẩm động vật.|Có lợi cho sức khỏe và giảm phát thải nếu cân bằng.",
+"Intermittent fasting|Nhịn ăn gián đoạn|health|Luân phiên khoảng ăn và khoảng nhịn theo lịch.|Phổ biến nhưng cần tư vấn nếu có bệnh nền.",
+"Calorie|Calo|health|Đơn vị đo năng lượng từ thức ăn.|Cơ sở để hiểu cân bằng năng lượng.",
+"Protein|Protein|health|Dưỡng chất xây dựng cơ và mô, có trong thịt, đậu, sữa.|Cần đủ để duy trì cơ bắp, nhất là khi lớn tuổi.",
+"Vitamin D|Vitamin D|health|Vitamin giúp hấp thu canxi và hỗ trợ miễn dịch.|Thiếu hụt phổ biến ở nơi ít ánh nắng.",
+"Probiotics|Men vi sinh|health|Vi sinh vật sống có lợi cho hệ tiêu hóa.|Được quan tâm nhiều nhưng hiệu quả tùy loại.",
+"Microbiome|Hệ vi sinh vật|health|Quần thể vi khuẩn sống trong cơ thể, nhất là đường ruột.|Liên quan đến tiêu hóa, miễn dịch và tâm trạng.",
+"Long COVID|Hội chứng hậu COVID-19|health|Triệu chứng kéo dài sau khi đã khỏi COVID-19.|Là vấn đề sức khỏe mới cần theo dõi.",
+"Chronic disease|Bệnh mạn tính|health|Bệnh kéo dài nhiều năm, cần quản lý liên tục.|Chiếm phần lớn chi phí y tế.",
+"Health literacy|Hiểu biết sức khỏe|health|Khả năng tìm, hiểu và áp dụng thông tin sức khỏe.|Ảnh hưởng đến cách phòng và điều trị bệnh.",
+"Preventive care|Chăm sóc phòng ngừa|health|Khám định kỳ và lối sống để ngăn bệnh.|Rẻ hơn và hiệu quả hơn điều trị muộn.",
+"Space exploration|Khám phá vũ trụ|sci|Nghiên cứu và đưa con người, robot lên vũ trụ.|Mở rộng hiểu biết và tạo công nghệ mới.",
+"Satellite|Vệ tinh|tech|Thiết bị bay quanh Trái Đất để liên lạc, định vị, quan sát.|Nền của GPS, internet vệ tinh và dự báo thời tiết.",
+"GPS|Định vị toàn cầu|tech|Hệ thống vệ tinh xác định vị trí trên Trái Đất.|Có trong bản đồ, giao hàng và gọi xe.",
+"Space economy|Kinh tế vũ trụ|econ|Hoạt động kinh tế dựa trên vệ tinh, phóng và dịch vụ không gian.|Ngành đang tăng trưởng nhanh.",
+"Exoplanet|Hành tinh ngoài Hệ Mặt Trời|sci|Hành tinh quay quanh ngôi sao khác.|Mở ra câu hỏi về sự sống ngoài Trái Đất.",
+"Quantum entanglement|Vướng lượng tử|sci|Hai hạt liên kết để trạng thái của chúng tương quan dù ở xa nhau.|Nền của mật mã lượng tử và điện toán lượng tử.",
+"Black hole|Hố đen|sci|Vùng không gian có lực hấp dẫn mạnh đến mức ánh sáng không thoát ra.|Thử thách hiểu biết về vật lý.",
+"Dark matter|Vật chất tối|sci|Thành phần vô hình, chỉ biết qua tác động hấp dẫn.|Chiếm phần lớn khối lượng vũ trụ, chưa rõ bản chất.",
+"Big Bang|Vụ nổ lớn|sci|Mô hình giải thích vũ trụ bắt đầu từ trạng thái rất nóng và đặc.|Nền tảng của vũ trụ học hiện đại.",
+"Evolution|Tiến hóa|sci|Sự thay đổi của sinh vật qua nhiều thế hệ do chọn lọc tự nhiên.|Giải thích sự đa dạng sống.",
+"DNA|ADN|sci|Phân tử mang thông tin di truyền của sinh vật.|Nền của y học di truyền và công nghệ sinh học.",
+"Genome|Bộ gen|sci|Toàn bộ thông tin di truyền của một sinh vật.|Dùng để hiểu bệnh và dòng họ.",
+"Antibody|Kháng thể|health|Protein miễn dịch nhận diện và vô hiệu hóa tác nhân lạ.|Nền của xét nghiệm và vắc-xin.",
+"Immune system|Hệ miễn dịch|health|Hệ thống bảo vệ cơ thể khỏi vi khuẩn, virus và tế bào bất thường.|Quyết định khả năng phục hồi bệnh.",
+"Pathogen|Tác nhân gây bệnh|health|Vi sinh vật có thể gây bệnh như vi khuẩn, virus, nấm.|Hiểu để phòng và kiểm soát dịch.",
+"Virus|Virus|health|Tác nhân nhỏ chỉ nhân lên khi xâm nhập tế bào sống.|Khác vi khuẩn; kháng sinh không tác động.",
+"Bacteria|Vi khuẩn|health|Sinh vật đơn bào, một số có ích, một số gây bệnh.|Kháng sinh chỉ tác động lên vi khuẩn.",
+"Mutation|Đột biến|sci|Thay đổi trong vật liệu di truyền.|Là nguồn đa dạng sinh học và cũng là nguyên nhân của biến thể virus.",
+"Variant|Biến thể|health|Phiên bản thay đổi của virus so với chủng gốc.|Theo dõi biến thể giúp điều chỉnh vắc-xin và biện pháp.",
+"Contact tracing|Truy vết tiếp xúc|health|Xác định và thông báo người đã tiếp xúc với người nhiễm bệnh.|Giúp ngăn lây lan sớm.",
+"Public health|Y tế công cộng|health|Bảo vệ và nâng cao sức khỏe cho cộng đồng qua phòng ngừa.|Là nền của chính sách y tế.",
+"Health system|Hệ thống y tế|health|Mạng lưới cơ sở, nhân lực, tài chính và dịch vụ chăm sóc sức khỏe.|Quyết định khả năng tiếp cận điều trị.",
+"Universal health coverage|Bao phủ chăm sóc sức khỏe toàn dân|health|Mọi người có thể tiếp cận dịch vụ y tế cần thiết mà không gặp khó khăn tài chính.|Mục tiêu của nhiều quốc gia và WHO.",
+"Medical tourism|Du lịch chữa bệnh|health|Đi nước ngoài để khám và điều trị y tế.|Đặt ra vấn đề chất lượng và chi phí.",
+"Generic drug|Thuốc generic|health|Thuốc có hoạt chất tương đương thuốc gốc, giá rẻ hơn.|Giúp giảm chi phí điều trị.",
+"Drug pricing|Giá thuốc|econ|Cách xác định giá thuốc và chính sách thanh toán.|Ảnh hưởng đến tiếp cận thuốc.",
+"Rare disease|Bệnh hiếm|health|Bệnh ảnh hưởng ít người nhưng thường nghiêm trọng.|Thiếu thuốc và nghiên cứu vì số bệnh nhân ít.",
+"Organ donation|Hiến tạng|health|Cho bộ phận cơ thể để cứu người khác sau khi qua đời hoặc khi còn sống.|Nhiều người chờ ghép; cần đăng ký và minh bạch.",
+"Assisted reproduction|Sinh sản hỗ trợ|health|Các kỹ thuật như thụ tinh trong ống nghiệm.|Mang lại cơ hội làm cha mẹ, kèm câu hỏi đạo đức.",
+"Euthanasia|An tử|soc|Chấm dứt sự sống theo yêu cầu để giảm đau đớn.|Là tranh luận đạo đức và pháp lý ở nhiều nước.",
+"Palliative care|Chăm sóc giảm nhẹ|health|Chăm sóc giảm đau và cải thiện chất lượng sống khi bệnh nặng.|Quan trọng cho người bệnh giai đoạn cuối.",
+"Aging in place|Sống tại nhà khi già|soc|Người cao tuổi sống trong nhà riêng với hỗ trợ phù hợp.|Được ưa chuộng hơn viện dưỡng lão.",
+"Long-term care|Chăm sóc dài hạn|health|Chăm sóc liên tục cho người không tự sinh hoạt được.|Chi phí lớn và ngày càng cần thiết.",
+"Caregiver|Người chăm sóc|soc|Người chăm sóc thường xuyên người thân bệnh hoặc già yếu.|Thường không được công nhận và hỗ trợ đầy đủ.",
+"Dementia|Sa sút trí tuệ|health|Suy giảm trí nhớ và chức năng nhận thức dần dần.|Ngày càng phổ biến khi dân số già.",
+"Alzheimer's disease|Bệnh Alzheimer|health|Dạng sa sút trí tuệ phổ biến nhất.|Còn nhiều nghiên cứu để tìm phương pháp điều trị.",
+"Autism spectrum|Rối loạn phổ tự kỷ|health|Nhóm rối loạn phát triển thần kinh ảnh hưởng giao tiếp và hành vi.|Hiểu và hỗ trợ để người tự kỷ hòa nhập.",
+"ADHD|Rối loạn tăng động giảm chú ý|health|Rối loạn thần kinh ảnh hưởng đến tập trung và kiểm soát hành vi.|Thường bị nhầm với lười hoặc thiếu kỷ luật.",
+"Neurodiversity|Đa dạng thần kinh|soc|Ý tưởng coi khác biệt thần kinh là một phần đa dạng con người.|Thay đổi cách nhìn về giáo dục và việc làm.",
+"Inclusive education|Giáo dục hòa nhập|soc|Học sinh có nhu cầu khác nhau cùng học trong một lớp.|Tạo cơ hội học tập công bằng.",
+"Early childhood education|Giáo dục mầm non|soc|Giáo dục trẻ dưới 6 tuổi để phát triển toàn diện.|Giai đoạn có tác động lớn đến tương lai.",
+"Dropout|Bỏ học|soc|Rời trường trước khi hoàn thành chương trình.|Ảnh hưởng đến thu nhập và cơ hội lâu dài.",
+"Literacy rate|Tỷ lệ biết chữ|soc|Tỷ lệ người biết đọc và viết.|Chỉ số nền tảng của phát triển.",
+"Curriculum|Chương trình học|soc|Nội dung và mục tiêu giáo dục được quy định.|Quyết định kỹ năng học sinh có được.",
+"Competency-based education|Giáo dục theo năng lực|soc|Đánh giá dựa trên năng lực thực tế thay vì số giờ học.|Gần với nhu cầu công việc.",
+"Standardized test|Kỳ thi chuẩn hóa|soc|Bài thi giống nhau cho mọi thí sinh để so sánh.|Có tranh luận về giới hạn khi đánh giá năng lực.",
+"Scholarship|Học bổng|soc|Tài trợ học tập không cần hoàn trả.|Mở cơ hội cho người có hoàn cảnh khó.",
+"Brain drain|Chảy máu chất xám|soc|Người có trình độ cao rời nước để làm việc ở nơi khác.|Làm yếu nguồn nhân lực của quê hương.",
+"Talent|Nhân tài|econ|Người có năng lực nổi bật trong một lĩnh vực.|Cạnh tranh nhân tài là yếu tố lớn của đổi mới.",
+"Recruitment|Tuyển dụng|econ|Quá trình tìm và chọn người phù hợp cho công việc.|Ảnh hưởng đến chất lượng đội ngũ.",
+"Headhunting|Săn đầu người|econ|Tìm và tiếp cận người có năng lực để mời làm việc.|Dùng cho vị trí cấp cao.",
+"Onboarding|Đón nhận nhân viên mới|econ|Quá trình giúp nhân viên mới hòa nhập công việc.|Ảnh hưởng đến việc giữ người.",
+"Turnover rate|Tỷ lệ nghỉ việc|econ|Tỷ lệ nhân viên rời công ty trong một khoảng thời gian.|Chi phí cao khi phải tuyển và đào tạo lại.",
+"Performance review|Đánh giá hiệu suất|econ|Đánh giá định kỳ kết quả và năng lực nhân viên.|Căn cứ cho lương thưởng và phát triển.",
+"Key performance indicator (KPI)|Chỉ số hiệu suất chính|econ|Chỉ số đo mức độ đạt mục tiêu quan trọng.|Giúp theo dõi tiến độ rõ ràng.",
+"OKR|Mục tiêu và kết quả chính|econ|Phương pháp đặt mục tiêu lớn và các kết quả đo được.|Được nhiều công ty công nghệ áp dụng.",
+"Agile|Phát triển linh hoạt|tech|Phương pháp làm việc theo chu kỳ ngắn, phản hồi nhanh.|Phổ biến trong phát triển phần mềm.",
+"Scrum|Scrum|tech|Khung làm việc Agile với các sprint và vai trò rõ ràng.|Giúp đội nhóm giao sản phẩm đều đặn.",
+"Design thinking|Tư duy thiết kế|life|Phương pháp giải quyết vấn đề lấy con người làm trung tâm.|Dùng để đổi mới sản phẩm và dịch vụ.",
+"Prototype|Nguyên mẫu|tech|Phiên bản thử nghiệm để kiểm tra ý tưởng trước khi làm đầy đủ.|Giảm rủi ro khi phát triển sản phẩm.",
+"User experience (UX)|Trải nghiệm người dùng|tech|Cảm nhận khi người dùng tương tác với sản phẩm.|Quyết định người dùng có quay lại không.",
+"User interface (UI)|Giao diện người dùng|tech|Phần người dùng nhìn thấy và thao tác trên sản phẩm.|Là cầu nối giữa người và công nghệ.",
+"A/B testing|Kiểm thử A/B|tech|So sánh hai phiên bản để xem phiên bản nào hiệu quả hơn.|Giúp quyết định dựa trên dữ liệu.",
+"Metrics|Chỉ số đo lường|econ|Con số dùng để theo dõi kết quả hoạt động.|Chọn sai chỉ số dễ dẫn đến quyết định sai.",
+"Data visualization|Trực quan hóa dữ liệu|tech|Thể hiện dữ liệu bằng biểu đồ và hình ảnh.|Giúp người không chuyên hiểu nhanh.",
+"Statistics|Thống kê|sci|Khoa học thu thập, phân tích và diễn giải dữ liệu.|Nền để đánh giá bằng chứng.",
+"Correlation|Tương quan|sci|Hai đại lượng biến đổi cùng nhau, không nhất thiết có nhân quả.|Dễ bị hiểu nhầm trong tin tức.",
+"Causation|Quan hệ nhân quả|sci|Một yếu tố trực tiếp gây ra sự thay đổi của yếu tố khác.|Phân biệt với tương quan là kỹ năng then chốt.",
+"Sample size|Cỡ mẫu|sci|Số người hoặc đối tượng được khảo sát.|Cỡ mẫu nhỏ dễ cho kết luận không đáng tin.",
+"Margin of error|Sai số biên|sci|Khoảng chênh lệch có thể có giữa khảo sát và thực tế.|Cần xem khi đọc kết quả thăm dò.",
+"Survey bias|Thiên lệch khảo sát|sci|Kết quả sai vì cách chọn mẫu hoặc đặt câu hỏi.|Ảnh hưởng đến kết luận nghiên cứu.",
+"Peer review|Bình duyệt|sci|Chuyên gia khác đánh giá trước khi nghiên cứu được công bố.|Giữ chất lượng khoa học.",
+"Replication crisis|Khủng hoảng tái lập|sci|Nhiều nghiên cứu không cho kết quả giống khi làm lại.|Đặt câu hỏi về độ tin cậy của khoa học.",
+"Scientific method|Phương pháp khoa học|sci|Quy trình đặt giả thuyết, thử nghiệm và kiểm chứng.|Nền tảng để tách bằng chứng khỏi niềm tin.",
+"Hypothesis|Giả thuyết|sci|Dự đoán có thể kiểm chứng về quan hệ giữa các yếu tố.|Điểm bắt đầu của nghiên cứu.",
+"Pseudoscience|Giả khoa học|sci|Tuyên bố trông như khoa học nhưng không theo phương pháp khoa học.|Dễ lừa người tìm giải pháp nhanh.",
+"Conspiracy theory|Thuyết âm mưu|cult|Giải thích sự kiện bằng âm mưu bí mật thay vì nguyên nhân đã kiểm chứng.|Lan truyền nhanh và gây hại khi ảnh hưởng quyết định.",
+"Cognitive dissonance|Bất hòa nhận thức|life|Khó chịu khi niềm tin mâu thuẫn với hành động hoặc bằng chứng.|Giải thích vì sao người ta khó đổi quan điểm.",
+"Empathy|Đồng cảm|life|Khả năng hiểu và chia sẻ cảm xúc của người khác.|Nền tảng của giao tiếp và hòa giải.",
+"Active listening|Lắng nghe chủ động|life|Lắng nghe để hiểu đầy đủ trước khi phản hồi.|Cải thiện quan hệ và làm việc nhóm.",
+"Nonviolent communication|Giao tiếp bất bạo động|life|Mô hình giao tiếp tập trung vào cảm xúc, nhu cầu và yêu cầu rõ ràng.|Giảm xung đột trong gia đình và nơi làm việc.",
+"Negotiation|Đàm phán|life|Thương lượng để đạt thỏa thuận hai bên đều chấp nhận.|Kỹ năng quan trọng trong công việc và đời sống.",
+"Conflict resolution|Giải quyết xung đột|life|Cách tháo gỡ mâu thuẫn để đạt kết quả chấp nhận được.|Giữ quan hệ và tổ chức ổn định.",
+"Public speaking|Nói trước đám đông|life|Trình bày ý tưởng rõ ràng trước nhiều người.|Kỹ năng then chốt trong lãnh đạo.",
+"Storyline|Mạch câu chuyện|cult|Cấu trúc câu chuyện giúp thông điệp dễ nhớ.|Giúp trình bày và thuyết phục.",
+"Leadership|Lãnh đạo|life|Năng lực dẫn dắt và truyền cảm hứng để đạt mục tiêu chung.|Quyết định hiệu quả tổ chức.",
+"Servant leadership|Lãnh đạo phục vụ|life|Lãnh đạo đặt nhu cầu của đội nhóm lên trước.|Tăng gắn kết và trách nhiệm.",
+"Ethics|Đạo đức|soc|Hệ thống nguyên tắc phân biệt đúng sai trong hành vi.|Nền của quyết định trong kinh doanh, khoa học và công nghệ.",
+"Corporate social responsibility (CSR)|Trách nhiệm xã hội doanh nghiệp|econ|Doanh nghiệp tự nguyện đóng góp cho xã hội và môi trường.|Ảnh hưởng đến uy tín và quan hệ cộng đồng.",
+"Stakeholder|Bên liên quan|econ|Người hoặc nhóm bị ảnh hưởng hoặc có ảnh hưởng đến doanh nghiệp.|Cần cân nhắc khi ra quyết định.",
+"Whistleblowing policy|Chính sách tố giác|econ|Quy định cho phép nhân viên báo cáo sai phạm an toàn.|Giúp phát hiện sớm rủi ro.",
+"Compliance|Tuân thủ|econ|Làm đúng luật, quy định và chuẩn mực nội bộ.|Tránh rủi ro pháp lý và phạt.",
+"Regulation|Quy định|soc|Luật hoặc văn bản điều chỉnh hoạt động của thị trường và xã hội.|Đặt ranh giới để bảo vệ người dân.",
+"Deregulation|Gỡ bỏ quy định|econ|Giảm bớt quy định để tăng cạnh tranh.|Tranh luận giữa tự do và bảo vệ.",
+"Privatization|Tư nhân hóa|econ|Chuyển doanh nghiệp hoặc dịch vụ công sang tư nhân.|Có thể tăng hiệu quả nhưng ảnh hưởng đến giá và công bằng.",
+"Public-private partnership (PPP)|Hợp tác công tư|econ|Nhà nước và tư nhân cùng đầu tư và vận hành dự án công.|Huy động vốn cho hạ tầng.",
+"Infrastructure|Hạ tầng|econ|Đường sá, điện, nước, internet và các công trình nền tảng.|Nền cho sản xuất và đời sống.",
+"Global warming potential|Tiềm năng nóng lên toàn cầu|sci|Chỉ số so sánh mức ảnh hưởng nhiệt của các khí nhà kính.|Dùng để tính phát thải tương đương CO₂.",
+"Ozone layer|Tầng ozone|sci|Lớp khí trong tầng bình lưu chặn tia cực tím có hại.|Được bảo vệ nhờ hạn chế chất phá hủy ozone.",
+"Global commons|Tài sản chung toàn cầu|soc|Tài nguyên không thuộc riêng quốc gia nào, như đại dương, khí quyển.|Đòi hỏi hợp tác quốc tế để bảo vệ."
+  ];
+
+  var TERMS = RAW.map(function(line, i){
+    var p = line.split("|");
+    return {rank:i+1, en:p[0], vi:p[1], f:p[2], m:p[3], w:p[4]};
+  });
+
+  var state = {top:500, page:1, sort:"rank"};
+  var $ = function(s){ return document.querySelector(s); };
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  function deck(){
+    var list = TERMS.filter(function(t){ return t.rank <= state.top; });
+    if(state.sort === "az"){
+      list = list.slice().sort(function(a,b){ return a.en.localeCompare(b.en, "en", {sensitivity:"base"}); });
+    }
+    return list;
+  }
+
+  function renderCards(){
+    var list = deck();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if(state.page > pages) state.page = pages;
+    var start = (state.page-1)*PAGE;
+    var slice = list.slice(start, start+PAGE);
+    if(!slice.length){ $("#grid").innerHTML = '<div class="empty">Không có thuật ngữ nào.</div>'; }
+    else {
+      $("#grid").innerHTML = slice.map(function(t){
+        return '<div class="fc" role="button" tabindex="0" aria-label="Lật thẻ: '+esc(t.en)+'">'+
+          '<div class="fc-inner">'+
+            '<div class="face front">'+
+              '<div class="main">'+
+                '<div class="top"><span class="rank">#'+t.rank+'</span><span class="tag">'+FIELDS[t.f]+'</span></div>'+
+                '<h3 class="en">'+esc(t.en)+'</h3>'+
+                '<div class="vi">'+esc(t.vi)+'</div>'+
+              '</div>'+
+              '<p class="meaning">'+esc(t.m)+'</p>'+
+            '</div>'+
+            '<div class="face back">'+
+              '<div class="main"><h3>'+esc(t.en)+'</h3><div class="vi">'+esc(t.vi)+'</div></div>'+
+              '<div class="why"><div class="lbl">Vì sao quan trọng</div><p>'+esc(t.w)+'</p></div>'+
+            '</div>'+
+          '</div></div>';
+      }).join("");
+    }
+    renderPager(list.length, pages);
+    $("#stats").innerHTML = 'Hiển thị <b>'+(list.length?start+1:0)+'–'+Math.min(start+PAGE,list.length)+'</b> / <b>'+list.length+'</b> thuật ngữ';
+  }
+
+  function renderPager(total, pages){
+    var nav = $("#pager");
+    if(pages <= 1){ nav.innerHTML = ""; return; }
+    var h = '<button class="pg" data-go="prev" '+(state.page<=1?'disabled':'')+' aria-label="Trang trước">‹</button>';
+    var nums = [];
+    for(var p=1;p<=pages;p++){
+      if(p===1 || p===pages || Math.abs(p-state.page)<=1) nums.push(p);
+      else if(nums[nums.length-1] !== "…") nums.push("…");
+    }
+    nums.forEach(function(p){
+      if(p === "…") h += '<span class="pginfo" style="width:auto;padding:0 4px">…</span>';
+      else h += '<button class="pg" data-page="'+p+'" '+(p===state.page?'aria-current="page"':'')+'>'+p+'</button>';
+    });
+    h += '<button class="pg" data-go="next" '+(state.page>=pages?'disabled':'')+' aria-label="Trang sau">›</button>';
+    nav.innerHTML = h;
+  }
+
+  function setTop(v){
+    state.top = v; state.page = 1;
+    document.querySelectorAll("[data-top]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(+b.getAttribute("data-top") === v));
+    });
+    renderCards();
+  }
+
+  document.querySelectorAll("[data-top]").forEach(function(b){
+    b.addEventListener("click", function(){ setTop(+b.getAttribute("data-top")); });
+  });
+
+  function setSort(v){
+    state.sort = v; state.page = 1;
+    document.querySelectorAll("[data-sort]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-sort") === v));
+    });
+    renderCards();
+  }
+  document.querySelectorAll("[data-sort]").forEach(function(b){
+    b.addEventListener("click", function(){ setSort(b.getAttribute("data-sort")); });
+  });
+
+  $("#pager").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b || b.disabled) return;
+    var pages = Math.ceil(deck().length / PAGE);
+    if(b.hasAttribute("data-page")) state.page = +b.getAttribute("data-page");
+    else if(b.getAttribute("data-go")==="prev") state.page = Math.max(1, state.page-1);
+    else if(b.getAttribute("data-go")==="next") state.page = Math.min(pages, state.page+1);
+    renderCards();
+    window.scrollTo({top: $("#grid").getBoundingClientRect().top + window.scrollY - 12, behavior:"smooth"});
+  });
+
+  $("#grid").addEventListener("click", function(e){
+    var c = e.target.closest(".fc"); if(c) c.classList.toggle("flipped");
+  });
+  $("#grid").addEventListener("keydown", function(e){
+    if(e.key!=="Enter" && e.key!==" ") return;
+    var c = e.target.closest(".fc"); if(!c) return;
+    e.preventDefault(); c.classList.toggle("flipped");
+  });
+
+  setTop(500);
+})();
+</script>
+</body>
+</html>
