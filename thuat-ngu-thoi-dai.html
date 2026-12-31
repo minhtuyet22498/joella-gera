@@ -86,11 +86,11 @@
   <section class="panel" aria-label="Phạm vi">
     <div class="chips" role="group" aria-label="Phạm vi xếp hạng">
       <span class="label">Phạm vi</span>
-      <button class="chip" data-top="10" aria-pressed="false">Top 10</button>
+      <button class="chip" data-top="10" aria-pressed="true">Top 10</button>
       <button class="chip" data-top="30" aria-pressed="false">Top 30</button>
       <button class="chip" data-top="50" aria-pressed="false">Top 50</button>
       <button class="chip" data-top="100" aria-pressed="false">Top 100</button>
-      <button class="chip" data-top="500" aria-pressed="true">Top 500</button>
+      <button class="chip" data-top="500" aria-pressed="false">Top 500</button>
     </div>
     <div class="chips" role="group" aria-label="Sắp xếp">
       <span class="label">Sắp xếp</span>
@@ -729,7 +729,7 @@
     e.preventDefault(); c.classList.toggle("flipped");
   });
 
-  setTop(500);
+  setTop(10);
 })();
 </script>
 </body>
