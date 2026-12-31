@@ -397,7 +397,7 @@ function renderSong(song, label){
   songTitle.textContent = song.title;
   songArtist.textContent = song.artist;
   songGenre.textContent = song.genre;
-  youtubeLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist);
+  youtubeLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist + (lyricMode ? ' lyric' : ''));
   lyricLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist + ' lyrics');
   songExtra.innerHTML = '';
   if(lyricMode){
