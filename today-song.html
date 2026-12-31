@@ -133,6 +133,23 @@
   .tag-season{background:var(--butter-deep);color:var(--ink)}
   .tag-notenglish{background:var(--rose-deep)}
 
+  .list-box{margin-top:18px}
+  .list-box[hidden]{display:none}
+  .list-head{font-size:13px;font-weight:700;color:var(--ink-soft);margin:0 0 10px;text-align:center}
+  .row-item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
+  .row-main{flex:1;min-width:0;text-align:left;background:transparent;color:var(--ink);box-shadow:none;padding:0;border-radius:0;display:flex;gap:10px;align-items:center;font-size:14px}
+  .row-main:hover{transform:none;background:transparent}
+  .row-main.current .rt b{color:var(--lilac-deep)}
+  .rk{font-weight:800;color:var(--lilac-deep);min-width:38px;font-size:13px}
+  .rt{min-width:0}
+  .rt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rt small{display:block;color:var(--ink-soft);font-size:12px;font-weight:600}
+  .row-yt{font-size:12px;font-weight:700;color:#fff;background:var(--sage-deep);padding:7px 10px;border-radius:10px;text-decoration:none;white-space:nowrap}
+  .list-pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:14px 0 0}
+  .list-pager button{padding:8px 12px;font-size:13px;min-height:40px;box-shadow:none}
+  .list-pager button[disabled]{opacity:.4;cursor:not-allowed}
+  .list-pager span{font-size:13px;color:var(--ink-soft);font-weight:600}
+
   @media (max-width:400px){
     h1{font-size:26px;}
   }
@@ -194,6 +211,12 @@
       <button class="secondary" id="todayBtn">📅 Về bài hôm nay</button>
     </div>
     <div class="used-hint" id="usedHint"></div>
+  </div>
+
+  <div class="list-box" id="listBox" hidden>
+    <div class="list-head" id="listHead"></div>
+    <div id="songList"></div>
+    <div class="list-pager" id="listPager"></div>
   </div>
 
 </div>
@@ -397,6 +420,7 @@ function renderSong(song, label){
 
   idlePanel.style.display = 'none';
   songCard.style.display = 'block';
+  renderLyricList();
 }
 
 function showToday(){
@@ -427,9 +451,70 @@ function renderTopChips(){
   topHint.textContent = 'Hiện có '+avail+' bài tiếng Anh' + (avail < 100 ? '. Top lớn hơn chưa mở.' : '.');
 }
 
+/* ---------- DANH SÁCH TOP N (chế độ Lyric) ---------- */
+const LIST_PAGE = 10;
+let listPage = 1;
+const listBox = document.getElementById('listBox');
+const listHead = document.getElementById('listHead');
+const songList = document.getElementById('songList');
+const listPager = document.getElementById('listPager');
+
+function escHtml(t){
+  return String(t).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+
+function lyricSearchUrl(song){
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist + ' lyric');
+}
+
+function renderLyricList(){
+  if(!lyricMode){ listBox.hidden = true; return; }
+  listBox.hidden = false;
+  const pool = currentPool();
+  const pages = Math.max(1, Math.ceil(pool.length / LIST_PAGE));
+  if(listPage > pages) listPage = pages;
+  const start = (listPage - 1) * LIST_PAGE;
+  const slice = pool.slice(start, start + LIST_PAGE);
+  listHead.textContent = 'Top ' + pool.length + ' bài · trang ' + listPage + ' / ' + pages;
+  songList.innerHTML = slice.map(function(s, i){
+    const idx = start + i;
+    const cur = songTitle.textContent === s.title && songArtist.textContent === s.artist;
+    return '<div class="row-item">' +
+      '<button class="row-main' + (cur ? ' current' : '') + '" type="button" data-idx="' + idx + '">' +
+        '<span class="rk">#' + (idx + 1) + '</span>' +
+        '<span class="rt"><b>' + escHtml(s.title) + '</b><small>' + escHtml(s.artist) + ' · ' + escHtml(s.genre) + '</small></span>' +
+      '</button>' +
+      '<a class="row-yt" href="' + escHtml(lyricSearchUrl(s)) + '" target="_blank" rel="noopener">▶ Lyric</a>' +
+    '</div>';
+  }).join('');
+  listPager.innerHTML = pages <= 1 ? '' :
+    '<button class="secondary" type="button" data-page="prev"' + (listPage <= 1 ? ' disabled' : '') + '>‹ Trước</button>' +
+    '<span>' + listPage + ' / ' + pages + '</span>' +
+    '<button class="secondary" type="button" data-page="next"' + (listPage >= pages ? ' disabled' : '') + '>Sau ›</button>';
+}
+
+songList.addEventListener('click', function(e){
+  const b = e.target.closest('.row-main'); if(!b) return;
+  const pool = currentPool();
+  const idx = +b.getAttribute('data-idx');
+  renderSong(pool[idx], 'Danh sách · #' + (idx + 1));
+});
+
+listPager.addEventListener('click', function(e){
+  const b = e.target.closest('button'); if(!b || b.disabled) return;
+  const pages = Math.max(1, Math.ceil(currentPool().length / LIST_PAGE));
+  const p = b.getAttribute('data-page');
+  if(p === 'prev') listPage = Math.max(1, listPage - 1);
+  if(p === 'next') listPage = Math.min(pages, listPage + 1);
+  renderLyricList();
+});
+
 function setMode(lyric){
   lyricMode = lyric;
   if(lyric) topN = 10;
+  listPage = 1;
   shuffleBag = [];
   modeBtns.forEach(function(b){
     b.setAttribute('aria-pressed', String((b.getAttribute('data-mode') === 'lyric') === lyric));
@@ -449,6 +534,7 @@ topChips.forEach(function(b){
   b.addEventListener('click', function(){
     if(b.disabled || !lyricMode) return;
     topN = +b.getAttribute('data-top');
+    listPage = 1;
     shuffleBag = [];
     renderTopChips();
     showToday();
