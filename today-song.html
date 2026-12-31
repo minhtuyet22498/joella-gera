@@ -440,6 +440,7 @@ function renderTopChips(){
 
 function setMode(lyric){
   lyricMode = lyric;
+  if(lyric) topN = 10;
   shuffleBag = [];
   modeBtns.forEach(function(b){
     b.setAttribute('aria-pressed', String((b.getAttribute('data-mode') === 'lyric') === lyric));
@@ -457,7 +458,7 @@ modeBtns.forEach(function(b){
 });
 topChips.forEach(function(b){
   b.addEventListener('click', function(){
-    if(b.disabled) return;
+    if(b.disabled || !lyricMode) return;
     topN = +b.getAttribute('data-top');
     shuffleBag = [];
     renderTopChips();
