@@ -116,6 +116,23 @@
 
   .used-hint{text-align:center; font-size:12px; color:var(--ink-soft); margin-top:16px;}
 
+  .mode-switch{display:flex;background:var(--surface);border-radius:16px;padding:4px;gap:4px;box-shadow:var(--shadow-sm);margin:0 auto 18px;max-width:360px}
+  .mode-switch button{flex:1;background:transparent;color:var(--ink-soft);box-shadow:none;border-radius:12px;padding:10px 8px;font-size:14px;min-height:44px}
+  .mode-switch button:hover{transform:none;background:transparent}
+  .mode-switch button[aria-pressed="true"]{background:var(--lilac);color:#fff}
+  .mode-switch button[aria-pressed="true"]:hover{background:var(--lilac-deep)}
+  .top-box{background:var(--surface);border-radius:18px;padding:12px;margin:0 0 16px;box-shadow:var(--shadow-sm)}
+  .top-box[hidden]{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;min-width:56px;font-size:14px}
+  .chip:hover{transform:none;background:#fff}
+  .chip[aria-pressed="true"]{background:var(--lilac-deep);border-color:var(--lilac-deep);color:#fff}
+  .chip:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+  .top-hint{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:8px}
+  .tag-extra{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;margin:0 6px 22px 0;color:#fff}
+  .tag-season{background:var(--butter-deep);color:var(--ink)}
+  .tag-notenglish{background:var(--rose-deep)}
+
   @media (max-width:400px){
     h1{font-size:26px;}
   }
@@ -132,6 +149,22 @@
     <p class="sub">Bấm nút để xem bài hát hôm nay là gì — hoặc gen bài khác nếu muốn nghe thứ mới.</p>
   </header>
 
+  <div class="mode-switch" role="group" aria-label="Chế độ">
+    <button type="button" data-mode="today" aria-pressed="true">Nhạc hôm nay</button>
+    <button type="button" data-mode="lyric" aria-pressed="false">Lyric songs</button>
+  </div>
+
+  <div class="top-box" id="topBox" hidden>
+    <div class="chips" role="group" aria-label="Số bài">
+      <button class="chip" type="button" data-top="10" aria-pressed="true">Top 10</button>
+      <button class="chip" type="button" data-top="20" aria-pressed="false">Top 20</button>
+      <button class="chip" type="button" data-top="30" aria-pressed="false">Top 30</button>
+      <button class="chip" type="button" data-top="50" aria-pressed="false">Top 50</button>
+      <button class="chip" type="button" data-top="100" aria-pressed="false">Top 100</button>
+    </div>
+    <div class="top-hint" id="topHint"></div>
+  </div>
+
   <div class="idle-panel" id="idlePanel">
     <div class="idle-emoji">🎵</div>
     <div class="idle-text">Bảng xếp hạng Spotify thật, 4 nhóm: Mỹ, Anh, Việt Nam, Trung. Bấm để tìm trên YouTube.</div>
@@ -145,9 +178,13 @@
       <div class="song-title" id="songTitle">—</div>
       <div class="song-artist" id="songArtist">—</div>
       <div><span class="genre-tag" id="songGenre">—</span></div>
+      <div id="songExtra"></div>
       <div class="song-actions">
         <a id="youtubeLink" href="#" target="_blank" rel="noopener">
           <button class="link-btn" type="button">▶ Nghe trên YouTube</button>
+        </a>
+        <a id="lyricLink" href="#" target="_blank" rel="noopener">
+          <button class="secondary" type="button">📝 Xem lời (tìm trên YouTube)</button>
         </a>
       </div>
     </div>
@@ -285,9 +322,30 @@ const SONGS = [
   {"title":"雨愛","artist":"Rainie Yang","genre":"Trung · Spotify top Đài Loan"}
 ];
   
+/* ---------- LYRIC MODE ---------- */
+const TOP_OPTIONS = [10, 20, 30, 50, 100];
+const SEASON_TITLES = new Set(["Last Christmas", "Rockin' Around The Christmas Tree", "Jingle Bell Rock", "All I Want for Christmas Is You", "Snowman", "Fairytale of New York", "Underneath the Tree", "Santa Tell Me"]);
+const NOT_ENGLISH_TITLES = new Set(["BbY WOW"]);
+
+function englishSongs(){
+  const seen = new Set();
+  const out = [];
+  SONGS.forEach(function(s){
+    if(!/^(Mỹ|Anh)/.test(s.genre)) return;
+    const k = (s.title + '|' + s.artist).toLowerCase();
+    if(seen.has(k)) return;
+    seen.add(k);
+    out.push(s);
+  });
+  return out;
+}
+const ENGLISH = englishSongs();
+
 /* ---------- STATE ---------- */
 let shuffleBag = [];
 let mode = 'today';
+let lyricMode = false;
+let topN = 10;
 
 /* ---------- DOM ---------- */
 const idlePanel = document.getElementById('idlePanel');
@@ -299,8 +357,14 @@ const dateTag = document.getElementById('dateTag');
 const songTitle = document.getElementById('songTitle');
 const songArtist = document.getElementById('songArtist');
 const songGenre = document.getElementById('songGenre');
+const songExtra = document.getElementById('songExtra');
 const youtubeLink = document.getElementById('youtubeLink');
+const lyricLink = document.getElementById('lyricLink');
 const usedHint = document.getElementById('usedHint');
+const modeBtns = document.querySelectorAll('.mode-switch button');
+const topBox = document.getElementById('topBox');
+const topHint = document.getElementById('topHint');
+const topChips = document.querySelectorAll('.chip');
 
 function shuffle(arr){
   const a = arr.slice();
@@ -311,13 +375,14 @@ function shuffle(arr){
   return a;
 }
 
-function resetShuffleBag(){
-  shuffleBag = shuffle(SONGS.map((_,i)=>i));
+function currentPool(){
+  if(!lyricMode) return SONGS;
+  return ENGLISH.slice(0, Math.min(topN, ENGLISH.length));
 }
 
-function todaysIndex(){
+function todaysIndex(len){
   const daysSinceEpoch = Math.floor(Date.now() / 86400000);
-  return daysSinceEpoch % SONGS.length;
+  return daysSinceEpoch % len;
 }
 
 function formatDate(){
@@ -328,12 +393,17 @@ function formatDate(){
   return dd+'/'+mm+'/'+yyyy;
 }
 
-function renderSong(index, label){
-  const song = SONGS[index];
+function renderSong(song, label){
   songTitle.textContent = song.title;
   songArtist.textContent = song.artist;
   songGenre.textContent = song.genre;
   youtubeLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist);
+  lyricLink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist + ' lyrics');
+  songExtra.innerHTML = '';
+  if(lyricMode){
+    if(SEASON_TITLES.has(song.title)) songExtra.insertAdjacentHTML('beforeend', '<span class="tag-extra tag-season">Mùa lễ</span>');
+    if(NOT_ENGLISH_TITLES.has(song.title)) songExtra.insertAdjacentHTML('beforeend', '<span class="tag-extra tag-notenglish">Không phải tiếng Anh</span>');
+  }
   dateTag.textContent = label;
 
   idlePanel.style.display = 'none';
@@ -342,23 +412,60 @@ function renderSong(index, label){
 
 function showToday(){
   mode = 'today';
-  renderSong(todaysIndex(), 'Hôm nay · '+formatDate());
+  const pool = currentPool();
+  renderSong(pool[todaysIndex(pool.length)], 'Hôm nay · '+formatDate());
   usedHint.textContent = '';
 }
 
 function showNextShuffle(){
   mode = 'shuffle';
+  const pool = currentPool();
   if(shuffleBag.length === 0){
-    resetShuffleBag();
+    shuffleBag = shuffle(pool.map(function(_, i){ return i; }));
   }
   const idx = shuffleBag.pop();
-  renderSong(idx, 'Random');
-  usedHint.textContent = 'Còn '+shuffleBag.length+' / '+SONGS.length+' bài chưa lặp trong vòng random này.';
+  renderSong(pool[idx], 'Random');
+  usedHint.textContent = 'Còn '+shuffleBag.length+' / '+pool.length+' bài chưa lặp trong vòng random này.';
+}
+
+function renderTopChips(){
+  const avail = ENGLISH.length;
+  topChips.forEach(function(b){
+    const n = +b.getAttribute('data-top');
+    b.disabled = n > avail;
+    b.setAttribute('aria-pressed', String(n === topN));
+  });
+  topHint.textContent = 'Hiện có '+avail+' bài tiếng Anh' + (avail < 100 ? '. Top lớn hơn chưa mở.' : '.');
+}
+
+function setMode(lyric){
+  lyricMode = lyric;
+  shuffleBag = [];
+  modeBtns.forEach(function(b){
+    b.setAttribute('aria-pressed', String((b.getAttribute('data-mode') === 'lyric') === lyric));
+  });
+  topBox.hidden = !lyric;
+  renderTopChips();
+  showToday();
 }
 
 mainBtn.addEventListener('click', showToday);
 todayBtn.addEventListener('click', showToday);
 shuffleBtn.addEventListener('click', showNextShuffle);
+modeBtns.forEach(function(b){
+  b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode') === 'lyric'); });
+});
+topChips.forEach(function(b){
+  b.addEventListener('click', function(){
+    if(b.disabled) return;
+    topN = +b.getAttribute('data-top');
+    shuffleBag = [];
+    renderTopChips();
+    showToday();
+    usedHint.textContent = 'Còn '+topN+' / '+topN+' bài chưa lặp trong vòng random này.';
+  });
+});
+renderTopChips();
 </script>
 <a class="jl-back" href="index.html" hidden>‹ Trang chính</a>
 <style>.jl-back{position:fixed;right:14px;bottom:14px;z-index:1000;background:#FFFFFF;border:1px solid #E3DFD6;border-radius:999px;padding:4px 10px;font:700 12px/1.4 "Nunito",system-ui,sans-serif;color:#B4530F;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}.jl-back[hidden]{display:none}</style>
