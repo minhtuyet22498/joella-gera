@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype — Today's Song · Lyric songs (dữ liệu mẫu)</title>
+<style>
+  :root{--lilac:#B4A7E0;--lilac-deep:#9689CB;--surface:#fff;--surface-soft:#F6F3FC;--ink:#4A4458;--ink-soft:#938DA3;--line:#EAE5F5;--sky-deep:#8FB8CE;--rose-deep:#DC8A9A;--shadow:0 10px 28px rgba(74,68,88,.10);--shadow-sm:0 6px 16px rgba(74,68,88,.08)}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px 48px;background:#F4F3F0;color:var(--ink);font-family:'Nunito',sans-serif;display:flex;justify-content:center}
+  .wrap{max-width:480px;width:100%}
+  .note{font-size:12px;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin-bottom:18px}
+  h1{font-size:30px;margin:0 0 6px;text-align:center}
+  h1 .hl{color:var(--rose-deep)}
+  .sub{text-align:center;color:var(--ink-soft);font-size:14px;margin:0 0 18px}
+  .screen-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--lilac-deep);margin:28px 0 8px}
+  .panel{background:var(--surface);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+  .switch{display:flex;background:var(--surface-soft);border-radius:14px;padding:4px;gap:4px;border:1.5px solid var(--line)}
+  .switch button{flex:1;border:none;background:transparent;border-radius:10px;padding:10px 8px;font:700 14px 'Nunito',sans-serif;color:var(--ink-soft);cursor:pointer;min-height:44px}
+  .switch button[aria-pressed="true"]{background:var(--lilac);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .chip{min-height:44px;min-width:56px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px 'Nunito',sans-serif;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--lilac-deep);border-color:var(--lilac-deep);color:#fff}
+  .chip[disabled]{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+  .count-hint{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0}
+  .song-title{font:700 22px 'Nunito',sans-serif;margin:14px 0 4px}
+  .song-artist{font-size:14.5px;color:var(--ink-soft);font-weight:600;margin-bottom:10px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;color:#fff;margin:0 4px 6px 0}
+  .tag.genre{background:var(--sky-deep)}
+  .tag.season{background:#F3CE87;color:#4A4458}
+  .tag.notenglish{background:var(--rose-deep)}
+  .btns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .btn{min-height:48px;border-radius:14px;border:none;font:700 15px 'Nunito',sans-serif;cursor:pointer;background:#9FC6A6;color:#fff}
+  .btn.alt{background:var(--surface-soft);color:var(--ink);border:1.5px solid var(--line)}
+  .row{display:flex;gap:10px;margin-top:14px}
+  .row .btn{flex:1;font-size:14px;background:var(--surface-soft);color:var(--ink);border:1.5px solid var(--line)}
+  .empty{text-align:center;color:var(--ink-soft);padding:30px 10px;font-size:14px}
+  .hint{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:12px}
+  .mock-note{font-size:12px;color:var(--ink-soft);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note">Prototype giao diện (dữ liệu mẫu). Tên bài và nghệ sĩ lấy từ danh sách hiện có trong trang, không phải bảng xếp hạng cập nhật. Không có lời bài hát trong prototype.</div>
+  <h1>Today's <span class="hl">Song</span></h1>
+  <p class="sub">Chọn chế độ, rồi bấm để xem bài hôm nay hoặc gen bài khác.</p>
+
+  <div class="screen-label">Màn 1 — Chế độ mặc định (không đổi so với hiện tại)</div>
+  <div class="panel">
+    <div class="switch" role="group" aria-label="Chế độ">
+      <button aria-pressed="true">Nhạc hôm nay</button>
+      <button aria-pressed="false">Lyric songs</button>
+    </div>
+    <div class="empty" style="padding-top:22px">Bảng xếp hạng Spotify, 4 nhóm. Bấm để xem bài hôm nay.</div>
+    <div class="btns"><button class="btn">Nhạc hôm nay</button></div>
+  </div>
+
+  <div class="screen-label">Màn 2 — Lyric songs, Top 10 chọn, có một bài đang hiện</div>
+  <div class="panel">
+    <div class="switch" role="group" aria-label="Chế độ">
+      <button aria-pressed="false">Nhạc hôm nay</button>
+      <button aria-pressed="true">Lyric songs</button>
+    </div>
+    <div class="chips" role="group" aria-label="Số bài">
+      <button class="chip" aria-pressed="true">Top 10</button>
+      <button class="chip" aria-pressed="false">Top 20</button>
+      <button class="chip" aria-pressed="false">Top 30</button>
+      <button class="chip" aria-pressed="false" disabled>Top 50</button>
+      <button class="chip" aria-pressed="false" disabled>Top 100</button>
+    </div>
+    <div class="count-hint">Hiện có 43 bài tiếng Anh. Top 50 và Top 100 chưa mở.</div>
+
+    <div class="song-title">Choosin' Texas</div>
+    <div class="song-artist">Ella Langley</div>
+    <div>
+      <span class="tag genre">Mỹ · Spotify top</span>
+      <span class="tag season" hidden>Mùa lễ</span>
+    </div>
+    <div class="btns">
+      <button class="btn">▶ Nghe trên YouTube</button>
+      <button class="btn alt">📝 Xem lời (tìm trên YouTube)</button>
+    </div>
+    <div class="row">
+      <button>🔀 Gen bài khác</button>
+      <button>📅 Về bài hôm nay</button>
+    </div>
+    <div class="hint">Còn 9 / 10 bài chưa lặp trong vòng random này.</div>
+  </div>
+
+  <div class="screen-label">Màn 3 — Lyric songs, bài Giáng sinh (nhãn "Mùa lễ")</div>
+  <div class="panel">
+    <div class="song-title">Last Christmas</div>
+    <div class="song-artist">Wham!</div>
+    <div>
+      <span class="tag genre">Anh · Spotify top</span>
+      <span class="tag season">Mùa lễ</span>
+    </div>
+    <div class="btns">
+      <button class="btn">▶ Nghe trên YouTube</button>
+      <button class="btn alt">📝 Xem lời (tìm trên YouTube)</button>
+    </div>
+  </div>
+
+  <div class="screen-label">Màn 4 — Trạng thái trống (không có bài tiếng Anh, dự phòng)</div>
+  <div class="panel">
+    <div class="empty">Chưa có bài tiếng Anh trong danh sách.</div>
+  </div>
+
+  <div class="screen-label">Ghi chú thiết kế</div>
+  <div class="panel" style="font-size:13.5px;line-height:1.5">
+    <ul style="margin:0;padding-left:18px">
+      <li>Switch dùng hai nút có <code>aria-pressed</code>, giống các chip đang dùng trong trang.</li>
+      <li>Chip Top 50 và Top 100 bị khóa (disabled) khi chưa đủ bài, không ẩn đi, để người dùng biết có lựa chọn đó.</li>
+      <li>Nhãn "Mùa lễ" và "Không phải tiếng Anh" chỉ hiển thị, không thay đổi danh sách.</li>
+      <li>Nút "Xem lời" mở tìm kiếm, không hiện lời trên trang (bản quyền).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
